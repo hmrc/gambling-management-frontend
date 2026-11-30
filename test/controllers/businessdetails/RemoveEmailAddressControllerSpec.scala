@@ -37,7 +37,7 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
   private val emailAddress = "abc.def@gmail.com"
 
   private val userAnswers =
-    UserAnswers(userAnswersId)
+    agentUserAnswersWithNoClients
       .set(ChangeEmailAddressPage, emailAddress)
       .success
       .value
@@ -187,7 +187,7 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
     }
 
     "must redirect to Journey Recovery for a GET when the email address is not found" in {
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
       running(application) {
         val request = FakeRequest(GET, removeEmailAddressRoute)
         val result  = route(application, request).value
@@ -200,7 +200,7 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
     }
 
     "must redirect to Journey Recovery for a POST when the email address is not found" in {
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
       running(application) {
         val request = FakeRequest(POST, removeEmailAddressRoute).withFormUrlEncodedBody(("value", "true"))
         val result  = route(application, request).value
@@ -213,7 +213,7 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
     }
 
     "must redirect an organisation to the access denied page (agent-only page)" in {
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
       running(application) {
         val result = route(application, FakeRequest(GET, removeEmailAddressRoute)).value
 

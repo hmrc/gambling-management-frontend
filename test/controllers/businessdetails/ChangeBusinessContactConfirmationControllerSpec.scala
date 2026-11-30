@@ -34,7 +34,7 @@ class ChangeBusinessContactConfirmationControllerSpec extends SpecBase {
   )
 
   private val userAnswers =
-    emptyUserAnswers
+    agentUserAnswersWithNoClients
       .set(BusinessContactDetailConfirmationPage, response)
       .success
       .value
@@ -98,7 +98,7 @@ class ChangeBusinessContactConfirmationControllerSpec extends SpecBase {
     "must redirect to journey recovery when response is not present" in {
 
       val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+        applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
 

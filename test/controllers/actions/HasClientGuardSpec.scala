@@ -56,6 +56,7 @@ class HasClientGuardSpec extends AnyFreeSpec with Matchers with ScalaFutures wit
 
   private val systemErrorUrl     = controllers.routes.SystemErrorController.onPageLoad().url
   private val agentLostAccessUrl = controllers.agent.routes.AgentLostAccessController.onPageLoad().url
+  private val agentLandingUrl    = controllers.agent.routes.ManageYourDetailsController.onPageLoad().url
 
   private def userAnswersWithClientList: UserAnswers =
     UserAnswers(userId).set(AgentClientsPage, List(client)).get
@@ -72,16 +73,22 @@ class HasClientGuardSpec extends AnyFreeSpec with Matchers with ScalaFutures wit
 
   "check" - {
 
-    "redirects to system error when there are no UserAnswers" in {
+    "redirects to agent landing when there are no UserAnswers" in {
       val (guard, repo, _, _) = newGuard()
       when(repo.get(userId)).thenReturn(Future.successful(None))
-      redirectLocation(Future.successful(guard.check(request).futureValue.value)).value mustBe systemErrorUrl
+      redirectLocation(Future.successful(guard.check(request).futureValue.value)).value mustBe agentLandingUrl
     }
 
-    "redirects to system error when no client is selected in UserAnswers" in {
+    "redirects to agent landing when the client list has not been loaded" in {
+      val (guard, repo, _, _) = newGuard()
+      when(repo.get(userId)).thenReturn(Future.successful(Some(UserAnswers(userId))))
+      redirectLocation(Future.successful(guard.check(request).futureValue.value)).value mustBe agentLandingUrl
+    }
+
+    "redirects to agent landing when no client is selected in UserAnswers" in {
       val (guard, repo, _, _) = newGuard()
       when(repo.get(userId)).thenReturn(Future.successful(Some(userAnswersWithClientList)))
-      redirectLocation(Future.successful(guard.check(request).futureValue.value)).value mustBe systemErrorUrl
+      redirectLocation(Future.successful(guard.check(request).futureValue.value)).value mustBe agentLandingUrl
     }
 
     "redirects to system error when RegNumber is not found in the Client List" in {
@@ -176,9 +183,18 @@ class HasClientGuardSpec extends AnyFreeSpec with Matchers with ScalaFutures wit
         verify(audit).sendEvent(any)(using any, any)
       }
 
-    "redirects to system error when the client is not found in the agents Client List" in {
+    "redirects to agent landing when the client list has not been loaded" in {
       val (guard, _, _, _) = newGuard()
       val request          = models.requests.DataRequest(FakeRequest(), userId, UserAnswers(userId), isAgent = true)
+
+      redirectLocation(
+        Future.successful(guard.checkForRegNumber(request, "missing-reg-number").futureValue.value)
+      ).value mustBe agentLandingUrl
+    }
+
+    "redirects to system error when the client is not found in the agents Client List" in {
+      val (guard, _, _, _) = newGuard()
+      val request          = models.requests.DataRequest(FakeRequest(), userId, userAnswersWithClientList, isAgent = true)
 
       redirectLocation(
         Future.successful(guard.checkForRegNumber(request, "missing-reg-number").futureValue.value)
@@ -204,13 +220,13 @@ class HasClientGuardSpec extends AnyFreeSpec with Matchers with ScalaFutures wit
       guard.checkCurrentClient(request).futureValue mustBe None
     }
 
-    "returns system error for an agent when no client is selected from their Client List" in {
+    "redirects to agent landing for an agent when no client is selected from their Client List" in {
       val (guard, _, service, _) = newGuard()
       when(service.hasClient(anyString, anyString)(using any[HeaderCarrier])).thenReturn(Future.successful(true))
       val request                = models.requests.DataRequest(FakeRequest(), userId, userAnswersWithClientList, isAgent = true)
       redirectLocation(
         Future.successful(guard.checkCurrentClient(request).futureValue.value)
-      ).value mustBe systemErrorUrl
+      ).value mustBe agentLandingUrl
     }
   }
 }

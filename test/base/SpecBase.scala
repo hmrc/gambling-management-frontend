@@ -20,6 +20,7 @@ import com.typesafe.config.ConfigFactory
 import config.AppConfig
 import controllers.actions.*
 import models.UserAnswers
+import pages.AgentClientsPage
 import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.stream.Materializer
 import org.scalamock.scalatest.MockFactory
@@ -53,6 +54,8 @@ trait SpecBase
   val userAnswersId: String = "id"
 
   def emptyUserAnswers: UserAnswers = UserAnswers(userAnswersId)
+
+  def agentUserAnswersWithNoClients: UserAnswers = emptyUserAnswers.set(AgentClientsPage, Nil).success.value
 
   def messages(app: Application): Messages = app.injector.instanceOf[MessagesApi].preferred(FakeRequest())
 

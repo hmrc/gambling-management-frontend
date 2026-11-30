@@ -20,6 +20,7 @@ import base.SpecBase
 import controllers.actions.{DataRequiredActionImpl, FakeAgentIdentifierAction, FakeDataRetrievalAction, PassThroughClientListCheckAction}
 import controllers.routes
 import models.UserAnswers
+import pages.AgentClientsPage
 import models.agent.*
 import models.agent.AgentClientUtil.clientsList
 import org.mockito.ArgumentMatchers.any
@@ -319,7 +320,8 @@ class ClientListControllerSpec extends SpecBase {
 
     "must return a CSV file with all mock clients" in {
 
-      val result = controller(clientsList, Some(emptyUserAnswers)).downloadClientList()(FakeRequest())
+      val result = controller(clientsList, Some(emptyUserAnswers.set(AgentClientsPage, clientsList).success.value))
+        .downloadClientList()(FakeRequest())
 
       status(result) mustBe OK
       contentType(result) mustBe Some("text/csv")
@@ -336,12 +338,12 @@ class ClientListControllerSpec extends SpecBase {
       contentAsString(result) mustBe expectedBody
     }
 
-    "journey recovery when no userAnswers" in {
+    "agent landing when no userAnswers" in {
 
       val result = controller(clientsList, None).downloadClientList()(FakeRequest())
 
       status(result) mustBe SEE_OTHER
-      redirectLocation(result).value mustBe routes.JourneyRecoveryController.onPageLoad().url
+      redirectLocation(result).value mustBe controllers.agent.routes.ManageYourDetailsController.onPageLoad().url
     }
 
     "must neutralise CSV injection for dangerous leading characters" in {
@@ -372,7 +374,9 @@ class ClientListControllerSpec extends SpecBase {
         )
       )
 
-      val result = controller(dangerousClients, Some(emptyUserAnswers)).downloadClientList()(FakeRequest())
+      val result =
+        controller(dangerousClients, Some(emptyUserAnswers.set(AgentClientsPage, dangerousClients).success.value))
+          .downloadClientList()(FakeRequest())
       status(result) mustBe OK
 
       val expectedBody = Seq(

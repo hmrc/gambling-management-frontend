@@ -37,7 +37,7 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
   private val faxNumber = "087678886772"
 
   private val userAnswers =
-    UserAnswers(userAnswersId)
+    agentUserAnswersWithNoClients
       .set(ChangeFaxNumberPage, faxNumber)
       .success
       .value
@@ -205,7 +205,7 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
     "must redirect to Journey Recovery for a GET when the fax number is not found" in {
 
       val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+        applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
 
@@ -224,7 +224,7 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
     "must redirect to Journey Recovery for a POST when the fax number is not found" in {
 
       val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+        applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
 
@@ -243,7 +243,7 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect an organisation to the access denied page (agent-only page)" in {
 
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, removeFaxNumberRoute)).value

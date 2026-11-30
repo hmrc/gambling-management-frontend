@@ -17,8 +17,10 @@
 package controllers.actions
 
 import javax.inject.Inject
+import controllers.actions.ClientListCheckRedirects.agentLanding
 import controllers.routes
 import models.requests.{DataRequest, OptionalDataRequest}
+import pages.AgentClientsPage
 import play.api.mvc.Results.Redirect
 import play.api.mvc.{ActionRefiner, Result}
 
@@ -29,9 +31,12 @@ class DataRequiredActionImpl @Inject() (implicit val executionContext: Execution
   override protected def refine[A](request: OptionalDataRequest[A]): Future[Either[Result, DataRequest[A]]] =
 
     request.userAnswers match {
-      case None       =>
+      // Agents must have the client list loaded; the landing page downloads it.
+      case ua if request.isAgent && ua.flatMap(_.get(AgentClientsPage)).isEmpty =>
+        Future.successful(Left(agentLanding))
+      case None                                                                 =>
         Future.successful(Left(Redirect(routes.JourneyRecoveryController.onPageLoad())))
-      case Some(data) =>
+      case Some(data)                                                           =>
         Future.successful(
           Right(DataRequest(request.request, request.mgdRegNum, data, request.mgdRegNum, request.isAgent))
         )
