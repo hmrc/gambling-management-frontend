@@ -61,7 +61,7 @@ object ClientDetailsSummary {
       else
         SummaryListRow(
           key = KeyViewModel(Text(messages("agent.manageClientDetails.clientReference"))),
-          value = ValueViewModel(Text(Some(clientReference).getOrElse(""))),
+          value = ValueViewModel(Text(clientReference)),
           actions = Some(
             Actions(
               classes = "govuk-!-width-one-third",
@@ -88,7 +88,7 @@ object ClientDetailsSummary {
       Seq(
         SummaryListRow(
           key = KeyViewModel(Text(messages("agent.clientRefUpdateConfirmation.clientReference"))),
-          value = ValueViewModel(Text(Some(clientReference).getOrElse(""))),
+          value = ValueViewModel(Text(clientReference)),
           actions = Some(
             Actions(
               classes = "govuk-!-width-one-third",
