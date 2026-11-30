@@ -137,7 +137,8 @@ class CheckBusinessDetailsViewSpec extends SpecBase {
           .asScala
           .find(_.text() == msgs("checkBusinessDetails.returnToManageYourDetails"))
           .value
-      link.attr("href") mustEqual controllers.agent.routes.ManageYourDetailsController.onPageLoad().url
+      link.attr("href") mustEqual
+        controllers.agent.routes.ManageYourDetailsController.onPageLoad().url
 
       doc.select("form").size() mustEqual 0
     }
