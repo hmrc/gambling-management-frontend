@@ -99,6 +99,17 @@ class ManageClientDetailsViewSpec extends SpecBase {
         controllers.clientdetails.routes.RemoveClientController.onPageLoad("XMM00000000123").url
       )
     }
+
+    "renders the back link correctly to go to ManageMachineGamesDutyController page" in {
+
+      val view = app.injector.instanceOf[ManageClientDetailsView]
+      val doc  = Jsoup.parse(view("XMM00000000123", summaryListWithChangeAndRemove(messages)).body)
+
+      val backLink = doc.select("a.govuk-back-link")
+      backLink.size() mustBe 1
+      backLink.attr("href") mustBe controllers.routes.ManageMachineGamesDutyController.onPageLoad().url
+      backLink.text() mustBe "Back"
+    }
   }
 }
 

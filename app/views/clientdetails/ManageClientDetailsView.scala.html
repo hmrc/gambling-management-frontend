@@ -31,7 +31,8 @@
     pageTitle = titleNoForm(messages("agent.manageClientDetails.title")),
     showBackLink = true,
     showSignOut = true,
-    includeCustomCss = true
+    includeCustomCss = true,
+    backLinkUrl = Some(controllers.routes.ManageMachineGamesDutyController.onPageLoad().url)
 ) {
 
     @h1(msg = "agent.manageClientDetails.heading", classes = "govuk-heading-l")
