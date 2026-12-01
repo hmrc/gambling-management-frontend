@@ -45,25 +45,20 @@ class BusinessNameController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
-  val form = formProvider()
+  val form     = formProvider()
+  val backLink = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
 
   def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
     val preparedForm = request.userAnswers.get(BusinessNamePage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
-    val backLink     = Some(
-      controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
-    )
     Ok(view(preparedForm, mode, backLink))
 
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData).async { implicit request =>
-      val backLink = Some(
-        controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
-      )
       form
         .bindFromRequest()
         .fold(
