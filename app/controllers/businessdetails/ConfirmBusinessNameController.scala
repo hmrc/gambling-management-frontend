@@ -48,7 +48,8 @@ class ConfirmBusinessNameController @Inject() (
   def onPageLoad(mode: Mode): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData) { implicit request =>
       request.userAnswers.get(BusinessNamePage) match {
-        case None       => Redirect(changeBusinessNameRoute)
+        case None       =>
+          Redirect(changeBusinessNameRoute)
         case Some(name) => Ok(view(name, changeBusinessNameRoute))
       }
     }
