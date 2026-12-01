@@ -73,7 +73,7 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
       )
       when(mockSessionRepo.set(any())).thenReturn(Future.successful(true))
 
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
         .overrides(bind[GamblingService].toInstance(mockService), bind[SessionRepository].toInstance(mockSessionRepo))
         .build()
 
@@ -110,7 +110,7 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
       val mockService = org.mockito.Mockito.mock(classOf[GamblingService])
       when(mockService.getAgentDetails(using any()))
         .thenReturn(Future.successful(Left(GamblingError.NotFound)))
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
         .overrides(bind[GamblingService].toInstance(mockService))
         .build()
       running(application) {
@@ -127,7 +127,7 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
       val mockService = org.mockito.Mockito.mock(classOf[GamblingService])
       when(mockService.getAgentDetails(using any()))
         .thenReturn(Future.successful(Left(GamblingError.UpstreamError)))
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
         .overrides(bind[GamblingService].toInstance(mockService))
         .build()
       running(application) {
@@ -139,7 +139,7 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
     }
 
     "must redirect an organisation to the access denied page" in {
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, routes.CheckBusinessDetailsController.onPageLoad().url)).value

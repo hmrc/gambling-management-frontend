@@ -25,4 +25,8 @@ private[actions] object ClientListCheckRedirects {
 
   def agentLostAccess: Result =
     Redirect(controllers.agent.routes.AgentLostAccessController.onPageLoad())
+
+  // Agent landing page: (re)downloads the client list into UserAnswers.
+  def agentLanding: Result =
+    Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad())
 }

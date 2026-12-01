@@ -16,7 +16,7 @@
 
 package controllers.actions
 
-import controllers.actions.ClientListCheckRedirects.{agentLostAccess, systemError}
+import controllers.actions.ClientListCheckRedirects.{agentLanding, agentLostAccess, systemError}
 import models.audit.AuthFailureAuditEventModel
 import models.requests.{AuthorisedRequest, DataRequest}
 import pages.{AgentClientsPage, SelectedClientPage}
@@ -47,14 +47,18 @@ class HasClientGuard @Inject() (
       .get(request.sessionId)
       .flatMap {
         case None =>
-          logger.warn("UserAnswers missing")
-          Future.successful(Some(systemError))
+          logger.warn("UserAnswers missing, redirecting to agent landing")
+          Future.successful(Some(agentLanding))
+
+        case Some(userAnswers) if userAnswers.get(AgentClientsPage).isEmpty =>
+          logger.warn("client list not loaded, redirecting to agent landing")
+          Future.successful(Some(agentLanding))
 
         case Some(userAnswers) =>
           userAnswers.get(SelectedClientPage) match {
             case None =>
-              logger.warn("selected client missing in UserAnswers")
-              Future.successful(Some(systemError))
+              logger.warn("selected client missing in UserAnswers, redirecting to agent landing")
+              Future.successful(Some(agentLanding))
 
             case Some(regNumber) =>
               AgentClientsPage.findInClientList(userAnswers, regNumber) match {
@@ -100,7 +104,10 @@ class HasClientGuard @Inject() (
 
   private[actions] def checkForRegNumber[A](request: DataRequest[A], regNumber: String): Future[Option[Result]] =
     if !request.isAgent then Future.successful(None)
-    else {
+    else if request.userAnswers.get(AgentClientsPage).isEmpty then {
+      logger.warn("client list not loaded, redirecting to agent landing")
+      Future.successful(Some(agentLanding))
+    } else {
       given HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
       given Request[?]    = request
 
@@ -122,8 +129,8 @@ class HasClientGuard @Inject() (
         case Some(regNumber) =>
           checkForRegNumber(request, regNumber)
         case None            =>
-          logger.warn("selected client missing in UserAnswers")
-          Future.successful(Some(systemError))
+          logger.warn("selected client missing in UserAnswers, redirecting to agent landing")
+          Future.successful(Some(agentLanding))
       }
 
   private def checkClient(

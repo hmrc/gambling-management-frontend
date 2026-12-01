@@ -55,7 +55,7 @@ class ChangeBusinessContactControllerSpec extends SpecBase with MockitoSugar {
 
     "must return OK and the correct view for a GET" in {
 
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
         val request = FakeRequest(GET, changeBusinessContactRoute)
@@ -95,7 +95,7 @@ class ChangeBusinessContactControllerSpec extends SpecBase with MockitoSugar {
       )
 
       val userAnswers =
-        emptyUserAnswers
+        agentUserAnswersWithNoClients
           .set(
             ChangeContactNumbersPage,
             ContactNumbers(
@@ -152,7 +152,7 @@ class ChangeBusinessContactControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect an organisation to the access denied page (agent-only page)" in {
 
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, changeBusinessContactRoute)).value

@@ -23,14 +23,14 @@ import pages.businessdetails.BusinessNameConfirmationPage
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 
-class BusinessNameConfirmationControllerSpec extends SpecBase {
+class ChangeBusinessNameConfirmationControllerSpec extends SpecBase {
 
   private lazy val url = routes.ChangeBusinessNameConfirmationController.onPageLoad().url
 
   "ChangeBusinessNameConfirmationController" - {
 
     "must return OK with the reference number for a GET" in {
-      val userAnswers = emptyUserAnswers
+      val userAnswers = agentUserAnswersWithNoClients
         .set(BusinessNameConfirmationPage, ChrisSubmissionResponse("ABC123", "2026-10-12T12:00:00"))
         .success
         .value
@@ -47,7 +47,7 @@ class BusinessNameConfirmationControllerSpec extends SpecBase {
     }
 
     "must redirect to Journey Recovery when there is no submission response" in {
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, url)).value

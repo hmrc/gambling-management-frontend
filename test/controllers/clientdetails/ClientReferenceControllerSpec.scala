@@ -51,7 +51,7 @@ class ClientReferenceControllerSpec extends SpecBase {
 
   private def controller(
     repoResult: Future[Any] = Future.successful(true),
-    userAnswers: UserAnswers = emptyUserAnswers
+    userAnswers: UserAnswers = agentUserAnswersWithNoClients
   ) = {
     val repo = org.mockito.Mockito.mock(classOf[SessionRepository])
     when(repo.set(any)).thenReturn(repoResult)
@@ -77,7 +77,7 @@ class ClientReferenceControllerSpec extends SpecBase {
     }
 
     "renders the change-reference form with the existing user-answers value" in {
-      val populatedAnswers = emptyUserAnswers.set(ClientReferencePage, "01234567890123456789").success.value
+      val populatedAnswers = agentUserAnswersWithNoClients.set(ClientReferencePage, "01234567890123456789").success.value
       val result           = controller(userAnswers = populatedAnswers).onPageLoad("RegNum123")(addCSRFToken(FakeRequest()))
       status(result) mustBe OK
       contentAsString(result) must include(messages(app)("agent.clientReference.heading"))

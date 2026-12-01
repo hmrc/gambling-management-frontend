@@ -55,7 +55,7 @@ class ChangeContactNumbersControllerSpec extends SpecBase with MockitoSugar {
   val validContactNumbersBoth: ContactNumbers  = ContactNumbers(Some(validPhoneNumber), Some(validMobileNumber))
 
   val baseAnswers: UserAnswers =
-    UserAnswers(userAnswersId).set(ChangeEmailAddressPage, "test@email.co.uk").success.value
+    agentUserAnswersWithNoClients.set(ChangeEmailAddressPage, "test@email.co.uk").success.value
 
   lazy val phoneNumberRoute: String       = routes.ChangeContactNumbersController.onPageLoad().url
   lazy val phoneNumberSubmitRoute: String = routes.ChangeContactNumbersController.onSubmit().url
