@@ -46,9 +46,9 @@ class BusinessNameController @Inject() (
     with I18nSupport {
 
   val form     = formProvider()
-  val backLink = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
 
   def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
+    val backLink = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
     val preparedForm = request.userAnswers.get(BusinessNamePage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -59,6 +59,7 @@ class BusinessNameController @Inject() (
 
   def onSubmit(mode: Mode): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData).async { implicit request =>
+      val backLink = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
       form
         .bindFromRequest()
         .fold(
