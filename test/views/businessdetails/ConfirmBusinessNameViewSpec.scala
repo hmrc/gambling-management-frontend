@@ -27,7 +27,7 @@ class ConfirmBusinessNameViewSpec extends SpecBase {
 
   "ConfirmBusinessNameView" - {
     "must render the page with the correct content" in new Setup {
-      val html = view(businessName, changeUrl, None)
+      val html = view(businessName, changeUrl)
       val doc  = Jsoup.parse(html.body)
 
       doc.title     must include(messages("confirmBusinessName.title"))
@@ -36,7 +36,7 @@ class ConfirmBusinessNameViewSpec extends SpecBase {
     }
 
     "must display the proposed business name" in new Setup {
-      val html = view(businessName, changeUrl, None)
+      val html = view(businessName, changeUrl)
       val doc  = Jsoup.parse(html.body)
 
       doc.select(".govuk-summary-list__key").text() mustEqual messages("confirmBusinessName.businessName")
@@ -44,14 +44,14 @@ class ConfirmBusinessNameViewSpec extends SpecBase {
     }
 
     "must render a submit button" in new Setup {
-      val html = view(businessName, changeUrl, None)
+      val html = view(businessName, changeUrl)
       val doc  = Jsoup.parse(html.body)
 
       doc.select(".govuk-button").text() mustEqual messages("confirmBusinessName.submit")
     }
 
     "must render a Change link with the correct URL" in new Setup {
-      val html = view(businessName, changeUrl, None)
+      val html = view(businessName, changeUrl)
       val doc  = Jsoup.parse(html.body)
 
       val changeLink = doc.select(".govuk-summary-list__actions a")

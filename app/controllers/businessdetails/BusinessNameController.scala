@@ -52,16 +52,22 @@ class BusinessNameController @Inject() (
       case None        => form
       case Some(value) => form.fill(value)
     }
-    Ok(view(preparedForm, mode))
+    val backLink     = Some(
+      controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
+    )
+    Ok(view(preparedForm, mode, backLink))
 
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData).async { implicit request =>
+      val backLink = Some(
+        controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
+      )
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, mode))),
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, mode, backLink))),
           value =>
             for {
               updatedAnswers <- Future.fromTry(request.userAnswers.set(BusinessNamePage, value))

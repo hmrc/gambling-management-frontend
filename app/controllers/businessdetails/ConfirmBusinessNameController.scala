@@ -47,13 +47,13 @@ class ConfirmBusinessNameController @Inject() (
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData) { implicit request =>
-      val backLink = Some(
-        controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
-      )
+//      val backLink = Some(
+//        controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
+//      )
       request.userAnswers.get(BusinessNamePage) match {
         case None       =>
           Redirect(changeBusinessNameRoute)
-        case Some(name) => Ok(view(name, changeBusinessNameRoute, backLink))
+        case Some(name) => Ok(view(name, changeBusinessNameRoute))
       }
     }
 

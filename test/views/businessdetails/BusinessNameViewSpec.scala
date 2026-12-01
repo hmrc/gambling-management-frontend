@@ -31,7 +31,7 @@ class BusinessNameViewSpec extends SpecBase {
   "BusinessNameView" - {
     "must render the page with the correct content" in new Setup {
 
-      val html = view(form, NormalMode)
+      val html = view(form, NormalMode, None)
       val doc  = Jsoup.parse(html.body)
 
       doc.title     must include(messages("businessName.title"))
@@ -42,7 +42,7 @@ class BusinessNameViewSpec extends SpecBase {
 
     "must render a continue button" in new Setup {
 
-      val html = view(form, NormalMode)
+      val html = view(form, NormalMode, None)
       val doc  = Jsoup.parse(html.body)
 
       doc.select(".govuk-button").text() mustEqual messages("site.continue")
@@ -50,7 +50,7 @@ class BusinessNameViewSpec extends SpecBase {
 
     "must render the fax input field" in new Setup {
 
-      val html = view(form, NormalMode)
+      val html = view(form, NormalMode, None)
       val doc  = Jsoup.parse(html.body)
 
       doc.select("#value").size() mustEqual 1
@@ -59,7 +59,7 @@ class BusinessNameViewSpec extends SpecBase {
     "must render errors when the form contains errors" in new Setup {
 
       val boundForm = form.bind(Map("value" -> ""))
-      val html      = view(boundForm, NormalMode)
+      val html      = view(boundForm, NormalMode, None)
       val doc       = Jsoup.parse(html.body)
 
       doc.select(".govuk-error-summary").size() mustEqual 1
