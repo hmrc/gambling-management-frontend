@@ -17,13 +17,12 @@
 package controllers.agent
 
 import controllers.actions.{AuthorisedAction, ClientListCheckAction, DataRequiredAction, DataRetrievalAction}
-import models.UserAnswers
+import models.{PaginationParams, UserAnswers}
 import pages.AgentClientsPage
 import play.api.Logging
 import play.api.i18n.{I18nSupport, Messages, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import services.ManageService
-import models.PaginationParams
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.play.http.HeaderCarrierConverter
@@ -54,6 +53,7 @@ class ClientListController @Inject() (
 
       val userAnswers   = request.userAnswers.getOrElse(UserAnswers(request.sessionId))
       val searchQuery   = request.getQueryString("search").getOrElse("")
+      val trimmedSearch = searchQuery.trim
       val requestedPage = request.getQueryString("page").flatMap(_.toIntOption).getOrElse(1)
       val pageSize      = 10
 
@@ -65,14 +65,18 @@ class ClientListController @Inject() (
           case (clients, _) =>
             ClientListViewModel.filterByField(searchQuery, ClientListViewModel.fromAgentClients(clients)) match {
               case Seq()           =>
-                Redirect(controllers.agent.routes.NoResultsFoundController.onPageLoad(searchQuery.trim))
+                Redirect(controllers.agent.routes.NoResultsFoundController.onPageLoad(trimmedSearch))
               case filteredClients =>
                 val totalPages       = (filteredClients.size + pageSize - 1) / pageSize
                 val currentPage      = requestedPage.max(1).min(totalPages.max(1))
                 val pagination       = PaginationParams(filteredClients.size, pageSize, currentPage)
                 val paginatedClients = filteredClients.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 
-                Ok(view(paginatedClients, searchQuery, pagination))
+                if (searchQuery != trimmedSearch) {
+                  Redirect(controllers.agent.routes.ClientListController.onPageLoad().url + s"?search=$trimmedSearch")
+                } else {
+                  Ok(view(paginatedClients, searchQuery, pagination))
+                }
             }
         }
         .recover { case e =>

@@ -16,15 +16,16 @@
 
 package forms
 
-import java.time.LocalDate
 import forms.mappings.Constraints
+import generators.Generators
 import org.scalacheck.Gen
-import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
+import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.data.validation.{Invalid, Valid}
 import views.CurrencyFormatter
-import generators.Generators
+
+import java.time.LocalDate
 
 class ConstraintsSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with Generators with Constraints {
 
@@ -216,4 +217,130 @@ class ConstraintsSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyC
       result mustEqual Invalid("error.max", CurrencyFormatter.currencyFormat(1))
     }
   }
+
+  "validEmailIfPresent" - {
+
+    val maxLength     = 70
+    val maxPartLength = 64
+
+    "must return Valid for a normal email address" in {
+      val result = validEmailIfPresent("error").apply("a@a.a")
+      result mustEqual Valid
+    }
+
+    "must return Valid for a blank email address" in {
+      val result = validEmailIfPresent("error").apply("")
+      result mustEqual Valid
+    }
+
+    "must return Invalid for repeated period" in {
+      val result = validEmailIfPresent("error").apply("a@a........a")
+      result mustEqual Invalid("error")
+    }
+
+    "accept an email address with a total length of 70 characters" in {
+      val email = ("a" * maxPartLength) + "@b.com"
+      email.length mustBe maxLength
+
+      val result = validEmailIfPresent("error").apply(email)
+      result mustEqual Valid
+    }
+
+    "reject an email address with a total length greater than 70 characters" in {
+      val email = ("a" * (maxPartLength + 1)) + "@b.com"
+      email.length mustBe maxLength + 1
+
+      val result = validEmailIfPresent("error").apply(email)
+      result mustEqual Invalid("error")
+    }
+
+    "reject a local part longer than 64 characters" in {
+      val email = ("a" * (maxPartLength + 1)) + "@b.c"
+      email.length mustBe 69
+
+      val result = validEmailIfPresent("error").apply(email)
+      result mustEqual Invalid("error")
+    }
+
+    "reject a domain part longer than 64 characters" in {
+      val email = "a@" + ("b" * 65)
+      email.length mustBe 67
+
+      val result = validEmailIfPresent("error").apply(email)
+      result mustEqual Invalid("error")
+    }
+
+    "accept an email address with a domain part of 64 characters" in {
+      val email = "a@" + ("b" * 64)
+      email.length mustBe 66
+
+      val result = validEmailIfPresent("error").apply(email)
+      result mustEqual Valid
+    }
+
+    "reject invalid email formats" in {
+      val invalids = Seq(
+        "plainaddress",
+        "missingatsign.com",
+        "missingdomain@",
+        "@missinglocal.com",
+        "bad!chars@test.com",
+        "two@@ats.com",
+        "spaces are not allowed@test.com",
+        ".john@gmail.com",
+        "john.@gmail.com",
+        "..john@gmail.com",
+        "john..smith@gmail.com",
+        "john@.gmail.com",
+        "john@gmail.",
+        "john@-gmail.com",
+        "john@gmail..com",
+        "john@_",
+        "john@_john@---",
+        "john@£.gmail.com",
+        "john@---"
+      )
+
+      invalids.foreach { email =>
+        withClue(s"Email: '$email'") {
+          val result = validEmailIfPresent("error").apply(email)
+          result mustEqual Invalid("error")
+        }
+      }
+    }
+  }
+
+  "validFaxIfPresent" - {
+
+    "must return Valid for a normal fax number" in {
+      val result = validFaxIfPresent("error").apply("01234567890123456789")
+      result mustEqual Valid
+    }
+
+    "must return Valid for a empty fax number" in {
+      val result = validFaxIfPresent("error").apply("")
+      result mustEqual Valid
+    }
+
+    "accept an fax number with a total length of 1 characters" in {
+      val result = validFaxIfPresent("error").apply("1")
+      result mustEqual Valid
+    }
+
+    "must return Valid for a fax number with spaces" in {
+      val result = validFaxIfPresent("error").apply("0123 5678 0123 56789")
+      result mustEqual Valid
+    }
+
+    "must return Invalid for a fax number with an invalid character" in {
+      val result = validFaxIfPresent("error").apply("0123_456789")
+      result mustEqual Invalid("error")
+    }
+
+    "must return Invalid for a fax number with an alpha character" in {
+      val result = validFaxIfPresent("error").apply("01234A7890")
+      result mustEqual Invalid("error")
+    }
+  }
+
 }

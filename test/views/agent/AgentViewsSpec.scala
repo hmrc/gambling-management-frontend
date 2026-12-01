@@ -157,6 +157,15 @@ class AgentViewsSpec extends SpecBase {
       doc.select(".govuk-pagination__next a").attr("href") mustBe nextPageUrl
     }
 
+    "preserves and trims search query" in {
+      val clients     = Seq(ClientListViewModel("Smith Limited", "RN1", "ref1", "remove1"))
+      val pagination  = PaginationParams(25, 10, 1)
+      val doc         = Jsoup.parse(view(clients, "   AB", pagination).body)
+      val nextPageUrl = controllers.agent.routes.ClientListController.onPageLoad().url + "?page=2&search=AB"
+
+      doc.select(".govuk-pagination__next a").attr("href") mustBe nextPageUrl
+    }
+
     "does not display record count when there are 10 or fewer clients" in {
       val clients = Seq(
         ClientListViewModel("Acme Casinos", "RN1", "ref1", "remove1"),
