@@ -88,6 +88,15 @@ class ClientReferenceViewSpec extends SpecBase {
       doc.select(".govuk-error-message").text() must not be empty
       doc.body.text                             must include(messages("agent.clientReference.error.length"))
     }
+
+    "must render the back link to the ManageClientDetailsController page" in new Setup {
+      val html     = view(form, "regNum123")
+      val doc      = Jsoup.parse(html.body)
+      val backLink = doc.select("a.govuk-back-link")
+      backLink.size() mustBe 1
+      backLink.attr("href") mustBe controllers.clientdetails.routes.ManageClientDetailsController.onPageLoad().url
+      backLink.text() mustBe "Back"
+    }
   }
 
   trait Setup {
