@@ -26,10 +26,11 @@
 
 @(
         businessName: String,
-        changeUrl: String
+        changeUrl: String,
+        backLink: Option[String]
 )(implicit request: Request[_], messages: Messages)
 
-@layout(pageTitle = titleNoForm(messages("confirmBusinessName.title"))) {
+@layout(pageTitle = titleNoForm(messages("confirmBusinessName.title")), backLinkUrl = backLink) {
 
     <span class="govuk-caption-l">@messages("confirmBusinessName.caption")</span>
 
