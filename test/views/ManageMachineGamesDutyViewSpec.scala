@@ -85,7 +85,7 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
         .select("a:contains(File a return)")
         .attr("href") mustBe s"${appConfig.filingFrontend}/XWM00000001770/select-return"
       doc.select("a:contains(Change registration details)").attr("href") mustBe
-        s"${appConfig.variationsFrontend}/XWM00000001770/change-registration-details"
+        s"${appConfig.variationsFrontend}/XWM00000001770/"
       doc.select("a:contains(Cancel registration)").attr("href") mustBe
         s"${appConfig.variationsFrontend}/XWM00000001770/cancel-registration"
       doc
@@ -132,7 +132,7 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
 
       val appConfig = app.injector.instanceOf[config.AppConfig]
       doc.select("a:contains(Change registration details)").attr("href") mustBe
-        s"${appConfig.variationsFrontend}/XWM00000001770/change-registration-details"
+        s"${appConfig.variationsFrontend}/XWM00000001770/"
       doc.select("a:contains(Cancel registration)").attr("href") mustBe
         s"${appConfig.variationsFrontend}/XWM00000001770/cancel-registration"
     }
