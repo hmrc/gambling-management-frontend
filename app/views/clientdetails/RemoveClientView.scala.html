@@ -26,7 +26,8 @@
 @layout(
     pageTitle = title(form, messages("removeClient.title", clientName)),
     showBackLink = true,
-    showSignOut = true
+    showSignOut = true,
+    backLinkUrl = Some(controllers.agent.routes.ClientListController.onPageLoad().url)
 ) {
 
     @if(form.hasErrors) {
