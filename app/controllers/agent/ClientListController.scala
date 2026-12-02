@@ -73,7 +73,10 @@ class ClientListController @Inject() (
                 val paginatedClients = filteredClients.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 
                 if (searchQuery != trimmedSearch) {
-                  Redirect(controllers.agent.routes.ClientListController.onPageLoad().url + s"?search=$trimmedSearch")
+                  Redirect(
+                    controllers.agent.routes.ClientListController.onPageLoad().url,
+                    request.queryString.updated("search", Seq(trimmedSearch))
+                  )
                 } else {
                   Ok(view(paginatedClients, searchQuery, pagination))
                 }
