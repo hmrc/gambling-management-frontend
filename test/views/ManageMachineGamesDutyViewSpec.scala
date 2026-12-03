@@ -85,7 +85,7 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
         .select("a:contains(File a return)")
         .attr("href") mustBe s"${appConfig.filingFrontend}/XWM00000001770/select-return"
       doc.select("a:contains(Change registration details)").attr("href") mustBe
-        s"${appConfig.variationsFrontend}/XWM00000001770/change-registration-details"
+        s"${appConfig.variationsFrontend}/XWM00000001770/"
       doc.select("a:contains(Cancel registration)").attr("href") mustBe
         s"${appConfig.variationsFrontend}/XWM00000001770/cancel-registration"
       doc
@@ -96,7 +96,7 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
         .attr("href") mustBe "http://localhost:10401/manage-gambling-tax/returns/XWM00000001770/select-filed-return"
       payment.attr("target") mustBe "_blank"
       doc.select("a:contains(View registration certificate)").attr("href") mustBe
-        controllers.routes.ViewRegistrationCertificateController.onPageLoad("XWM00000001770").url
+        controllers.routes.ViewRegistrationCertificateController.onPageLoad().url
       doc.select("a:contains(Manage your client details)").attr("href") mustBe
         controllers.clientdetails.routes.ManageClientDetailsController.onPageLoad().url
     }
@@ -132,7 +132,7 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
 
       val appConfig = app.injector.instanceOf[config.AppConfig]
       doc.select("a:contains(Change registration details)").attr("href") mustBe
-        s"${appConfig.variationsFrontend}/XWM00000001770/change-registration-details"
+        s"${appConfig.variationsFrontend}/XWM00000001770/"
       doc.select("a:contains(Cancel registration)").attr("href") mustBe
         s"${appConfig.variationsFrontend}/XWM00000001770/cancel-registration"
     }
