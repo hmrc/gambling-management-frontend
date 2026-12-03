@@ -196,6 +196,15 @@ class ClientListControllerSpec extends SpecBase {
       contentAsString(result) must include("ABC Ltd")
     }
 
+    "when Query Parameter in URL begins with spaces then redirect to ClientListController with a trimmed Query Parameter" in {
+      val result = controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(
+        FakeRequest("GET", "/agent/client-list?search=+++abc")
+      )
+      redirectLocation(result).value mustBe controllers.agent.routes.ClientListController
+        .onPageLoad()
+        .url + s"?search=abc"
+    }
+
     "display all clients when the search is cleared" in {
       val result =
         controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(FakeRequest("GET", "/agent/client-list"))

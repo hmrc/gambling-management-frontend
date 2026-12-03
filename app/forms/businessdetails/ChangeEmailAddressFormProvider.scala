@@ -16,16 +16,14 @@
 
 package forms.businessdetails
 
-import javax.inject.Inject
-
-import forms.mappings.Mappings
-import forms.mappings.Constraints
+import forms.mappings.Constants.maxEmailLength
+import forms.mappings.{Constraints, Mappings}
 import play.api.data.Form
 import utils.Utils.normaliseSpaces
 
-class ChangeEmailAddressFormProvider @Inject() extends Mappings {
+import javax.inject.Inject
 
-  private val maxEmailLength = 70
+class ChangeEmailAddressFormProvider @Inject() extends Mappings {
 
   def apply(): Form[String] =
     Form(

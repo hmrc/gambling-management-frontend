@@ -16,7 +16,8 @@
 
 package forms.businessdetails
 
-import forms.mappings.Validation.faxRegex
+import forms.mappings.Constants.maxLength20
+import forms.mappings.Validation.phoneAndFaxRegex
 import forms.mappings.{Constants, Mappings}
 import models.Enumerable
 import models.agent.ContactNumbers
@@ -28,9 +29,6 @@ import javax.inject.Inject
 
 class ChangeContactNumbersFormProvider @Inject() extends Mappings {
 
-  private val maxLengthChars = 20
-  private val allowedChars   = "^[0-9 ]+$"
-
   def apply(): Form[ContactNumbers] =
     Form(
       mapping(
@@ -38,8 +36,8 @@ class ChangeContactNumbersFormProvider @Inject() extends Mappings {
           .verifying(
             ifPresent(
               firstError(
-                maxLength(maxLengthChars, "changeContactNumbers.phoneNumber.error.length"),
-                regexp(allowedChars, "changeContactNumbers.phoneNumber.error.invalid")
+                maxLength(maxLength20, "changeContactNumbers.phoneNumber.error.length"),
+                regexp(phoneAndFaxRegex, "changeContactNumbers.phoneNumber.error.invalid")
               )
             )
           ),
@@ -47,8 +45,8 @@ class ChangeContactNumbersFormProvider @Inject() extends Mappings {
           .verifying(
             ifPresent(
               firstError(
-                maxLength(maxLengthChars, "changeContactNumbers.mobileNumber.error.length"),
-                regexp(allowedChars, "changeContactNumbers.mobileNumber.error.invalid")
+                maxLength(maxLength20, "changeContactNumbers.mobileNumber.error.length"),
+                regexp(phoneAndFaxRegex, "changeContactNumbers.mobileNumber.error.invalid")
               )
             )
           )

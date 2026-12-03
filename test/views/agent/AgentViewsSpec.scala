@@ -63,7 +63,7 @@ class AgentViewsSpec extends SpecBase {
       doc.text                                 must include("XMM00000000123")
       doc.select("a").attr("href")             must not be empty
       doc.select("a").eachAttr("href").toArray must contain(
-        controllers.routes.ViewRegistrationCertificateController.onPageLoad("XMM00000000123").url
+        controllers.routes.ViewRegistrationCertificateController.onPageLoad().url
       )
     }
   }
@@ -153,6 +153,15 @@ class AgentViewsSpec extends SpecBase {
       val pagination  = PaginationParams(25, 10, 1)
       val doc         = Jsoup.parse(view(clients, "Smith Limited", pagination).body)
       val nextPageUrl = controllers.agent.routes.ClientListController.onPageLoad().url + "?page=2&search=Smith+Limited"
+
+      doc.select(".govuk-pagination__next a").attr("href") mustBe nextPageUrl
+    }
+
+    "preserves and trims search query" in {
+      val clients     = Seq(ClientListViewModel("Smith Limited", "RN1", "ref1", "remove1"))
+      val pagination  = PaginationParams(25, 10, 1)
+      val doc         = Jsoup.parse(view(clients, "   AB", pagination).body)
+      val nextPageUrl = controllers.agent.routes.ClientListController.onPageLoad().url + "?page=2&search=AB"
 
       doc.select(".govuk-pagination__next a").attr("href") mustBe nextPageUrl
     }

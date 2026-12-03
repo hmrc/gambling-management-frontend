@@ -17,7 +17,8 @@
 package forms.mappings
 
 object Validation {
-  final val faxRegex             = """^[0-9]+$"""
+  final val phoneAndFaxRegex     = """^[0-9 ]+$"""
+  final val emailRegex           = """^[A-Za-z0-9._-]{1,64}@[A-Za-z0-9._-]{1,64}$"""
   final val businessNameRegex    = """^[A-Za-z0-9' -]+$"""
   final val clientReferenceRegex = """^[a-zA-Z0-9.()\/\-&', ]{1,20}+$"""
 }
