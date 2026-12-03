@@ -16,11 +16,10 @@
 
 package forms.businessdetails
 
+import forms.mappings.Constants.maxLength20
 import forms.mappings.Mappings
 import play.api.data.Form
 import utils.Utils.normaliseSpaces
-import forms.mappings.Validation.faxRegex
-import forms.mappings.Constants
 
 import javax.inject.Inject
 
@@ -29,11 +28,11 @@ class ChangeFaxNumberFormProvider @Inject() extends Mappings {
   def apply(): Form[String] =
     Form(
       "value" -> text("changeFaxNumber.error.required")
-        .transform(normaliseSpaces(_).replace(" ", ""), identity)
+        .transform(normaliseSpaces, identity)
         .verifying(
           firstError(
             validFaxIfPresent("changeFaxNumber.error.invalid"),
-            maxLength(Constants.MaxLength20, "changeFaxNumber.error.length")
+            maxLength(maxLength20, "changeFaxNumber.error.length")
           )
         )
     )

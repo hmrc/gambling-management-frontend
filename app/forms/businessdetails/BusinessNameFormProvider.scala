@@ -16,8 +16,8 @@
 
 package forms.businessdetails
 
+import forms.mappings.Validation.businessNameRegex
 import forms.mappings.{Constants, Mappings}
-import forms.mappings.Validation.{businessNameRegex, faxRegex}
 import play.api.data.Form
 import utils.Utils.normaliseSpaces
 

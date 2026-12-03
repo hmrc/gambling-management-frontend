@@ -19,6 +19,7 @@ package forms.businessdetails
 import org.scalatest.OptionValues
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
+import utils.Utils
 
 class ChangeFaxNumberFormProviderSpec extends AnyFreeSpec with Matchers with OptionValues {
 
@@ -26,12 +27,16 @@ class ChangeFaxNumberFormProviderSpec extends AnyFreeSpec with Matchers with Opt
 
   "ChangeFaxNumberFormProvider" - {
 
-    "must remove all spaces" in {
-      form.bind(Map("value" -> "  0123   456 789 ")).value.value mustBe "0123456789"
+    "must remove leading and trailing spaces only" in {
+      form.bind(Map("value" -> "  0123 456 789 ")).value.value mustBe "0123 456 789"
+    }
+
+    "must remove any run of multiple spaces within the string" in {
+      form.bind(Map("value" -> "     0123      456    789    ")).value.value mustBe "0123 456 789"
     }
 
     "must remove tabs, non-breaking and other Unicode spaces" in {
-      form.bind(Map("value" -> " 0123\t456 789 ")).value.value mustBe "0123456789"
+      form.bind(Map("value" -> " \t01234 56789  ")).value.value mustBe "01234 56789"
     }
 
     "must return the required error when only spaces are entered" in {

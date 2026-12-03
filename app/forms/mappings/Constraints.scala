@@ -16,7 +16,7 @@
 
 package forms.mappings
 
-import forms.mappings.Validation.faxRegex
+import forms.mappings.Validation.{emailRegex, phoneAndFaxRegex}
 import play.api.data.validation.{Constraint, Invalid, Valid}
 import views.CurrencyFormatter
 
@@ -138,10 +138,26 @@ trait Constraints {
 
   protected def validEmailIfPresent(errorKey: String): Constraint[String] =
     Constraint { email =>
-      if (
-        email.isEmpty ||
-        email.matches("^[A-Za-z0-9._-]{1,64}@[A-Za-z0-9._-]{1,64}$")
-      )
+      val parts = email.split("@", -1)
+
+      val valid =
+        parts.length == 2 &&
+          parts(0).nonEmpty &&
+          parts(1).nonEmpty &&
+          parts(0).length <= 64 &&
+          parts(1).length <= 64 &&
+          !parts(0).startsWith(".") &&
+          !parts(0).endsWith(".") &&
+          !parts(0).contains("..") &&
+          parts(1).split("\\.", -1).forall { label =>
+            label.nonEmpty &&
+            label.head.isLetterOrDigit &&
+            label.last.isLetterOrDigit &&
+            label.forall(c => c.isLetterOrDigit || c == '-')
+          } &&
+          email.matches(emailRegex)
+
+      if (email.isEmpty || valid)
         Valid
       else
         Invalid(errorKey)
@@ -149,7 +165,7 @@ trait Constraints {
 
   protected def validFaxIfPresent(errorKey: String): Constraint[String] =
     Constraint { fax =>
-      if (fax.isEmpty || fax.matches(faxRegex))
+      if (fax.isEmpty || fax.matches(phoneAndFaxRegex))
         Valid
       else
         Invalid(errorKey)
