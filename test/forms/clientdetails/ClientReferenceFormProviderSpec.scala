@@ -30,8 +30,67 @@ class ClientReferenceFormProviderSpec extends AnyFreeSpec with Matchers with Opt
       form.bind(Map("value" -> "  AB123  ")).value.value mustBe "AB123"
     }
 
-    "must reject a client reference with spaces in between" in {
-      form.bind(Map("value" -> "AB   123")).errors.map(_.message) mustBe Seq("agent.clientReference.error.invalid")
+    "must trim recurring spaces spaces" in {
+      form.bind(Map("value" -> "    AB123    ZX321    ")).value.value mustBe "AB123 ZX321"
     }
+
+    "must reject a client reference that is longer then 20 characters" in {
+      form.bind(Map("value" -> "012345678901234567890")).errors.map(_.message) mustBe Seq(
+        "agent.clientReference.error.length"
+      )
+    }
+
+    "must allow UPPER & lower case & digits" in {
+      form.bind(Map("value" -> "AbCdEf1234567890")).value.value mustBe "AbCdEf1234567890"
+    }
+
+    "must allow period" in {
+      form.bind(Map("value" -> "test.test")).value.value mustBe "test.test"
+    }
+
+    "must allow open bracket (" in {
+      form.bind(Map("value" -> "test(test")).value.value mustBe "test(test"
+    }
+
+    "must allow close bracket )" in {
+      form.bind(Map("value" -> "test)test")).value.value mustBe "test)test"
+    }
+
+    "must allow forward slash /" in {
+      form.bind(Map("value" -> "test/test")).value.value mustBe "test/test"
+    }
+
+    "must allow dash -" in {
+      form.bind(Map("value" -> "test-test")).value.value mustBe "test-test"
+    }
+
+    "must allow amp &" in {
+      form.bind(Map("value" -> "test&test")).value.value mustBe "test&test"
+    }
+
+    "must allow apostrophe '" in {
+      form.bind(Map("value" -> "test'test")).value.value mustBe "test'test"
+    }
+
+    "must allow comma ," in {
+      form.bind(Map("value" -> "test,test")).value.value mustBe "test,test"
+    }
+
+    "must allow space" in {
+      form.bind(Map("value" -> "test test")).value.value mustBe "test test"
+    }
+
+    "must not allow back slash" in {
+      form.bind(Map("value" -> "\\")).errors.map(_.message) mustBe Seq("agent.clientReference.error.invalid")
+    }
+
+    "must not allow hash #" in {
+      form.bind(Map("value" -> "#")).errors.map(_.message) mustBe Seq("agent.clientReference.error.invalid")
+    }
+
+    "must not allow percent %" in {
+      form.bind(Map("value" -> "%")).errors.map(_.message) mustBe Seq("agent.clientReference.error.invalid")
+    }
+
   }
 }

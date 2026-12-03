@@ -31,8 +31,8 @@ class ClientReferenceFormProvider @Inject() extends Mappings {
         .transform(normaliseSpaces, identity)
         .verifying(
           firstError(
-            regexp(clientReferenceRegex, "agent.clientReference.error.invalid"),
-            maxLength(Constants.MaxLength20, "agent.clientReference.error.length")
+            maxLength(Constants.MaxLength20, "agent.clientReference.error.length"),
+            regexp(clientReferenceRegex, "agent.clientReference.error.invalid")
           )
         )
     )
