@@ -17,7 +17,7 @@
 package controllers.businessdetails
 
 import com.google.inject.Inject
-import controllers.actions.{AgentOnlyAction, DataRequiredAction, DataRetrievalAction}
+import controllers.actions.{AgentOnlyAction, BusinessDetailsRequiredAction, DataRequiredAction, DataRetrievalAction}
 import models.Mode
 import models.businessdetails.BusinessNameSubmission
 import pages.businessdetails.{BusinessNameConfirmationPage, BusinessNamePage}
@@ -36,6 +36,7 @@ class ConfirmBusinessNameController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   gamblingService: GamblingService,
   val controllerComponents: MessagesControllerComponents,
   view: ConfirmBusinessNameView
@@ -46,7 +47,7 @@ class ConfirmBusinessNameController @Inject() (
   private def changeBusinessNameRoute = routes.BusinessNameController.onPageLoad().url
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData) { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
       request.userAnswers.get(BusinessNamePage) match {
         case None       =>
           Redirect(changeBusinessNameRoute)
@@ -55,7 +56,7 @@ class ConfirmBusinessNameController @Inject() (
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers
         .get(BusinessNamePage)
         .fold(Future.successful(Redirect(changeBusinessNameRoute)))(name =>

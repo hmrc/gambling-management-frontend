@@ -17,7 +17,7 @@
 package controllers.businessdetails
 
 import com.google.inject.Inject
-import controllers.actions.{AgentOnlyAction, AuthorisedAction, DataRequiredAction, DataRetrievalAction}
+import controllers.actions.{AgentOnlyAction, AuthorisedAction, BusinessDetailsRequiredAction, DataRequiredAction, DataRetrievalAction}
 import forms.businessdetails.{ChangeFaxNumberFormProvider, RemoveFaxNumberFormProvider}
 import models.Mode
 import navigation.Navigator
@@ -37,6 +37,7 @@ class RemoveFaxNumberController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   formProvider: RemoveFaxNumberFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: RemoveFaxNumberView
@@ -46,22 +47,21 @@ class RemoveFaxNumberController @Inject() (
 
   private val form = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
-    request.userAnswers.get(ChangeFaxNumberPage) match {
-      case Some(faxNumber) =>
-        val preparedForm = request.userAnswers.get(RemoveFaxNumberPage).fold(form)(form.fill)
-
-        Ok(view(preparedForm, faxNumber, mode))
-
-      case None =>
-        Redirect(
-          controllers.routes.JourneyRecoveryController.onPageLoad()
-        )
+  def onPageLoad(mode: Mode): Action[AnyContent] =
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
+      request.userAnswers.get(ChangeFaxNumberPage) match {
+        case Some(faxNumber) =>
+          val preparedForm = request.userAnswers.get(RemoveFaxNumberPage).fold(form)(form.fill)
+          Ok(view(preparedForm, faxNumber, mode))
+        case None            =>
+          Redirect(
+            controllers.routes.JourneyRecoveryController.onPageLoad()
+          )
+      }
     }
-  }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(ChangeFaxNumberPage) match {
         case Some(faxNumber) =>
           form
