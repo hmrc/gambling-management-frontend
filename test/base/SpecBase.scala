@@ -19,8 +19,8 @@ package base
 import com.typesafe.config.ConfigFactory
 import config.AppConfig
 import controllers.actions.*
-import models.UserAnswers
-import pages.AgentClientsPage
+import models.{BusinessDetails, UserAnswers}
+import pages.{AgentClientsPage, BusinessDetailsPage}
 import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.stream.Materializer
 import org.scalamock.scalatest.MockFactory
@@ -58,6 +58,12 @@ trait SpecBase
 
   def agentUserAnswersWithNoClients: UserAnswers = emptyUserAnswers.set(AgentClientsPage, Nil).success.value
 
+  def agentUserAnswersWithBusinessDetails: UserAnswers =
+    agentUserAnswersWithNoClients
+      .set(BusinessDetailsPage, BusinessDetails(None, None, None, None, None, None, None, None))
+      .success
+      .value
+
   def messages(app: Application): Messages = app.injector.instanceOf[MessagesApi].preferred(FakeRequest())
 
   protected def applicationBuilder(
@@ -68,6 +74,7 @@ trait SpecBase
     new GuiceApplicationBuilder()
       .overrides(
         bind[DataRequiredAction].to[DataRequiredActionImpl],
+        bind[BusinessDetailsRequiredAction].to[BusinessDetailsRequiredActionImpl],
         bind[AuthorisedAction].toInstance(
           if (isAgent)
             new FakeAgentIdentifierAction(stubControllerComponents().parsers)
@@ -91,6 +98,7 @@ trait SpecBase
     new GuiceApplicationBuilder()
       .overrides(
         bind[DataRequiredAction].to[DataRequiredActionImpl],
+        bind[BusinessDetailsRequiredAction].to[BusinessDetailsRequiredActionImpl],
         bind[AuthorisedAction].to[FakeIdentifierAction],
         bind[AgentOnlyAction].to[DefaultAgentOnlyAction],
         bind[DataRetrievalAction].toInstance(new FakeDataRetrievalAction(userAnswers)),

@@ -39,6 +39,7 @@ class ChangeBusinessContactController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   gamblingConnector: GamblingConnector,
   val controllerComponents: MessagesControllerComponents,
   view: ChangeBusinessContactView
@@ -46,24 +47,25 @@ class ChangeBusinessContactController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
+  def onPageLoad(mode: Mode): Action[AnyContent] =
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
 
-    val answers     = request.userAnswers
-    val summaryList = SummaryListViewModel(
-      rows = ContactNumbersSummary.rows(answers) ++
-        FaxNumberSummary.rows(answers) ++
-        EmailAddressSummary.rows(answers)
-    )
+      val answers     = request.userAnswers
+      val summaryList = SummaryListViewModel(
+        rows = ContactNumbersSummary.rows(answers) ++
+          FaxNumberSummary.rows(answers) ++
+          EmailAddressSummary.rows(answers)
+      )
 
-    val backLink = Some(
-      controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
-    )
+      val backLink = Some(
+        controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
+      )
 
-    Ok(view(summaryList, mode, backLink))
-  }
+      Ok(view(summaryList, mode, backLink))
+    }
 
   def onSubmit(): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(ChangeContactNumbersPage) match {
 
         case Some(ContactNumbers(phoneNumber, mobileNumber))

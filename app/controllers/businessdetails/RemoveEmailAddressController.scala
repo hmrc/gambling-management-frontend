@@ -17,7 +17,7 @@
 package controllers.businessdetails
 
 import com.google.inject.Inject
-import controllers.actions.{AgentOnlyAction, DataRequiredAction, DataRetrievalAction}
+import controllers.actions.{AgentOnlyAction, BusinessDetailsRequiredAction, DataRequiredAction, DataRetrievalAction}
 import forms.businessdetails.RemoveEmailAddressFormProvider
 import models.Mode
 import navigation.Navigator
@@ -37,6 +37,7 @@ class RemoveEmailAddressController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   formProvider: RemoveEmailAddressFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: RemoveEmailAddressView
@@ -46,17 +47,18 @@ class RemoveEmailAddressController @Inject() (
 
   private val form = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
-    request.userAnswers.get(ChangeEmailAddressPage) match {
-      case Some(emailAddress) =>
-        val preparedForm = request.userAnswers.get(RemoveEmailAddressPage).fold(form)(form.fill)
-        Ok(view(preparedForm, emailAddress, mode))
-      case None               => Redirect(controllers.routes.JourneyRecoveryController.onPageLoad())
+  def onPageLoad(mode: Mode): Action[AnyContent] =
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
+      request.userAnswers.get(ChangeEmailAddressPage) match {
+        case Some(emailAddress) =>
+          val preparedForm = request.userAnswers.get(RemoveEmailAddressPage).fold(form)(form.fill)
+          Ok(view(preparedForm, emailAddress, mode))
+        case None               => Redirect(controllers.routes.JourneyRecoveryController.onPageLoad())
+      }
     }
-  }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(ChangeEmailAddressPage) match {
         case Some(emailAddress) =>
           form

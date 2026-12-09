@@ -55,7 +55,7 @@ class ChangeContactNumbersControllerSpec extends SpecBase with MockitoSugar {
   val validContactNumbersBoth: ContactNumbers  = ContactNumbers(Some(validPhoneNumber), Some(validMobileNumber))
 
   val baseAnswers: UserAnswers =
-    agentUserAnswersWithNoClients.set(ChangeEmailAddressPage, "test@email.co.uk").success.value
+    agentUserAnswersWithBusinessDetails.set(ChangeEmailAddressPage, "test@email.co.uk").success.value
 
   lazy val phoneNumberRoute: String       = routes.ChangeContactNumbersController.onPageLoad().url
   lazy val phoneNumberSubmitRoute: String = routes.ChangeContactNumbersController.onSubmit().url
@@ -313,5 +313,27 @@ class ChangeContactNumbersControllerSpec extends SpecBase with MockitoSugar {
       }
     }
 
+
+    "must redirect to check business details for a GET if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(GET, phoneNumberRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a POST if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(POST, phoneNumberSubmitRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
+      }
+    }
   }
 }
