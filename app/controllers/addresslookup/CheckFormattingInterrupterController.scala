@@ -70,7 +70,9 @@ class CheckFormattingInterrupterController @Inject() (
           println(s"fullAddress =${address.fullAddress}")
           // BusinessDetailsPage doesnt need updating as CheckBusinessDetailsController loads bd everytime, and BusinessDetailsPage is never read
           // TODO : OUT OF SCOPE - compare FULL agent address from Page object with ADLK-address??? check they actaully changed something???
-          //
+          // READ THIS : https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1456275656/Agent+Address+Lookup+incompatibilities%C2%A0
+
+          // My Notes :  (so probably dont make sense :)
           // discard ORG Name
           // if line 2,3,4 empty, then postcode moved up, otherwise postcode deleted and SHOW TRIMMMED PAGE
           // countries with brackets = sanatise and dont tell ??  ONLY CODE IS RETURNED / STORED
@@ -82,14 +84,13 @@ class CheckFormattingInterrupterController @Inject() (
 
           for {
 
-            userAnswersWithAddress <- Future.fromTry(
-                                        request.userAnswers.set(AddressFromLookupPage, formattedAddress)
-                                      ) // TODO IF change1 || changed 2 THEN ONLY DO THIS
+            // TODO ONLY DO THIS IF change1 || changed 2
+            userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, formattedAddress))
             _                      <- sessionRepository.set(userAnswersWithAddress)
           } yield
-            // IF change1 || changed 2 THEN display CheckFormattingInterrupterView
-            // ELSE submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
-            Redirect(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()) // TODO
+            // TODO   IF change1 || changed 2 THEN display CheckFormattingInterrupterView
+            // TODO   ELSE submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
+            Redirect(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()) // TODO Redirect to BD-BA-CNF
 
         case None => Future.successful(Redirect(controllers.routes.JourneyRecoveryController.onPageLoad()))
       }
@@ -101,7 +102,7 @@ class CheckFormattingInterrupterController @Inject() (
 
         case Some(address) =>
 
-          // submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
+          // TODO: submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
           Redirect(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()) // TODO
 
         case None =>
@@ -125,12 +126,11 @@ class CheckFormattingInterrupterController @Inject() (
 
   def sanitise(str: String): String =
     // REPLACE ALL   @#$%*+=?!~;:<>_`(){}[]  WITH EMPTY CHAR
-    //    val strrr = "abc1@2#3$4*5(6)7{8}9[10]11<12\\13/14;15:16`17_18~"
-    //    println(s"sanitise =${sanitise(strrr)}")
+    //   use this to test it  val strrr = "abc1@2#3$4*5(6)7{8}9[10]11<12\\13/14;15:16`17_18~"   println(s"sanitise =${sanitise(strrr)}")
     str.replaceAll("[@#$%*+=?!~;:<>`_\\(\\)\\{\\}\\[\\]]", "")
 
   private def isIomOrCiAddress(address: AddressFromLookup): Boolean =
-    // TODO: maybe move this to Chris submission class function
+    // TODO: maybe move this to Chris submission class function if it's needed
     // Remove country when GB, IM, GG and JY country codes are used
     // or create new function to check country code
     address.postcode.exists { postcode =>
