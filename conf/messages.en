@@ -204,7 +204,7 @@ changeEmailAddress.title = What is the email address for this business?
 changeEmailAddress.heading = What is the email address for this business?
 changeEmailAddress.caption = Check business details
 changeEmailAddress.error.required = Enter an email address for this business
-changeEmailAddress.error.invalid = The email address must only include letters a to z, numbers 0 to 9, dots, hyphens or underscores, with one @ symbol in the middle, like name@example.com
+changeEmailAddress.error.invalid = Enter an email address in the correct format, like name@example.com
 changeEmailAddress.error.length = The email address must be 70 characters or less
 
 removeEmailAddress.title = Are you sure you want to remove the email address?
