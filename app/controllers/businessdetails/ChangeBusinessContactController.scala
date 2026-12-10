@@ -18,9 +18,9 @@ package controllers.businessdetails
 
 import connectors.GamblingConnector
 import controllers.actions.*
+import models.Mode
 import models.agent.ContactNumbers
 import models.businessdetails.BusinessContactDetailSubmission
-import models.Mode
 import pages.businessdetails.{BusinessContactDetailConfirmationPage, ChangeContactNumbersPage, ChangeEmailAddressPage, ChangeFaxNumberPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}

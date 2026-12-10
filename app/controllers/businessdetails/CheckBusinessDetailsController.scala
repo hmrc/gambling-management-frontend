@@ -53,13 +53,16 @@ class CheckBusinessDetailsController @Inject() (
 
   def onPageLoad(): Action[AnyContent] = (agentOnly andThen getData andThen requireData).async { implicit request =>
     given HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
-    gamblingService.getAgentDetails.flatMap {
+    gamblingService.getAgentDetails.flatMap { //  MGD_DC_AGENT_PK.GET_AGENT_DETAILS   MGD_DC_AGENT_PK_body.sql
       case Left(GamblingError.NotFound) =>
         logger.info(s"Agent details were not found for ${request.mgdRegNum}")
         Future.successful(Redirect(controllers.routes.PageNotFoundController.onPageLoad()))
       case Left(_)                      =>
         Future.successful(Redirect(controllers.routes.SystemErrorController.onPageLoad()))
       case Right(agentDetails)          =>
+        // TODO : store agentDetails in session page object? probably not needed
+        // TODO : DONE map all 6 address lines to businessDetails and show in View?
+        // TODO : only show country on VIEW if NOT UK. blank lines should not be shown
         val bd       = BusinessDetails.fromAgentDetails(agentDetails)
         val backLink = Some(controllers.agent.routes.ManageYourDetailsController.onPageLoad().url)
         updateUserAnswersFromBusinessDetails(bd, request).map(answers => Ok(view(bd, backLink)))
