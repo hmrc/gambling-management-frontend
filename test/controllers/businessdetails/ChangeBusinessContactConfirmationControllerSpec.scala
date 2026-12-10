@@ -95,7 +95,7 @@ class ChangeBusinessContactConfirmationControllerSpec extends SpecBase {
       }
     }
 
-    "must redirect to journey recovery when response is not present" in {
+    "must redirect to check business details when business details have not been retrieved" in {
 
       val application =
         applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
@@ -113,7 +113,29 @@ class ChangeBusinessContactConfirmationControllerSpec extends SpecBase {
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.routes.JourneyRecoveryController.onPageLoad().url
+          routes.CheckBusinessDetailsController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details when business details have been retrieved but there is no submission response in session" in {
+
+      val application =
+        applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
+
+      running(application) {
+
+        val request =
+          FakeRequest(
+            GET,
+            routes.ChangeBusinessContactConfirmationController.onPageLoad().url
+          )
+
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        redirectLocation(result).value mustEqual
+          routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
   }

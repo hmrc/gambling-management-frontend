@@ -39,7 +39,7 @@ class ChangeBusinessNameConfirmationController @Inject() (
     request.userAnswers.get(BusinessNameConfirmationPage) match {
       case Some(response) =>
         Ok(view(response.acknowledgementReference, routes.CheckBusinessDetailsController.onPageLoad().url))
-      case None           => Redirect(controllers.routes.JourneyRecoveryController.onPageLoad())
+      case None           => Redirect(routes.CheckBusinessDetailsController.onPageLoad())
     }
   }
 }

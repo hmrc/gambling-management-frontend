@@ -53,7 +53,7 @@ class RemoveEmailAddressController @Inject() (
         case Some(emailAddress) =>
           val preparedForm = request.userAnswers.get(RemoveEmailAddressPage).fold(form)(form.fill)
           Ok(view(preparedForm, emailAddress, mode))
-        case None               => Redirect(controllers.routes.JourneyRecoveryController.onPageLoad())
+        case None               => Redirect(routes.CheckBusinessDetailsController.onPageLoad())
       }
     }
 
@@ -71,7 +71,7 @@ class RemoveEmailAddressController @Inject() (
                   _              <- sessionRepository.set(updatedAnswers)
                 } yield Redirect(navigator.nextPage(RemoveEmailAddressPage, mode, updatedAnswers))
             )
-        case None               => Future.successful(Redirect(controllers.routes.JourneyRecoveryController.onPageLoad()))
+        case None               => Future.successful(Redirect(routes.CheckBusinessDetailsController.onPageLoad()))
       }
     }
 }
