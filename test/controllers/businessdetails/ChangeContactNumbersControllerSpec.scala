@@ -313,7 +313,6 @@ class ChangeContactNumbersControllerSpec extends SpecBase with MockitoSugar {
       }
     }
 
-
     "must redirect to check business details for a GET if business details have not been retrieved" in {
       val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
       running(application) {

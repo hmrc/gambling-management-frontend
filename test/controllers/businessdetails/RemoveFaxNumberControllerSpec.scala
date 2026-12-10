@@ -202,7 +202,7 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
       }
     }
 
-    "must redirect to Journey Recovery for a GET when the fax number is not found" in {
+    "must redirect to check business details for a GET when the fax number is not found" in {
 
       val application =
         applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
@@ -217,11 +217,11 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.routes.JourneyRecoveryController.onPageLoad().url
+          routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
 
-    "must redirect to Journey Recovery for a POST when the fax number is not found" in {
+    "must redirect to check business details for a POST when the fax number is not found" in {
 
       val application =
         applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
@@ -237,7 +237,7 @@ class RemoveFaxNumberControllerSpec extends SpecBase with MockitoSugar {
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.routes.JourneyRecoveryController.onPageLoad().url
+          routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
 

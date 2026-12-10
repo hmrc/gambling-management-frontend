@@ -186,7 +186,7 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
       }
     }
 
-    "must redirect to Journey Recovery for a GET when the email address is not found" in {
+    "must redirect to check business details for a GET when the email address is not found" in {
       val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
       running(application) {
         val request = FakeRequest(GET, removeEmailAddressRoute)
@@ -195,11 +195,11 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.routes.JourneyRecoveryController.onPageLoad().url
+          routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
 
-    "must redirect to Journey Recovery for a POST when the email address is not found" in {
+    "must redirect to check business details for a POST when the email address is not found" in {
       val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
       running(application) {
         val request = FakeRequest(POST, removeEmailAddressRoute).withFormUrlEncodedBody(("value", "true"))
@@ -208,7 +208,7 @@ class RemoveEmailAddressControllerSpec extends SpecBase with MockitoSugar {
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.routes.JourneyRecoveryController.onPageLoad().url
+          routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
 

@@ -55,7 +55,7 @@ class RemoveFaxNumberController @Inject() (
           Ok(view(preparedForm, faxNumber, mode))
         case None            =>
           Redirect(
-            controllers.routes.JourneyRecoveryController.onPageLoad()
+            routes.CheckBusinessDetailsController.onPageLoad()
           )
       }
     }
@@ -80,7 +80,7 @@ class RemoveFaxNumberController @Inject() (
         case None =>
           Future.successful(
             Redirect(
-              controllers.routes.JourneyRecoveryController.onPageLoad()
+              routes.CheckBusinessDetailsController.onPageLoad()
             )
           )
       }
