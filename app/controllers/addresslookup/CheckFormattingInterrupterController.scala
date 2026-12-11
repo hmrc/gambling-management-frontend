@@ -79,22 +79,28 @@ class CheckFormattingInterrupterController @Inject() (
           // country size = 27 , but 30 on DB - ONLY APX 2 chars IS RETURNED AS CODE - do we map it to description
           // does ORG show on select+confirm page even when flag is false? = Yes for confirm, Not sure about SelectPage
 
-          val (sanitisedAddress, changed1) = sanitiseAddress(address)
-          val (formattedAddress, changed2) = formatAddress(sanitisedAddress)
+          val add1                          = removeCountryForGB_IM_GG_JY_Codes(address)
+          val sanitisedAddress              = sanitiseAddress(add1)
+          val add3                          = removeSpecialCharactersInCountryNames(sanitisedAddress)
+          val (truncatedAddress, changed_1) = formatAddress(add3)
+          val (formattedAddress, changed_2) = formatAddress(truncatedAddress)
+//          val (formattedAddress, changed_3) = formatAddress(truncatedAddress)  TODO: each special reformat M2 M4 M5
+//          val (formattedAddress, changed_4) = formatAddress(truncatedAddress)
+//          val (formattedAddress, changed_5) = formatAddress(truncatedAddress)
 
           for {
 
-            // TODO ONLY DO THIS IF change1 || changed 2
+            // TODO ONLY DO THIS IF change1 || changed 2 - OR MAYBE EASIER TO JUST WRITE IT EVERYTIME, otherwise need to add changedFlag to removeCountryForGB_IM_GG_JY_Codes, etc
             userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, formattedAddress))
             _                      <- sessionRepository.set(userAnswersWithAddress)
           } yield
-            // TODO   IF change1 || changed 2 THEN display CheckFormattingInterrupterView
-            // TODO   ELSE submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
+            // TODO   IF changed_1 || changed_3 || etc THEN display CheckFormattingInterrupterView
+            // TODO   ELSE IF submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
             Redirect(
               controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()
             ) // TODO Redirect to BD-BA-CNF
 
-        case None => Future.successful(Redirect(controllers.routes.JourneyRecoveryController.onPageLoad()))
+        case None => Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
       }
     }
 
@@ -109,14 +115,26 @@ class CheckFormattingInterrupterController @Inject() (
 
         case None =>
           Redirect(
-            controllers.routes.JourneyRecoveryController.onPageLoad()
+            controllers.agent.routes.ManageYourDetailsController.onPageLoad()
           )
       }
     }
 
-  def sanitiseAddress(address: AddressFromLookup): (AddressFromLookup, Boolean) = {
+  def removeCountryForGB_IM_GG_JY_Codes(address: AddressFromLookup): AddressFromLookup =
+    // TODO
+    address
+
+  def sanitiseAddress(address: AddressFromLookup): AddressFromLookup =
+    // TODO sanitise each line of address
+    address
+
+  def removeSpecialCharactersInCountryNames(address: AddressFromLookup): AddressFromLookup =
+    // TODO
+    address
+
+  def truncateAddressAll6Lines(address: AddressFromLookup): (AddressFromLookup, Boolean) = {
     val changed = false
-    // TODO sanitise each line of address, and create "changed" flag TRUE if any changes were made
+    // TODO truncate each line of address, and create "changed" flag TRUE if any changes were made
     (address, changed)
   }
 

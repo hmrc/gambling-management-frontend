@@ -25,7 +25,6 @@ import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
 import services.AddressLookupService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import utils.FlagsUtil.checkIfChanged
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -53,7 +52,7 @@ class AddressLookupController @Inject() (
               .url
               .stripSuffix("?id="),
             labels = AddressLookupSectionLabels.businessAddress,
-            booleans = ConfigBooleanValues(ukMode = false, showOrganisation = false, showSearchAgain = true)
+            booleans = ConfigBooleanValues(ukMode = false, showOrganisation = true, showSearchAgain = true)
           )
         )
         .map(Redirect(_))

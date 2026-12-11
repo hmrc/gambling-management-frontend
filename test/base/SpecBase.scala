@@ -98,78 +98,82 @@ trait SpecBase
       )
 
   protected val testAppConfig = new AppConfig(
-    Configuration(ConfigFactory.parseString("""
-                                              |host = "http://localhost:9000"
-                                              | mongodb {
-                                              |  timeToLiveInSeconds = 900
-                                              | }
-                                              | urls {
-                                              |  variationsFrontend = "http://foo.com/variations"
-                                              |  makePayment = "http://foo.com/pay"
-                                              |  landpFrontend = "http://foo.com/landp"
-                                              |  filingFrontend = "http://foo.com/filing"
-                                              |  login = "http://foo.com/login"
-                                              |  loginContinue = "http://foo.com/bar"
-                                              |  signOut = "http://foo.com/sign-out"
-                                              |  homePageUrl = "http://foo.com/home"
-                                              |  accessibilityStatementUrl = "http://foo.com/accessibility-statement"
-                                              |  betaFeedbackUrl = "http://foo.com/beta-feedback"
-                                              |  researchUrl = "http://foo.com/research"
-                                              | }
-                                              |  timeout-dialog {
-                                              |   timeout   = 10
-                                              |   countdown = 5
-                                              | }
-                                              | client-list-check {
-                                              |  poll {
-                                              |   interval-seconds = 5
-                                              |   max-wait-seconds = 45
-                                              |  }
-                                              | }
-                                              | contact-frontend {
-                                              |  host      = "http://localhost:9250"
-                                              |  serviceId = "gambling-management-frontend"
-                                              |}
-                                              |
-                                              |address-lookup {
-                                              |  home-nav-href = "http://manage-gambling-tax/manage-your-machine-games-duty/home"
-                                              |  deskpro-service-name = "gambling-management-frontend"
-                                              |  timeout-amount = 900
-                                              |  timeout-url = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem"
-                                              |  timeout-keep-alive-url = "http://localhost:9000/manage-gambling-tax/refresh-session"
-                                              |}
-                                              |
-                                              |microservice {
-                                              |    services {
-                                              |      auth {
-                                              |        protocol = http
-                                              |        host     = localhost
-                                              |        port     = 8500
-                                              |      }
-                                              |
-                                              |      feedback-frontend {
-                                              |        protocol = http
-                                              |        host     = localhost
-                                              |        port     = 9514
-                                              |      }
-                                              |
-                                              |      address-lookup-frontend {
-                                              |        protocol = "http"
-                                              |        host     = "localhost"
-                                              |        port     = 9028
-                                              |      }
-                                              |
-                                              |      accessibility-statement {
-                                              |        protocol = "http"
-                                              |        host     = "localhost"
-                                              |        port     = 12346
-                                              |      }
-                                              |    }
-                                              |}
-                                              |features {
-                                              |  welsh-translation: false
-                                              |}
-                                              |""".stripMargin))
+    Configuration(
+      ConfigFactory.parseString(
+        """
+          |host = "http://localhost:9000"
+          | mongodb {
+          |  timeToLiveInSeconds = 900
+          | }
+          | urls {
+          |  variationsFrontend = "http://foo.com/variations"
+          |  makePayment = "http://foo.com/pay"
+          |  landpFrontend = "http://foo.com/landp"
+          |  filingFrontend = "http://foo.com/filing"
+          |  login = "http://foo.com/login"
+          |  loginContinue = "http://foo.com/bar"
+          |  signOut = "http://foo.com/sign-out"
+          |  homePageUrl = "http://foo.com/home"
+          |  accessibilityStatementUrl = "http://foo.com/accessibility-statement"
+          |  betaFeedbackUrl = "http://foo.com/beta-feedback"
+          |  researchUrl = "http://foo.com/research"
+          | }
+          |  timeout-dialog {
+          |   timeout   = 10
+          |   countdown = 5
+          | }
+          | client-list-check {
+          |  poll {
+          |   interval-seconds = 5
+          |   max-wait-seconds = 45
+          |  }
+          | }
+          | contact-frontend {
+          |  host      = "http://localhost:9250"
+          |  serviceId = "gambling-management-frontend"
+          |}
+          |
+          |address-lookup {
+          |  home-nav-href = "http://manage-gambling-tax/manage-your-machine-games-duty/home"
+          |  deskpro-service-name = "gambling-management-frontend"
+          |  timeout-amount = 900
+          |  timeout-url = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem"
+          |  timeout-keep-alive-url = "http://localhost:9000/manage-gambling-tax/refresh-session"
+          |}
+          |
+          |microservice {
+          |    services {
+          |      auth {
+          |        protocol = http
+          |        host     = localhost
+          |        port     = 8500
+          |      }
+          |
+          |      feedback-frontend {
+          |        protocol = http
+          |        host     = localhost
+          |        port     = 9514
+          |      }
+          |
+          |      address-lookup-frontend {
+          |        protocol = "http"
+          |        host     = "localhost"
+          |        port     = 9028
+          |      }
+          |
+          |      accessibility-statement {
+          |        protocol = "http"
+          |        host     = "localhost"
+          |        port     = 12346
+          |      }
+          |    }
+          |}
+          |features {
+          |  welsh-translation: false
+          |}
+          |""".stripMargin
+      )
+    )
   )
 
   def normalize(html: String): String =

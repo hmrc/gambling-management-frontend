@@ -37,17 +37,17 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
 
   trait Setup {
     implicit val ec: ExecutionContext = ExecutionContext.global
-    implicit val hc: HeaderCarrier = HeaderCarrier()
-    val app = applicationBuilder().build()
+    implicit val hc: HeaderCarrier    = HeaderCarrier()
+    val app                           = applicationBuilder().build()
 
     val mockConnector = mock[AddressLookupConnector]
-    val mockConfig = testAppConfig
-    val service = new AddressLookupService(mockConnector, testAppConfig)
+    val mockConfig    = testAppConfig
+    val service       = new AddressLookupService(mockConnector, testAppConfig)
 
     val businessAddressConfig = SectionConfig(
       callback =
         mockConfig.host + controllers.addresslookup.routes.AddressLookupController.callback("").url.stripSuffix("?id="),
-      labels   = AddressLookupSectionLabels.businessAddress,
+      labels = AddressLookupSectionLabels.businessAddress,
       booleans = ConfigBooleanValues(ukMode = true, showOrganisation = false, showSearchAgain = true)
     )
 
@@ -61,7 +61,7 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
       "must initialise an Address Lookup journey with a callback URL and return the on-ramp URL" in new Setup {
 
         val configCaptor = ArgumentCaptor.forClass(classOf[AddressLookupConfigSettings])
-        val onRampUrl = "/change-business-details/change-address/address-lookup/on-ramp"
+        val onRampUrl    = "/change-business-details/change-address/address-lookup/on-ramp"
 
         when(mockConnector.initJourney(any[AddressLookupConfigSettings])(any[HeaderCarrier]))
           .thenReturn(Future.successful(onRampUrl))
@@ -83,8 +83,8 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
         config.options.ukMode mustBe true
         config.options.selectPageConfig.showSearchAgainLink mustBe true
         config.options.timeoutConfig mustBe models.addresslookup.TimeoutConfig(
-          timeoutAmount       = 900,
-          timeoutUrl          = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem",
+          timeoutAmount = 900,
+          timeoutUrl = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem",
           timeoutKeepAliveUrl = "http://localhost:9000/manage-gambling-tax/refresh-session"
         )
 
