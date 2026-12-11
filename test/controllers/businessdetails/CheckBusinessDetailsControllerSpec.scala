@@ -40,6 +40,9 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
     addressLine1 = Some("123 Business road"),
     addressLine2 = Some("Business"),
     addressLine3 = Some("London"),
+    addressLine4 = Some("Greater London"),
+    country = Some("GB"),
+    postcode = Some("AB1 2CD"),
     phoneNumber = Some("0191 202 2500"),
     mobileNumber = Some("07890 123 456"),
     faxNumber = Some("0800 202 2500"),
@@ -87,6 +90,8 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
           "123 Business road",
           "Business",
           "London",
+          "Greater London",
+          "AB1 2CD",
           "0191 202 2500",
           "07890 123 456",
           "0800 202 2500",
@@ -95,7 +100,10 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
 
         val captor = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepo).set(captor.capture())
-        captor.getValue.get(BusinessDetailsPage).value mustEqual businessDetails.copy(businessName = Some("Agent 1"))
+        captor.getValue.get(BusinessDetailsPage).value mustEqual businessDetails.copy(
+          businessName = Some("Agent 1"),
+          country = None
+        )
         captor.getValue.get(BusinessNamePage).value mustEqual "Agent 1"
         captor.getValue.get(ChangeContactNumbersPage).value mustEqual ContactNumbers(
           Some("0191 202 2500"),

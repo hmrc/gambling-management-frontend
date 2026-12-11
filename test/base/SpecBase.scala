@@ -130,6 +130,15 @@ trait SpecBase
                                               |  host      = "http://localhost:9250"
                                               |  serviceId = "gambling-management-frontend"
                                               |}
+                                              |
+                                              |address-lookup {
+                                              |  home-nav-href = "http://manage-gambling-tax/manage-your-machine-games-duty/home"
+                                              |  deskpro-service-name = "gambling-management-frontend"
+                                              |  timeout-amount = 900
+                                              |  timeout-url = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem"
+                                              |  timeout-keep-alive-url = "http://localhost:9000/manage-gambling-tax/refresh-session"
+                                              |}
+                                              |
                                               |microservice {
                                               |    services {
                                               |      auth {
@@ -142,6 +151,18 @@ trait SpecBase
                                               |        protocol = http
                                               |        host     = localhost
                                               |        port     = 9514
+                                              |      }
+                                              |
+                                              |      address-lookup-frontend {
+                                              |        protocol = "http"
+                                              |        host     = "localhost"
+                                              |        port     = 9028
+                                              |      }
+                                              |
+                                              |      accessibility-statement {
+                                              |        protocol = "http"
+                                              |        host     = "localhost"
+                                              |        port     = 12346
                                               |      }
                                               |    }
                                               |}

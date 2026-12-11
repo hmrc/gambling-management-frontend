@@ -60,9 +60,6 @@ class CheckBusinessDetailsController @Inject() (
       case Left(_)                      =>
         Future.successful(Redirect(controllers.routes.SystemErrorController.onPageLoad()))
       case Right(agentDetails)          =>
-        // TODO : store agentDetails in session page object? probably not needed
-        // TODO : DONE map all 6 address lines to businessDetails and show in View?
-        // TODO : only show country on VIEW if NOT UK. blank lines should not be shown
         val bd       = BusinessDetails.fromAgentDetails(agentDetails)
         val backLink = Some(controllers.agent.routes.ManageYourDetailsController.onPageLoad().url)
         updateUserAnswersFromBusinessDetails(bd, request).map(answers => Ok(view(bd, backLink)))

@@ -27,11 +27,14 @@ import scala.jdk.CollectionConverters.*
 
 class CheckBusinessDetailsViewSpec extends SpecBase {
 
-  private val details = BusinessDetails(
+  private val detailsUK = BusinessDetails(
     businessName = Some("Agent 1"),
     addressLine1 = Some("123 Business road"),
     addressLine2 = Some("Business"),
-    addressLine3 = Some("London"),
+    addressLine3 = None,
+    addressLine4 = Some("London"),
+    country = None,
+    postcode = Some("SW1 1EE"),
     phoneNumber = Some("0191 202 2500"),
     mobileNumber = Some("07890 123 456"),
     faxNumber = Some("0800 202 2500"),
@@ -53,25 +56,27 @@ class CheckBusinessDetailsViewSpec extends SpecBase {
       val request       = FakeRequest()
       implicit val msgs = messages(app)
 
-      val doc = Jsoup.parse(view(details, None)(request, msgs).body)
+      val doc = Jsoup.parse(view(detailsUK, None)(request, msgs).body)
 
       doc.title() must include(msgs("checkBusinessDetails.title"))
       doc.select("h1").text() mustEqual msgs("checkBusinessDetails.heading")
     }
 
-    "must render each row with its value and a Change link" in {
+    "must render each row with its value and a Change link for UK Address" in {
       val app           = applicationBuilder().build()
       val view          = app.injector.instanceOf[CheckBusinessDetailsView]
       val request       = FakeRequest()
       implicit val msgs = messages(app)
 
-      val doc = Jsoup.parse(view(details, None)(request, msgs).body)
+      val doc = Jsoup.parse(view(detailsUK, None)(request, msgs).body)
 
       def valueFor(keyText: String): String =
         rowFor(doc, keyText).select(".govuk-summary-list__value").text()
 
       valueFor(msgs("checkBusinessDetails.businessName")) mustEqual "Agent 1"
-      valueFor(msgs("checkBusinessDetails.businessAddress")) mustEqual "123 Business road Business London"
+      valueFor(
+        msgs("checkBusinessDetails.businessAddress")
+      ) mustEqual "123 Business road Business London SW1 1EE"
       valueFor(msgs("checkBusinessDetails.contactDetails.heading")) mustEqual
         "Phone number: 0191 202 2500 Mobile number: 07890 123 456 Fax number: 0800 202 2500 Email address: sarah.phillips@example.com"
 
@@ -89,7 +94,13 @@ class CheckBusinessDetailsViewSpec extends SpecBase {
       rowFor(doc, msgs("checkBusinessDetails.businessAddress"))
         .select(".govuk-summary-list__actions a")
         .text() mustEqual s"""${msgs("site.change")} ${msgs("checkBusinessDetails.businessAddress")}"""
-      // TODO - add check for url href
+
+      rowFor(doc, msgs("checkBusinessDetails.businessAddress"))
+        .select(".govuk-summary-list__actions a")
+        .eachAttr("href")
+        .toArray must contain(
+        controllers.addresslookup.routes.AddressLookupController.initialise().url
+      )
 
       rowFor(doc, msgs("checkBusinessDetails.contactDetails.heading"))
         .select(".govuk-summary-list__actions a")
@@ -110,7 +121,7 @@ class CheckBusinessDetailsViewSpec extends SpecBase {
       implicit val msgs = messages(app)
 
       val doc = Jsoup.parse(
-        view(details.copy(phoneNumber = None, mobileNumber = None, faxNumber = None, emailAddress = None), None)(
+        view(detailsUK.copy(phoneNumber = None, mobileNumber = None, faxNumber = None, emailAddress = None), None)(
           FakeRequest(),
           msgs
         ).body
@@ -129,7 +140,7 @@ class CheckBusinessDetailsViewSpec extends SpecBase {
       val request       = FakeRequest()
       implicit val msgs = messages(app)
 
-      val doc = Jsoup.parse(view(details, None)(request, msgs).body)
+      val doc = Jsoup.parse(view(detailsUK, None)(request, msgs).body)
 
       val link =
         doc

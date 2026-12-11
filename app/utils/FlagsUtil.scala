@@ -24,7 +24,7 @@ import play.api.libs.json.Reads
 
 import scala.concurrent.ExecutionContext
 
-object FlagsUtil {  // TODO might not need
+object FlagsUtil { // TODO might not need
   def checkFlag(
     userAnswers: UserAnswers,
     changesPage: QuestionPage[Boolean],

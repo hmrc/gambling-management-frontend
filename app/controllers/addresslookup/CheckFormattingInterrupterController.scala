@@ -90,7 +90,9 @@ class CheckFormattingInterrupterController @Inject() (
           } yield
             // TODO   IF change1 || changed 2 THEN display CheckFormattingInterrupterView
             // TODO   ELSE submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
-            Redirect(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()) // TODO Redirect to BD-BA-CNF
+            Redirect(
+              controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()
+            ) // TODO Redirect to BD-BA-CNF
 
         case None => Future.successful(Redirect(controllers.routes.JourneyRecoveryController.onPageLoad()))
       }
