@@ -55,3 +55,27 @@ class AppConfig @Inject() (config: Configuration):
 
   lazy val portalHomeUrl       = s"$host/home"
   lazy val organisationBackUrl = s"$host/business-account"
+
+  lazy val addressLookupFrontendBaseUrl: String =
+    config.get[Service]("microservice.services.address-lookup-frontend").baseUrl
+
+  lazy val addressLookupHomeNavHref: String =
+    config.get[String]("address-lookup.home-nav-href")
+
+  private val accessibilityHost: String =
+    config.get[Service]("microservice.services.accessibility-statement").baseUrl
+
+  def accessibilityFooterUrl = s"$accessibilityHost/accessibility-statement/gambling-variations-frontend"
+
+  lazy val addressLookupDeskProServiceName: String =
+    config.get[String]("address-lookup.deskpro-service-name")
+
+  lazy val addressLookupTimeoutAmount: Int =
+    config.get[Int]("address-lookup.timeout-amount")
+
+  lazy val addressLookupTimeoutUrl: String =
+    config.get[String]("address-lookup.timeout-url")
+
+  lazy val addressLookupTimeoutKeepAliveUrl: String =
+    config.get[String]("address-lookup.timeout-keep-alive-url")
+  lazy val retrieveAddressUrl: String               = addressLookupFrontendBaseUrl + "/api/v2/confirmed"

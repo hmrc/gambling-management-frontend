@@ -82,3 +82,10 @@ POST        /agent/business-details/confirm-business-name            controllers
 
 GET         /agent/business-details/change-business-contact-details/confirmation        controllers.businessdetails.ChangeBusinessContactConfirmationController.onPageLoad(mode: Mode = NormalMode)
 GET         /agent/change-business-details/business-name/confirmation                   controllers.businessdetails.ChangeBusinessNameConfirmationController.onPageLoad()
+
+# Address Lookup
+GET        /address-lookup                              controllers.addresslookup.AddressLookupController.initialise()
+GET        /address-lookup/callback                     controllers.addresslookup.AddressLookupController.callback(id: String)
+GET        /change-business-details/change-address/check-address-format  controllers.addresslookup.CheckFormattingInterrupterController.onPageLoad(mode: Mode = NormalMode)
+POST       /change-business-details/change-address/check-address-format  controllers.addresslookup.CheckFormattingInterrupterController.onSubmit(mode: Mode = NormalMode)
+

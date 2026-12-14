@@ -59,8 +59,8 @@
         row("checkBusinessDetails.businessName", Text(details.businessName.getOrElse("")), controllers.businessdetails.routes.BusinessNameController.onPageLoad().url),
         row(
             "checkBusinessDetails.businessAddress",
-            HtmlContent(api.Html(Seq(details.addressLine1, details.addressLine2, details.addressLine3).flatten.map(HtmlFormat.escape(_).body).mkString("<br>"))),
-            "#"
+            HtmlContent(api.Html(Seq(details.addressLine1, details.addressLine2, details.addressLine3, details.addressLine4, details.postcode, details.country).flatten.map(HtmlFormat.escape(_).body).mkString("<br>"))),
+            controllers.addresslookup.routes.AddressLookupController.initialise().url
         ),
         row("checkBusinessDetails.contactDetails.heading", HtmlContent(contactDetails), controllers.businessdetails.routes.ChangeBusinessContactController.onPageLoad().url)
     ), classes = "govuk-!-margin-bottom-9"))

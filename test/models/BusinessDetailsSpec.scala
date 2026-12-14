@@ -23,7 +23,7 @@ import org.scalatest.wordspec.AnyWordSpec
 class BusinessDetailsSpec extends AnyWordSpec with Matchers {
 
   "fromAgentDetails" should {
-    "map the shared fields, renaming mobilePhoneNumber and email" in {
+    "map the shared fields, renaming mobilePhoneNumber and email for UK Address" in {
       val details = AgentDetails(
         businessName = Some("Agent 1"),
         addressLine1 = Some("1"),
@@ -31,7 +31,7 @@ class BusinessDetailsSpec extends AnyWordSpec with Matchers {
         addressLine3 = Some("3"),
         addressLine4 = Some("4"),
         postcode = Some("AB1 2CD"),
-        country = Some("GB"),
+        country = Some("UK"),
         abroadSignal = Some("N"),
         phoneNumber = Some("0191 202 2500"),
         mobilePhoneNumber = Some("07890 123 456"),
@@ -44,6 +44,40 @@ class BusinessDetailsSpec extends AnyWordSpec with Matchers {
         Some("1"),
         Some("2"),
         Some("3"),
+        Some("4"),
+        Some("AB1 2CD"),
+        None,
+        Some("0191 202 2500"),
+        Some("07890 123 456"),
+        Some("0800 202 2500"),
+        Some("a@example.com")
+      )
+    }
+
+    "map the shared fields, renaming mobilePhoneNumber and email for NON-UK address" in {
+      val details = AgentDetails(
+        businessName = Some("Agent 1"),
+        addressLine1 = Some("1"),
+        addressLine2 = Some("2"),
+        addressLine3 = Some("3"),
+        addressLine4 = Some("4"),
+        postcode = Some("AB1 2CD"),
+        country = Some("FR"),
+        abroadSignal = Some("N"),
+        phoneNumber = Some("0191 202 2500"),
+        mobilePhoneNumber = Some("07890 123 456"),
+        faxNumber = Some("0800 202 2500"),
+        email = Some("a@example.com")
+      )
+
+      BusinessDetails.fromAgentDetails(details) shouldBe BusinessDetails(
+        Some("Agent 1"),
+        Some("1"),
+        Some("2"),
+        Some("3"),
+        Some("4"),
+        Some("AB1 2CD"),
+        Some("FR"),
         Some("0191 202 2500"),
         Some("07890 123 456"),
         Some("0800 202 2500"),

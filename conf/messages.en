@@ -320,3 +320,94 @@ removeClientReference.title=Are you sure you want to remove {0}?
 removeClientReference.heading=Are you sure you want to remove {0}?
 removeClientReference.caption=Manage your client details
 removeClientReference.error.required= Select yes if you want to remove {0}
+
+businessAddressLookupAddress.title = Find the business address
+businessAddressLookupAddress.heading = Find the business address
+businessAddressLookupAddress.postcode = Postcode
+businessAddressLookupAddress.filter = Property name or number (optional)
+businessAddressLookupAddress.manualAddress = Enter the address manually
+businessAddressLookupAddress.submit = Continue
+
+businessNonUKAddress.title = Enter the business address
+businessNonUKAddress.heading = Enter the business address
+businessNonUKAddress.addressLine1 = Address line 1
+businessNonUKAddress.addressLine2 = Address line 2
+businessNonUKAddress.Region = Region or postal code (optional)
+businessNonUKAddress.townOrCity = Town or city
+businessNonUKAddress.Country = Country
+
+businessAddressManualAddressUk.title = Enter the business address
+businessUKAddress.heading = Enter the business address
+businessUKAddress.addressLine1 = Address line 1
+businessUKAddress.addressLine2 = Address line 2
+businessUKAddress.townOrCity = Town or city
+businessUKAddress.County = County
+businessUKAddress.Postcode = Postcode
+
+businessUKAddressManual.title = Enter the business address
+businessUKAddressManual.heading = Enter the business address
+businessUKAddressManual.addressLine1 = Address line 1
+businessUKAddressManual.addressLine2 = Address line 2
+businessUKAddressManual.County = County
+businessUKAddressManual.townOrCity = Town or city
+businessUKAddressManual.Postcode = Postcode
+
+businessAddressConfirmAddress.title = Confirm the business address
+businessAddressConfirmAddress.heading = Review and confirm the business address
+businessAddressConfirmAddress.change = Edit address
+businessAddressConfirmAddress.submit = Confirm address
+businessAddressConfirmAddress.searchAgain = Search again
+
+businessAddressSelectAddress.title = Select the business address
+businessAddressSelectAddress.heading = Select the business address
+businessAddressSelectAddress.submit = Continue
+
+addressLookup.manualAddressLine1 = Address line 1 must be 27 characters or less
+addressLookup.manualAddressLine2 = Address line 2 must be 27 characters or less
+addressLookup.manualAddressLine3 = Town or city must be 27 characters or less
+addressLookup.manualAddressLine4 = County must be 18 characters or less
+
+
+
+businessAddressSelectAddress.headingWithPostcode = 7Select the business address
+businessAddressSelectAddress.proposalListLabel = 8Select an address
+businessAddressSelectAddress.searchAgain = 10Search again
+businessAddressSelectAddress.manualAddress = 11Enter the address manually
+
+correspondenceAddressLookupAddress.noResults = 17We could not find any results to match that postcode
+correspondenceAddressLookupAddress.tooManyResults = 18There were too many results, add additional details to limit the number of results
+correspondenceAddressLookupAddress.manualAddress = 19Enter the address manually
+correspondenceAddressSelectAddress.proposalListLabel = 20Select an address
+
+businessNonUKAddress.checkYourAnswersLabel = 87Business Address
+businessNonUKAddress.addressLine1.error.required = 88Enter address line 1 for the business address
+businessNonUKAddress.addressLine1.error.invalid = 89Address line 1 must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+businessNonUKAddress.addressLine1.error.length = 90Address line 1 must be 27 characters or less
+businessNonUKAddress.addressLine2.error.required = 91Enter address line 2 for the business address
+businessNonUKAddress.addressLine2.error.invalid = 92Address line 2 must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+businessNonUKAddress.addressLine2.error.length = 93Address line 2 must be 27 characters or less
+businessNonUKAddress.townOrCity.error.required = 94Enter the town or city for the business address
+businessNonUKAddress.townOrCity.error.invalid = 95Town or city must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+businessNonUKAddress.townOrCity.error.length = 96Town or city must be 27 characters or less
+businessNonUKAddress.Region.error.invalid = 97Region or postal code must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+businessNonUKAddress.Region.error.length = 98Region or postal code must be 18 characters or less, including spaces
+businessNonUKAddress.Country.error.required = 99Enter the country for the business address
+businessNonUKAddress.Country.error.invalid = 100Country must only include letters a to z, apostrophes, hyphens or spaces
+businessNonUKAddress.Country.error.length = 101Country must be 27 characters or less
+
+correspondenceUKAddress.checkYourAnswersLabel = 34Business Address
+correspondenceUKAddress.addressLine1.error.required = 35Enter address line 1 for the business address
+correspondenceUKAddress.addressLine1.error.invalid = 36Address line 1 must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+correspondenceUKAddress.addressLine1.error.length = 37Address line 1 must be 27 characters or less
+correspondenceUKAddress.addressLine2.error.required = 38Enter address line 2 for the business address
+correspondenceUKAddress.addressLine2.error.invalid = 39Address line 2 must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+correspondenceUKAddress.addressLine2.error.length = 40Address line 2 must be 27 characters or less
+correspondenceUKAddress.townOrCity.error.required = 41Enter the town or city for the business address
+correspondenceUKAddress.townOrCity.error.invalid = 42Town or city must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+correspondenceUKAddress.townOrCity.error.length = 43Town or city must be 27 characters or less
+correspondenceUKAddress.County.error.invalid = 44County must only include letters a to z, numbers 0 to 9, ampersands (&), apostrophes, commas, dots, forward slashes, hyphens, single quotes or spaces
+correspondenceUKAddress.County.error.length = 45County must be 18 characters or less
+correspondenceUKAddress.Postcode.error.required = 46Enter postcode for the business address
+correspondenceUKAddress.Postcode.error.invalid = 47Postcode must only include letters a to z, numbers 0 to 9 and spaces
+correspondenceUKAddress.Postcode.error.format = 48Enter a UK postcode, like E1 6AN or SW1A 2AA
+correspondenceUKAddress.Postcode.error.length = 49Postcode must be 8 characters or less, including the space
