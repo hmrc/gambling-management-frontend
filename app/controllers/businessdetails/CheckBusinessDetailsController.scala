@@ -53,7 +53,7 @@ class CheckBusinessDetailsController @Inject() (
 
   def onPageLoad(): Action[AnyContent] = (agentOnly andThen getData andThen requireData).async { implicit request =>
     given HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
-    gamblingService.getAgentDetails.flatMap { //  MGD_DC_AGENT_PK.GET_AGENT_DETAILS   MGD_DC_AGENT_PK_body.sql
+    gamblingService.getAgentDetails.flatMap {
       case Left(GamblingError.NotFound) =>
         logger.info(s"Agent details were not found for ${request.mgdRegNum}")
         Future.successful(Redirect(controllers.routes.PageNotFoundController.onPageLoad()))
