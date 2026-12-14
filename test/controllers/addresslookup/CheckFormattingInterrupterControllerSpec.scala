@@ -410,13 +410,185 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       }
     }
 
-    /* TODO
-    If Line 2 and 3 are filled and 4 is empty, move region or postal code to Line 4
-    If Line 2 is empty, Line 3 is filled and Line 4 is empty, move Line 3 to Line 2 and move region or postal code to Line 3
-    If Line 2 and 3 are empty and Line 4 is filled, move Line 4 to Line 2 and move region or postal code to Line 3
-    If Line 2 is empty and Line 3 and 4 are filled, move Line 3 to Line 2, move Line 4 to Line 3, and move region or postal code to Line 4
-    If Line 2 is filled, Line 3 is empty and Line 4 is filled, move Line 4 to Line 3 and move region or postal code to Line 4
-     */
+    "Must submit to Chris and redirect for a GET when If Line 2 and 3 are filled and 4 is empty, move region or postal code to Line 4" in {
+
+      val addressToReformat = AddressFromLookup(
+        "Line1",
+        None,
+        None,
+        None,
+        Some("ZZ1 1ZZ"),
+        Some("UK")
+      )
+      val userAnswersWithNonUkAddress: UserAnswers = agentUserAnswersWithNoClients
+        .set(AddressFromLookupPage, addressToReformat)
+        .success
+        .value
+
+      val application = applicationBuilder(userAnswers = Some(userAnswersWithNonUkAddress)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, checkFormattingInterrupterRoute)
+
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        /* TODO : M4  If Line 2 and 3 are filled and 4 is empty, move region or postal code to Line 4
+        AND submit to CHris (DTR-10597), AND redirected to BD-BA-CNF - Change business address confirmation  DTR-10190
+
+        Check If Line 2 and 3 are filled and 4 is empty, move region or postal code to Line 4
+
+        Check Chris was called
+
+        redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
+         */
+      }
+    }
+
+    "Must submit to Chris and redirect for a GET when If Line 2 is empty, Line 3 is filled and Line 4 is empty, move Line 3 to Line 2 and move region or postal code to Line 3" in {
+
+      val addressToReformat = AddressFromLookup(
+        "Line1",
+        None,
+        None,
+        None,
+        Some("ZZ1 1ZZ"),
+        Some("UK")
+      )
+      val userAnswersWithNonUkAddress: UserAnswers = agentUserAnswersWithNoClients
+        .set(AddressFromLookupPage, addressToReformat)
+        .success
+        .value
+
+      val application = applicationBuilder(userAnswers = Some(userAnswersWithNonUkAddress)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, checkFormattingInterrupterRoute)
+
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        /* TODO : M4  If Line 2 is empty, Line 3 is filled and Line 4 is empty, move Line 3 to Line 2 and move region or postal code to Line 3
+        AND submit to CHris (DTR-10597), AND redirected to BD-BA-CNF - Change business address confirmation  DTR-10190
+
+        Check If Line 2 is empty, Line 3 is filled and Line 4 is empty, move Line 3 to Line 2 and move region or postal code to Line 3
+
+        Check Chris was called
+
+        redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
+         */
+      }
+    }
+
+    "Must submit to Chris and redirect for a GET when If Line 2 and 3 are empty and Line 4 is filled, move Line 4 to Line 2 and move region or postal code to Line 3" in {
+
+      val addressToReformat = AddressFromLookup(
+        "Line1",
+        None,
+        None,
+        None,
+        Some("ZZ1 1ZZ"),
+        Some("UK")
+      )
+      val userAnswersWithNonUkAddress: UserAnswers = agentUserAnswersWithNoClients
+        .set(AddressFromLookupPage, addressToReformat)
+        .success
+        .value
+
+      val application = applicationBuilder(userAnswers = Some(userAnswersWithNonUkAddress)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, checkFormattingInterrupterRoute)
+
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        /* TODO : M4  If Line 2 and 3 are empty and Line 4 is filled, move Line 4 to Line 2 and move region or postal code to Line 3
+        AND submit to CHris (DTR-10597), AND redirected to BD-BA-CNF - Change business address confirmation  DTR-10190
+
+        Check If Line 2 and 3 are empty and Line 4 is filled, move Line 4 to Line 2 and move region or postal code to Line 3
+
+        Check Chris was called
+
+        redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
+         */
+      }
+    }
+
+    "Must submit to Chris and redirect for a GET when If Line 2 is empty and Line 3 and 4 are filled, move Line 3 to Line 2, move Line 4 to Line 3, and move region or postal code to Line 4" in {
+
+      val addressToReformat = AddressFromLookup(
+        "Line1",
+        None,
+        None,
+        None,
+        Some("ZZ1 1ZZ"),
+        Some("UK")
+      )
+      val userAnswersWithNonUkAddress: UserAnswers = agentUserAnswersWithNoClients
+        .set(AddressFromLookupPage, addressToReformat)
+        .success
+        .value
+
+      val application = applicationBuilder(userAnswers = Some(userAnswersWithNonUkAddress)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, checkFormattingInterrupterRoute)
+
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        /* TODO : M4  If Line 2 is empty and Line 3 and 4 are filled, move Line 3 to Line 2, move Line 4 to Line 3, and move region or postal code to Line 4
+        AND submit to CHris (DTR-10597), AND redirected to BD-BA-CNF - Change business address confirmation  DTR-10190
+
+        Check If Line 2 is empty and Line 3 and 4 are filled, move Line 3 to Line 2, move Line 4 to Line 3, and move region or postal code to Line 4
+
+        Check Chris was called
+
+        redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
+         */
+      }
+    }
+
+    "Must submit to Chris and redirect for a GET when If Line 2 is filled, Line 3 is empty and Line 4 is filled, move Line 4 to Line 3 and move region or postal code to Line 4" in {
+
+      val addressToReformat = AddressFromLookup(
+        "Line1",
+        None,
+        None,
+        None,
+        Some("ZZ1 1ZZ"),
+        Some("UK")
+      )
+      val userAnswersWithNonUkAddress: UserAnswers = agentUserAnswersWithNoClients
+        .set(AddressFromLookupPage, addressToReformat)
+        .success
+        .value
+
+      val application = applicationBuilder(userAnswers = Some(userAnswersWithNonUkAddress)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, checkFormattingInterrupterRoute)
+
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        /* TODO : M4  If Line 2 is filled, Line 3 is empty and Line 4 is filled, move Line 4 to Line 3 and move region or postal code to Line 4
+        AND submit to CHris (DTR-10597), AND redirected to BD-BA-CNF - Change business address confirmation  DTR-10190
+
+        Check If Line 2 is filled, Line 3 is empty and Line 4 is filled, move Line 4 to Line 3 and move region or postal code to Line 4
+
+        Check Chris was called
+
+        redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
+         */
+      }
+    }
   }
 
   "CheckFormattingInterrupterController onPageLoad - trigger ADLK-P screen" - {
