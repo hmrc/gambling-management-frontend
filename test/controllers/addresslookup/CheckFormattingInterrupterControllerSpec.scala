@@ -340,7 +340,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Must submit to Chris and redirect for a GET when If Line 2, 3 and 4 are empty, move region or postal code to Line 2" in {
 
-      val addressToReformat = AddressFromLookup(
+      val addressToReformat                        = AddressFromLookup(
         "Line1",
         None,
         None,
@@ -376,7 +376,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Must submit to Chris and redirect for a GET when If Line 2 is filled and Line 3 and 4 are empty, move region or postal code to Line 3" in {
 
-      val addressToReformat = AddressFromLookup(
+      val addressToReformat                        = AddressFromLookup(
         "Line1",
         None,
         None,
