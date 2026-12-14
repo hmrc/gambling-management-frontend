@@ -123,7 +123,6 @@ trait SpecBase
                                               |  accessibilityStatementUrl = "http://foo.com/accessibility-statement"
                                               |  betaFeedbackUrl = "http://foo.com/beta-feedback"
                                               |  researchUrl = "http://foo.com/research"
-                                              |  organisationUrl = "http://foo.com/organisation"
                                               | }
                                               |  timeout-dialog {
                                               |   timeout   = 10
