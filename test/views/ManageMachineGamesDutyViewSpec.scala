@@ -99,6 +99,8 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
         controllers.routes.ViewRegistrationCertificateController.onPageLoad().url
       doc.select("a:contains(Manage your client details)").attr("href") mustBe
         controllers.clientdetails.routes.ManageClientDetailsController.onPageLoad().url
+      doc.select("a.govuk-back-link").attr("href") mustBe
+        controllers.agent.routes.ClientListController.onPageLoad().url
     }
   }
 
@@ -135,6 +137,8 @@ class ManageMachineGamesDutyViewSpec extends SpecBase {
         s"${appConfig.variationsFrontend}/XWM00000001770/"
       doc.select("a:contains(Cancel registration)").attr("href") mustBe
         s"${appConfig.variationsFrontend}/XWM00000001770/cancel-registration"
+      doc.select("a.govuk-back-link").attr("href") mustBe
+        appConfig.organisationBackUrl
     }
   }
 }

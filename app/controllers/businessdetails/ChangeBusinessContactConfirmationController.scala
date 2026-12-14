@@ -47,7 +47,7 @@ class ChangeBusinessContactConfirmationController @Inject() (
         )
 
       case None =>
-        Redirect(controllers.routes.JourneyRecoveryController.onPageLoad())
+        Redirect(routes.CheckBusinessDetailsController.onPageLoad())
     }
   }
 }

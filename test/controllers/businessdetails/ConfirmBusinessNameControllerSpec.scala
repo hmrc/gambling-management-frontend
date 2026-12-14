@@ -44,7 +44,7 @@ class ConfirmBusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
     "must return OK and the correct view for a GET" in {
 
-      val userAnswers = agentUserAnswersWithNoClients.set(BusinessNamePage, "Test Ltd").success.value
+      val userAnswers = agentUserAnswersWithBusinessDetails.set(BusinessNamePage, "Test Ltd").success.value
       val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
       running(application) {
@@ -64,7 +64,7 @@ class ConfirmBusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect to Business Name when no name has been entered" in {
 
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val request = FakeRequest(GET, confirmBusinessNameRoute)
@@ -92,7 +92,7 @@ class ConfirmBusinessNameControllerSpec extends SpecBase with MockitoSugar {
         )
       )
 
-      val userAnswers = agentUserAnswersWithNoClients.set(BusinessNamePage, "Test Ltd").success.value
+      val userAnswers = agentUserAnswersWithBusinessDetails.set(BusinessNamePage, "Test Ltd").success.value
 
       val application =
         applicationBuilder(userAnswers = Some(userAnswers))
@@ -121,7 +121,7 @@ class ConfirmBusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect to Business Name when submitting without a name" in {
 
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val request = FakeRequest(POST, routes.ConfirmBusinessNameController.onSubmit().url)
@@ -162,7 +162,8 @@ class ConfirmBusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect an organisation to the access denied page" in {
 
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application =
+        organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, confirmBusinessNameRoute)).value
@@ -170,6 +171,28 @@ class ConfirmBusinessNameControllerSpec extends SpecBase with MockitoSugar {
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual
           controllers.routes.AccessDeniedController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a GET if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(GET, confirmBusinessNameRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a POST if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(POST, routes.ConfirmBusinessNameController.onSubmit().url)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
   }

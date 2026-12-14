@@ -20,7 +20,6 @@ import controllers.actions.*
 import forms.businessdetails.ChangeFaxNumberFormProvider
 import models.{Mode, UserAnswers}
 import navigation.Navigator
-import pages.BusinessDetailsPage
 import pages.businessdetails.ChangeFaxNumberPage
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -38,6 +37,7 @@ class ChangeFaxNumberController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   formProvider: ChangeFaxNumberFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: ChangeFaxNumberView
@@ -47,17 +47,14 @@ class ChangeFaxNumberController @Inject() (
 
   val form = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
-    val preparedForm = request.userAnswers.get(ChangeFaxNumberPage) match {
-      case None        => form
-      case Some(value) => form.fill(value)
+  def onPageLoad(mode: Mode): Action[AnyContent] =
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
+      val preparedForm = request.userAnswers.get(ChangeFaxNumberPage).fold(form)(form.fill)
+      Ok(view(preparedForm, mode))
     }
-    Ok(view(preparedForm, mode))
-
-  }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       form
         .bindFromRequest()
         .fold(

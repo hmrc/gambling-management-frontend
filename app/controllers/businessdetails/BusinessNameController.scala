@@ -20,7 +20,6 @@ import controllers.actions.*
 import forms.businessdetails.BusinessNameFormProvider
 import models.{Mode, UserAnswers}
 import navigation.Navigator
-import pages.BusinessDetailsPage
 import pages.businessdetails.BusinessNamePage
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -38,6 +37,7 @@ class BusinessNameController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   formProvider: BusinessNameFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: BusinessNameView
@@ -47,18 +47,19 @@ class BusinessNameController @Inject() (
 
   val form = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
-    val backLink     = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
-    val preparedForm = request.userAnswers.get(BusinessNamePage) match {
-      case None        => form
-      case Some(value) => form.fill(value)
-    }
-    Ok(view(preparedForm, mode, backLink))
+  def onPageLoad(mode: Mode): Action[AnyContent] =
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
+      val backLink     = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
+      val preparedForm = request.userAnswers.get(BusinessNamePage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, mode, backLink))
 
-  }
+    }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       val backLink = Some(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url)
       form
         .bindFromRequest()

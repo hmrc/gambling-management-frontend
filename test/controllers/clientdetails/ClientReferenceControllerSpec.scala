@@ -108,7 +108,7 @@ class ClientReferenceControllerSpec extends SpecBase {
     }
 
     "returns BadRequest and re-renders the form when the value does not match the RegEx" in {
-      val request = addCSRFToken(FakeRequest().withFormUrlEncodedBody("value" -> "abcdefghijklmnopqrstu%%%%"))
+      val request = addCSRFToken(FakeRequest().withFormUrlEncodedBody("value" -> "abcd%%%%"))
       val result  = controller().onSubmit("RegNum123")(request)
       status(result) mustBe BAD_REQUEST
       contentAsString(result) must include(messages(app)("agent.clientReference.error.invalid"))

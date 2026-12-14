@@ -22,7 +22,6 @@ import forms.businessdetails.ChangeContactNumbersFormProvider
 import models.agent.ContactNumbers
 import models.{Mode, UserAnswers}
 import navigation.Navigator
-import pages.BusinessDetailsPage
 import pages.businessdetails.ChangeContactNumbersPage
 import play.api.data.{Form, FormError}
 import play.api.i18n.{I18nSupport, MessagesApi}
@@ -41,6 +40,7 @@ class ChangeContactNumbersController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
   formProvider: ChangeContactNumbersFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: ChangeContactNumbersView
@@ -50,16 +50,14 @@ class ChangeContactNumbersController @Inject() (
 
   val form: Form[ContactNumbers] = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (agentOnly andThen getData andThen requireData) { implicit request =>
-    val preparedForm = request.userAnswers.get(ChangeContactNumbersPage) match {
-      case Some(value) => form.fill(value)
-      case None        => form
+  def onPageLoad(mode: Mode): Action[AnyContent] =
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
+      val preparedForm = request.userAnswers.get(ChangeContactNumbersPage).fold(form)(form.fill)
+      Ok(view(preparedForm, mode))
     }
-    Ok(view(preparedForm, mode))
-  }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       form
         .bindFromRequest()
         .fold(

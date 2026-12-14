@@ -47,7 +47,7 @@ class ChangeFaxNumberControllerSpec extends SpecBase with MockitoSugar {
 
     "must return OK and the correct view for a GET" in {
 
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val request = FakeRequest(GET, changeFaxNumberRoute)
@@ -71,7 +71,7 @@ class ChangeFaxNumberControllerSpec extends SpecBase with MockitoSugar {
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
       val userAnswers =
-        agentUserAnswersWithNoClients
+        agentUserAnswersWithBusinessDetails
           .set(ChangeFaxNumberPage, "01234567890")
           .success
           .value
@@ -106,7 +106,7 @@ class ChangeFaxNumberControllerSpec extends SpecBase with MockitoSugar {
         .thenReturn(Future.successful(true))
 
       val application =
-        applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
+        applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails))
           .overrides(
             bind[SessionRepository].toInstance(mockSessionRepository)
           )
@@ -128,7 +128,7 @@ class ChangeFaxNumberControllerSpec extends SpecBase with MockitoSugar {
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val request =
@@ -190,13 +190,36 @@ class ChangeFaxNumberControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect an organisation to the access denied page (agent-only page)" in {
 
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application =
+        organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, changeFaxNumberRoute)).value
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual controllers.routes.AccessDeniedController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a GET if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(GET, changeFaxNumberRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a POST if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(POST, changeFaxNumberRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
   }

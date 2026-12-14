@@ -47,7 +47,7 @@ class BusinessNameControllerSpec extends SpecBase with MockitoSugar {
   "BusinessName Controller" - {
 
     "must return OK and the correct view for a GET" in {
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val request = FakeRequest(GET, businessNameRoute)
@@ -64,7 +64,7 @@ class BusinessNameControllerSpec extends SpecBase with MockitoSugar {
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
-      val userAnswers = agentUserAnswersWithNoClients.set(BusinessNamePage, "Name").success.value
+      val userAnswers = agentUserAnswersWithBusinessDetails.set(BusinessNamePage, "Name").success.value
       val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
       running(application) {
@@ -87,7 +87,7 @@ class BusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
       when(mockSessionRepository.set(any())).thenReturn(Future.successful(true))
 
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails))
         .overrides(bind[SessionRepository].toInstance(mockSessionRepository))
         .build()
 
@@ -101,7 +101,7 @@ class BusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val request = FakeRequest(POST, businessNameRoute).withFormUrlEncodedBody(("value", ""))
@@ -149,13 +149,38 @@ class BusinessNameControllerSpec extends SpecBase with MockitoSugar {
 
     "must redirect an organisation to the access denied page (agent-only page)" in {
 
-      val application = organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      val application =
+        organisationDeniedApplicationBuilder(userAnswers = Some(agentUserAnswersWithBusinessDetails)).build()
 
       running(application) {
         val result = route(application, FakeRequest(GET, businessNameRoute)).value
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual controllers.routes.AccessDeniedController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a GET if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(GET, businessNameRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
+      }
+    }
+
+    "must redirect to check business details for a POST if business details have not been retrieved" in {
+      val application = applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients)).build()
+      running(application) {
+        val request = FakeRequest(POST, businessNameRoute)
+        val result  = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        redirectLocation(result).value mustEqual routes.CheckBusinessDetailsController.onPageLoad().url
       }
     }
   }

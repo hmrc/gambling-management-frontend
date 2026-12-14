@@ -40,6 +40,7 @@ class AppConfig @Inject() (config: Configuration):
   val cacheTtl: Long                     = config.get[Int]("mongodb.timeToLiveInSeconds")
   val timeout: Int                       = config.get[Int]("timeout-dialog.timeout")
   val countdown: Int                     = config.get[Int]("timeout-dialog.countdown")
+  val organisationBackUrl: String        = config.get[String]("urls.organisationUrl")
 
   val clientListPollIntervalSeconds: Int = config.get[Int]("client-list-check.poll.interval-seconds")
   val clientListPollMaxWaitSeconds: Int  = config.get[Int]("client-list-check.poll.max-wait-seconds")
