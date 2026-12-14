@@ -45,7 +45,7 @@ class AddressLookupControllerSpec extends SpecBase with MockitoSugar {
   private val mockAddressLookupService = mock[AddressLookupService]
 
   private val application =
-    applicationBuilder(userAnswers = Some(emptyUserAnswers))
+    applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
       .overrides(bind[AddressLookupService].toInstance(mockAddressLookupService))
       .build()
 
@@ -72,7 +72,7 @@ class AddressLookupControllerSpec extends SpecBase with MockitoSugar {
       val savedAnswersCaptor          = ArgumentCaptor.forClass(classOf[UserAnswers])
       val address                     = AddressFromLookup("1 Test Street", Some("Testtown"), None, None, Some("JE1 1AA"), Some("GB"))
       val existingNonUkAddress        = AddressFromLookup("1 Old Street", Some("Paris"), None, None, None, Some("FR"))
-      val userAnswersWithNonUkAddress = emptyUserAnswers
+      val userAnswersWithNonUkAddress = agentUserAnswersWithNoClients
         .set(AddressFromLookupPage, existingNonUkAddress)
         .success
         .value

@@ -42,7 +42,7 @@ class CheckFormattingInterrupterController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
-  gamblingConnector: GamblingConnector,
+//  gamblingConnector: GamblingConnector,
   val controllerComponents: MessagesControllerComponents
   //  , view: ChangeBusinessContactView
 )(implicit ec: ExecutionContext)
@@ -149,16 +149,16 @@ class CheckFormattingInterrupterController @Inject() (
     //   use this to test it  val strrr = "abc1@2#3$4*5(6)7{8}9[10]11<12\\13/14;15:16`17_18~"   println(s"sanitise =${sanitise(strrr)}")
     str.replaceAll("[@#$%*+=?!~;:<>`_\\(\\)\\{\\}\\[\\]]", "")
 
-  private def isIomOrCiAddress(address: AddressFromLookup): Boolean =
-    // TODO: maybe move this to Chris submission class function if it's needed
-    // Remove country when GB, IM, GG and JY country codes are used
-    // or create new function to check country code
-    address.postcode.exists { postcode =>
-      val normalised = postcode.trim.toUpperCase
-
-      normalised.startsWith("IM") ||
-      normalised.startsWith("JE") ||
-      normalised.startsWith("GY")
-    }
+//  private def isIomOrCiAddress(address: AddressFromLookup): Boolean =
+//    // TODO: maybe move this to Chris submission class function if it's needed
+//    // Remove country when GB, IM, GG and JY country codes are used
+//    // or create new function to check country code
+//    address.postcode.exists { postcode =>
+//      val normalised = postcode.trim.toUpperCase
+//
+//      normalised.startsWith("IM") ||
+//      normalised.startsWith("JE") ||
+//      normalised.startsWith("GY")
+//    }
 
 }

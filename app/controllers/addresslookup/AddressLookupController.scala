@@ -33,7 +33,7 @@ class AddressLookupController @Inject() (
   override val messagesApi: MessagesApi,
   addressLookupService: AddressLookupService,
   sessionRepository: SessionRepository,
-  authorise: AuthorisedAction,
+  agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
   appConfig: AppConfig,
@@ -43,7 +43,7 @@ class AddressLookupController @Inject() (
     with I18nSupport {
 
   def initialise(): Action[AnyContent] =
-    (authorise andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData).async { implicit request =>
       addressLookupService
         .initJourney(
           SectionConfig(
@@ -59,7 +59,7 @@ class AddressLookupController @Inject() (
     }
 
   def callback(id: String): Action[AnyContent] =
-    (authorise andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData).async { implicit request =>
       for {
         address                <- addressLookupService.retrieveAddress(id)
         userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, address))
