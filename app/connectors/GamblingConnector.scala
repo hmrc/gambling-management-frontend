@@ -171,7 +171,7 @@ class GamblingConnector @Inject() (
 
   def removeClient(request: RemoveAgentClientRequest)(using HeaderCarrier): Future[Unit] =
     httpClient
-      .post(url"$agentBaseUrl/remove-client")
+      .delete(url"$agentBaseUrl/clients/${request.regime}/${request.regNumber}")
       .withBody(Json.toJson(request))
       .execute[HttpResponse]
       .flatMap { response =>
