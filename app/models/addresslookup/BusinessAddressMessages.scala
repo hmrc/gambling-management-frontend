@@ -54,8 +54,8 @@ object BusinessAddressMessages {
     heading = Some("businessUKAddress.heading"),
     line1Label = Some("businessUKAddress.addressLine1"),
     line2Label = Some("businessUKAddress.addressLine2"),
-    line3Label = Some("businessUKAddress.County"),
-    townLabel = Some("businessUKAddress.townOrCity"),
+    line3Label = Some("businessUKAddress.townOrCity"),
+    townLabel = Some("businessUKAddress.County"),
     postcodeLabel = Some("businessUKAddress.Postcode"),
     countryLabel = None,
     submitLabel = Some("site.continue")
