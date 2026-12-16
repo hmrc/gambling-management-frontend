@@ -290,6 +290,14 @@ changeBusinessNameConfirmation.reviewing = Rydym yn adolygu’ch newidiadau a by
 changeBusinessNameConfirmation.processingTime = Gall gymryd hyd at 48 awr i CThEF gymeradwyo’ch newidiadau.
 changeBusinessNameConfirmation.returnLink = Dychwelyd i gwirio manylion eich busnes
 
+changeBusinessAddressConfirmation.title = Changes submitted
+changeBusinessAddressConfirmation.heading = Changes submitted
+changeBusinessAddressConfirmation.reference = Your reference number is
+changeBusinessAddressConfirmation.whatHappensNext = What happens next
+changeBusinessAddressConfirmation.reviewing = We are reviewing your changes and will notify you if there are any issues.
+changeBusinessAddressConfirmation.processingTime = It may take up to 48 hours for HMRC to approve your changes.
+changeBusinessAddressConfirmation.returnLink = Return to check your business details
+
 agent.ManageYourDetails.title = Rheoli’ch manylion
 agent.ManageYourDetails.heading = Rheoli’ch manylion
 agent.ManageYourDetails.clientSearch.heading = Client search
