@@ -22,7 +22,6 @@ import forms.clientdetails.RemoveClientFormProvider
 import models.UserAnswers
 import models.agent.AgentClient
 import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito.when
 import pages.{AgentClientsPage, SelectedClientPage}
 import play.api.mvc.PlayBodyParsers
 import play.api.test.CSRFTokenHelper.*
@@ -31,6 +30,9 @@ import play.api.test.Helpers.*
 import repositories.SessionRepository
 import services.{GamblingService, ManageService}
 import uk.gov.hmrc.http.HeaderCarrier
+import org.mockito.ArgumentCaptor
+import org.mockito.Mockito.{verify, when}
+import pages.clientdetails.RemoveClientPage
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -68,6 +70,21 @@ class RemoveClientControllerSpec extends SpecBase {
     )
   }
 
+  private def controllerWithRepository(repo: SessionRepository) =
+    new RemoveClientController(
+      mcc.messagesApi,
+      repo,
+      new FakeAgentIdentifierAction(bodyParsers),
+      new PassThroughClientListCheckAction(),
+      new FakeDataRetrievalAction(Some(ua)),
+      new DataRequiredActionImpl(),
+      new PassThroughHasClientGuard(new GamblingService(null), null, null),
+      new RemoveClientFormProvider(),
+      new StubManageService(),
+      mcc,
+      view
+    )
+
   "onPageLoad" - {
     "renders the confirmation page for a known client" in {
       val result = controller.onPageLoad("RN1")(addCSRFToken(FakeRequest()))
@@ -82,10 +99,25 @@ class RemoveClientControllerSpec extends SpecBase {
   }
 
   "onSubmit" - {
-    "removes the client and redirects to search-for-a-client when Yes" in {
+
+    "keeps the client in the list after submitting a removal request when Yes" in {
+      val repo = org.mockito.Mockito.mock(classOf[SessionRepository])
+      when(repo.set(any)).thenReturn(Future.successful(true))
+
       val request = FakeRequest().withFormUrlEncodedBody("value" -> "true")
-      val result  = controller.onSubmit("RN1")(request)
+      val result  = controllerWithRepository(repo).onSubmit("RN1")(request)
+
       redirectLocation(result).value mustBe controllers.agent.routes.ClientListController.onPageLoad().url
+
+      val captor = ArgumentCaptor.forClass(classOf[UserAnswers])
+
+      verify(repo, org.mockito.Mockito.times(2)).set(captor.capture())
+
+      val savedAnswers = captor.getAllValues.get(1)
+
+      savedAnswers.get(AgentClientsPage) mustBe Some(List(client))
+      savedAnswers.get(SelectedClientPage) mustBe None
+      savedAnswers.get(RemoveClientPage) mustBe None
     }
 
     "redirects back to search-for-a-client when No" in {
