@@ -63,6 +63,7 @@ signedOut.guidance = We did not save your answers.
 
 unauthorised.title = You can’t access this service with this account
 unauthorised.heading = You can’t access this service with this account
+unauthorised.guidance = You do not have access to this service.
 
 accessDenied.title = Sorry, there is a problem with the service
 accessDenied.heading = Sorry, there is a problem with the service
