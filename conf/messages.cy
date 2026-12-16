@@ -134,7 +134,7 @@ agentLanding.link.manageClientDetails = Manage client details
 
 clientList.title = Search for a client
 clientList.heading = Search for a client
-clientList.caption = Manage your details
+clientList.caption = Rheoli’ch manylion
 clientList.search.label = You can search by client name, Machine Games Duty (MGD) registration number or client reference.
 clientList.search.button = Search
 clientList.clearSearch = Clear search
@@ -152,7 +152,7 @@ clientList.download.th.clientReference = Eich cyfeirnod cleient
 clientList.download.filename = MgdAgentClientList.csv
 
 noResultsFound.title = No results found
-noResultsFound.caption = Manage your details
+noResultsFound.caption = Rheoli’ch manylion
 noResultsFound.heading = No results found
 noResultsFound.p1 = There are no results for "{0}".
 noResultsFound.p2 = You can try:
@@ -290,8 +290,8 @@ changeBusinessNameConfirmation.reviewing = Rydym yn adolygu’ch newidiadau a by
 changeBusinessNameConfirmation.processingTime = Gall gymryd hyd at 48 awr i CThEF gymeradwyo’ch newidiadau.
 changeBusinessNameConfirmation.returnLink = Dychwelyd i gwirio manylion eich busnes
 
-agent.ManageYourDetails.title = Manage your details
-agent.ManageYourDetails.heading = Manage your details
+agent.ManageYourDetails.title = Rheoli’ch manylion
+agent.ManageYourDetails.heading = Rheoli’ch manylion
 agent.ManageYourDetails.clientSearch.heading = Client search
 agent.ManageYourDetails.clientSearch.search = Search for a client
 agent.ManageYourDetails.clientSearch.download = Download client list
