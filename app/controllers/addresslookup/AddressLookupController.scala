@@ -52,7 +52,7 @@ class AddressLookupController @Inject() (
               .url
               .stripSuffix("?id="),
             labels = AddressLookupSectionLabels.businessAddress,
-            booleans = ConfigBooleanValues(ukMode = false, showOrganisation = true, showSearchAgain = true)
+            booleans = ConfigBooleanValues(ukMode = false, showOrganisation = false, showSearchAgain = true)
           )
         )
         .map(Redirect(_))

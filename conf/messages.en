@@ -344,8 +344,8 @@ businessNonUKAddress.Region = Region or postal code (optional)
 businessNonUKAddress.townOrCity = Town or city
 businessNonUKAddress.Country = Country
 
-businessAddressManualAddressUk.title = Enter the business address
-businessUKAddress.heading = Enter the business address
+businessAddressManualAddressUk.title = Enter your business address
+businessUKAddress.heading = Enter your business address
 businessUKAddress.addressLine1 = Address line 1
 businessUKAddress.addressLine2 = Address line 2
 businessUKAddress.townOrCity = Town or city
