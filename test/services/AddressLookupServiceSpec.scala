@@ -118,7 +118,16 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
 
     "must return an address from the connector" in new Setup {
 
-      val address = AddressFromLookup("1 Test Street", Some("Testtown"), None, None, Some("AA1 1AA"), Some("GB"))
+      val address = AddressFromLookup(
+        Some("org name"),
+        "1 Test Street",
+        Some("Testtown"),
+        None,
+        None,
+        Some("AA1 1AA"),
+        Some("UK"),
+        Some("United Kingdom")
+      )
 
       when(mockConnector.retrieveAddress(any[String])(any[HeaderCarrier], any[ExecutionContext]))
         .thenReturn(Future.successful(address))
