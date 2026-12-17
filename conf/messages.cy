@@ -328,3 +328,11 @@ removeClientReference.title=Are you sure you want to remove {0}?
 removeClientReference.heading=Are you sure you want to remove {0}?
 removeClientReference.caption=Manage your client details
 removeClientReference.error.required= Select yes if you want to remove {0}
+
+checkAddressFormat.title = Check the formatting of the address
+checkAddressFormat.section = Change business details
+checkAddressFormat.heading = Check the formatting of the address
+checkAddressFormat.p1 = We have changed some address lines to fit our format restrictions.
+checkAddressFormat.startAgain.text = Confirm that you accept the format changes or
+checkAddressFormat.startAgain.link = start again and enter the address manually
+checkAddressFormat.submit = Submit

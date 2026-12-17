@@ -31,7 +31,7 @@ import repositories.SessionRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import viewmodels.businessContact.{BusinessContactHelpers, ContactNumbersSummary, EmailAddressSummary, FaxNumberSummary}
 import viewmodels.govuk.summarylist.*
-import views.html.businessdetails.ChangeBusinessContactView
+import views.html.addresslookup.CheckFormattingInterrupterView
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -43,8 +43,8 @@ class CheckFormattingInterrupterController @Inject() (
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
 //  gamblingConnector: GamblingConnector,
-  val controllerComponents: MessagesControllerComponents
-  //  , view: ChangeBusinessContactView
+  val controllerComponents: MessagesControllerComponents,
+  view: CheckFormattingInterrupterView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -94,11 +94,12 @@ class CheckFormattingInterrupterController @Inject() (
             userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, formattedAddress))
             _                      <- sessionRepository.set(userAnswersWithAddress)
           } yield
-            // TODO   IF changed_1 || changed_3 || etc THEN display CheckFormattingInterrupterView
-            // TODO   ELSE IF submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
-            Redirect(
-              controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()
-            ) // TODO Redirect to BD-BA-CNF
+            if changed_1 || changed_2 then Ok(view(formattedAddress, mode)) // display CheckFormattingInterrupterView
+            else
+              // TODO   ELSE IF submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
+              Redirect(
+                controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()
+              ) // TODO Redirect to BD-BA-CNF
 
         case None => Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
       }
