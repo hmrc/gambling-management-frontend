@@ -19,7 +19,7 @@ package connectors
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import models.agent.{AgentClient, AgentClientData, ClientListStatus, UpdateAgentClientRequest}
-import models.businessdetails.{BusinessContactDetailSubmission, BusinessNameSubmission, ChrisSubmissionResponse}
+import models.businessdetails.{BusinessAddressSubmission, BusinessContactDetailSubmission, BusinessNameSubmission, ChrisSubmissionResponse}
 import models.requests.RemoveAgentClientRequest
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
@@ -247,6 +247,48 @@ class GamblingConnectorAgentISpec
             submitterEmail = None
           )
         )
+      }
+    }
+  }
+
+  "updateBusinessAddress" should {
+    val request =
+      BusinessAddressSubmission(
+        submitterEmail = None,
+        addressLine1 = "1 Example Street",
+        addressLine2 = "Example Town",
+        addressLine3 = None,
+        addressLine4 = None,
+        postcode = Some("AA1 1AA"),
+        country = Some("GB")
+      )
+
+    "return the acknowledgement reference and timestamp" in {
+      val response =
+        ChrisSubmissionResponse(
+          acknowledgementReference = "ABCDEFG",
+          submissionTimestamp = "2026-10-08T15:00:00Z"
+        )
+
+      wireMockServer.stubFor(
+        post(urlEqualTo("/gambling/agent/update-business-address"))
+          .withRequestBody(equalToJson(Json.toJson(request).toString()))
+          .willReturn(okJson(Json.toJson(response).toString()))
+      )
+
+      connector
+        .updateBusinessAddress(request)
+        .map(_ mustBe response)
+    }
+
+    "fail on a non-200 response" in {
+      wireMockServer.stubFor(
+        post(urlEqualTo("/gambling/agent/update-business-address"))
+          .willReturn(serverError())
+      )
+
+      recoverToSucceededIf[UpstreamErrorResponse] {
+        connector.updateBusinessAddress(request)
       }
     }
   }

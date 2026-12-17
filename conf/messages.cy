@@ -289,6 +289,14 @@ changeBusinessNameConfirmation.reviewing = We are reviewing your changes and wil
 changeBusinessNameConfirmation.processingTime = It may take up to 48 hours for HMRC to approve your changes.
 changeBusinessNameConfirmation.returnLink = Return to check your business details
 
+changeBusinessAddressConfirmation.title = Changes submitted
+changeBusinessAddressConfirmation.heading = Changes submitted
+changeBusinessAddressConfirmation.reference = Your reference number is
+changeBusinessAddressConfirmation.whatHappensNext = What happens next
+changeBusinessAddressConfirmation.reviewing = We are reviewing your changes and will notify you if there are any issues.
+changeBusinessAddressConfirmation.processingTime = It may take up to 48 hours for HMRC to approve your changes.
+changeBusinessAddressConfirmation.returnLink = Return to check your business details
+
 agent.ManageYourDetails.title = Manage your details
 agent.ManageYourDetails.heading = Manage your details
 agent.ManageYourDetails.clientSearch.heading = Client search
@@ -320,3 +328,11 @@ removeClientReference.title=Are you sure you want to remove {0}?
 removeClientReference.heading=Are you sure you want to remove {0}?
 removeClientReference.caption=Manage your client details
 removeClientReference.error.required= Select yes if you want to remove {0}
+
+checkAddressFormat.title = Check the formatting of the address
+checkAddressFormat.section = Change business details
+checkAddressFormat.heading = Check the formatting of the address
+checkAddressFormat.p1 = We have changed some address lines to fit our format restrictions.
+checkAddressFormat.startAgain.text = Confirm that you accept the format changes or
+checkAddressFormat.startAgain.link = start again and enter the address manually
+checkAddressFormat.submit = Submit

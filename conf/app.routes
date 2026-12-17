@@ -82,6 +82,7 @@ POST        /agent/business-details/confirm-business-name            controllers
 
 GET         /agent/business-details/change-business-contact-details/confirmation        controllers.businessdetails.ChangeBusinessContactConfirmationController.onPageLoad(mode: Mode = NormalMode)
 GET         /agent/change-business-details/business-name/confirmation                   controllers.businessdetails.ChangeBusinessNameConfirmationController.onPageLoad()
+GET         /agent/change-business-details/business-address/confirmation                controllers.businessdetails.ChangeBusinessAddressConfirmationController.onPageLoad()
 
 # Address Lookup
 GET        /address-lookup                              controllers.addresslookup.AddressLookupController.initialise()

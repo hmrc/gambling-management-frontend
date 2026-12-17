@@ -31,7 +31,7 @@ import repositories.SessionRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import viewmodels.businessContact.{BusinessContactHelpers, ContactNumbersSummary, EmailAddressSummary, FaxNumberSummary}
 import viewmodels.govuk.summarylist.*
-import views.html.businessdetails.ChangeBusinessContactView
+import views.html.addresslookup.CheckFormattingInterrupterView
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -44,8 +44,8 @@ class CheckFormattingInterrupterController @Inject() (
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
 //  gamblingService: GamblingService,
-  val controllerComponents: MessagesControllerComponents
-  //  , view: ChangeBusinessContactView
+  val controllerComponents: MessagesControllerComponents,
+  view: CheckFormattingInterrupterView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -78,7 +78,7 @@ class CheckFormattingInterrupterController @Inject() (
               Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad())
             } else if (triggerADLKP_M1 || triggerADLKP_T4 || triggerADLK_M5) {
               // TODO display CheckFormattingInterrupterView
-              Redirect(controllers.businessdetails.routes.ChangeFaxNumberController.onPageLoad())
+              Ok(view(formattedAddress, mode))
             } else {
               submitToChrisAndRedirect()
             }
