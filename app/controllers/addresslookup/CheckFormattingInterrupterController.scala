@@ -26,7 +26,7 @@ import models.{BusinessDetails, Mode}
 import pages.addresslookup.AddressFromLookupPage
 import pages.businessdetails.{BusinessContactDetailConfirmationPage, ChangeContactNumbersPage, ChangeEmailAddressPage, ChangeFaxNumberPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
-import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
+import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, RequestHeader}
 import repositories.SessionRepository
 import services.GamblingService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
@@ -103,7 +103,7 @@ class CheckFormattingInterrupterController @Inject() (
           )
       }
     }
-  private def submitToChrisAndRedirect(addr: AddressFromLookup)(using request: RequestHeader) =
+  private def submitToChrisAndRedirect(addr: AddressFromLookup) =
     // TODO  submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
     val submission = BusinessAddressSubmission(
       addressLine1 = addr.address1,
