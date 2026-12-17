@@ -47,7 +47,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
   lazy val checkFormattingInterrupterRoute: String =
     controllers.addresslookup.routes.CheckFormattingInterrupterController.onPageLoad().url
-  
+
   "CheckFormattingInterrupterController onPageLoad - silent modifications" - {
 
     "Must submit to Chris and redirect for a GET when UK address has the country removed" in

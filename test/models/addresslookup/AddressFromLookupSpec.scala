@@ -41,13 +41,13 @@ class AddressFromLookupSpec extends AnyWordSpec with Matchers {
 
       val json = Json.toJson(model)
 
-      (json \ "organisation").as[String]  shouldBe "org name"
-      (json \ "address1").as[String]  shouldBe "line1"
-      (json \ "address2").as[String]  shouldBe "Line2"
-      (json \ "address3").as[String]  shouldBe "Line3"
-      (json \ "address4").as[String]  shouldBe "Line4"
-      (json \ "postcode").as[String] shouldBe "AA1 1AA"
-      (json \ "country").as[String]  shouldBe "UK"
+      (json \ "organisation").as[String] shouldBe "org name"
+      (json \ "address1").as[String]     shouldBe "line1"
+      (json \ "address2").as[String]     shouldBe "Line2"
+      (json \ "address3").as[String]     shouldBe "Line3"
+      (json \ "address4").as[String]     shouldBe "Line4"
+      (json \ "postcode").as[String]     shouldBe "AA1 1AA"
+      (json \ "country").as[String]      shouldBe "UK"
       (json \ "countryName").as[String]  shouldBe "United Kingdom"
 
       json.as[AddressFromLookup] shouldBe model

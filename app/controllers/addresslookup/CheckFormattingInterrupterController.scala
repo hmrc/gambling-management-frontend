@@ -21,13 +21,14 @@ import controllers.actions.*
 import controllers.routes
 import models.addresslookup.AddressFromLookup
 import models.agent.ContactNumbers
-import models.businessdetails.BusinessContactDetailSubmission
+import models.businessdetails.{BusinessAddressSubmission, BusinessContactDetailSubmission}
 import models.{BusinessDetails, Mode}
 import pages.addresslookup.AddressFromLookupPage
 import pages.businessdetails.{BusinessContactDetailConfirmationPage, ChangeContactNumbersPage, ChangeEmailAddressPage, ChangeFaxNumberPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
+import services.GamblingService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import viewmodels.businessContact.{BusinessContactHelpers, ContactNumbersSummary, EmailAddressSummary, FaxNumberSummary}
 import viewmodels.govuk.summarylist.*
@@ -43,7 +44,8 @@ class CheckFormattingInterrupterController @Inject() (
   agentOnly: AgentOnlyAction,
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
-//  gamblingService: GamblingService,
+  requireBusinessDetails: BusinessDetailsRequiredAction,
+  gamblingService: GamblingService,
   val controllerComponents: MessagesControllerComponents,
   view: CheckFormattingInterrupterView
 )(implicit ec: ExecutionContext)
@@ -51,7 +53,7 @@ class CheckFormattingInterrupterController @Inject() (
     with I18nSupport {
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData).async { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(AddressFromLookupPage) match {
         case Some(address) =>
           logAddress(address, "BEFORE")
@@ -77,32 +79,51 @@ class CheckFormattingInterrupterController @Inject() (
               // TODO redirect to Error Page https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1446249580/ERR-ADLK+-+Address+error
               Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad())
             } else if (triggerADLKP_M1 || triggerADLKP_T4 || triggerADLK_M5) {
-              // TODO display CheckFormattingInterrupterView
-              Ok(view(formattedAddress, mode))
+              Ok(view(finalAddress, mode))
             } else {
-              submitToChrisAndRedirect()
+              submitToChrisAndRedirect(finalAddress)
             }
         case None          =>
           Future.successful(
-            Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad())
-          ) // TODO where to go if mongo empty?
+            Redirect(
+              controllers.agent.routes.ManageYourDetailsController.onPageLoad()
+            ) // TODO where to go if mongo empty?
+          )
       }
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData) { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
       request.userAnswers.get(AddressFromLookupPage) match {
         case Some(address) =>
-          submitToChrisAndRedirect()
+          submitToChrisAndRedirect(address)
         case None          =>
           Redirect(
             controllers.agent.routes.ManageYourDetailsController.onPageLoad() // TODO where to go if mongo empty?
           )
       }
     }
-  private def submitToChrisAndRedirect() =
+  private def submitToChrisAndRedirect(addr: AddressFromLookup)(using request: RequestHeader) =
     // TODO  submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
-    Redirect(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad())
+    val submission = BusinessAddressSubmission(
+      addressLine1 = addr.address1,
+      addressLine2 = addr.address2.getOrElse(""),
+      addressLine3 = addr.address3,
+      addressLine4 = addr.address4,
+      postcode = addr.postcode,
+      country = addr.countryName,
+      submitterEmail = None
+    )
+
+    for {
+      submissionResponse <- gamblingService.updateBusinessAddress(submission)
+      updatedAnswers     <- Future.fromTry(request.userAnswers.set(BusinessNameConfirmationPage, submissionResponse))
+      // TODO new PAGE BusinessAddressConfirmationPage
+      clearedAnswers     <- Future.fromTry(updatedAnswers.remove(AddressFromLookupPage))
+      _                  <- sessionRepository.set(clearedAnswers)
+    } yield Redirect(
+      controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()
+    ) // TODO redirect to BD-BA-CNF
 
   private def removeOrganisation(address: AddressFromLookup): (AddressFromLookup, Boolean) =
     // ADLK sometimes returns an Organisation Name and we have to remove it and alert the user
@@ -134,7 +155,7 @@ class CheckFormattingInterrupterController @Inject() (
 
   private def sanitise(address: AddressFromLookup): AddressFromLookup = {
     def doReplaceCountry(op: Option[String]): Option[String] = op match
-      //TODO this should probably be for all lines, but need to confirm with Ashitosh on what chars are allowed in DB and the AS-IS
+      // TODO this should probably be for all lines, but need to confirm with Ashitosh on what chars are allowed in DB and the AS-IS
       case Some(line) =>
         val lineWithWelshMappings = line
           .replace("â", "a")
