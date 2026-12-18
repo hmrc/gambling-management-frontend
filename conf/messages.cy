@@ -138,6 +138,7 @@ clientList.search.label = You can search by client name, Machine Games Duty (MGD
 clientList.search.button = Search
 clientList.clearSearch = Clear search
 clientList.noResults = No clients match your search.
+clientList.search.error.required = Enter a client name, MGD registration number or client reference
 clientList.th.clientName = Client name
 clientList.th.regNumber = MGD registration number
 clientList.th.clientReference = Client reference
