@@ -22,13 +22,15 @@ import controllers.routes
 import models.addresslookup.AddressFromLookup
 import models.agent.ContactNumbers
 import models.businessdetails.{BusinessAddressSubmission, BusinessContactDetailSubmission}
+import models.requests.DataRequest
 import models.{BusinessDetails, Mode}
 import pages.addresslookup.AddressFromLookupPage
-import pages.businessdetails.{BusinessContactDetailConfirmationPage, ChangeContactNumbersPage, ChangeEmailAddressPage, ChangeFaxNumberPage}
+import pages.businessdetails.{BusinessContactDetailConfirmationPage, BusinessNameConfirmationPage, ChangeContactNumbersPage, ChangeEmailAddressPage, ChangeFaxNumberPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, RequestHeader}
 import repositories.SessionRepository
 import services.GamblingService
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import viewmodels.businessContact.{BusinessContactHelpers, ContactNumbersSummary, EmailAddressSummary, FaxNumberSummary}
 import viewmodels.govuk.summarylist.*
@@ -74,15 +76,18 @@ class CheckFormattingInterrupterController @Inject() (
           for {
             userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, finalAddress))
             _                      <- sessionRepository.set(userAnswersWithAddress)
-          } yield
-            if (triggerERR_ADLK_S4) {
-              // TODO redirect to Error Page https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1446249580/ERR-ADLK+-+Address+error
-              Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad())
-            } else if (triggerADLKP_M1 || triggerADLKP_T4 || triggerADLK_M5) {
-              Ok(view(finalAddress, mode))
-            } else {
-              submitToChrisAndRedirect(finalAddress)
-            }
+            result                 <-
+              if (triggerERR_ADLK_S4) {
+                // TODO redirect to Error Page https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1446249580/ERR-ADLK+-+Address+error
+                Future.successful(
+                  Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad())
+                )
+              } else if (triggerADLKP_M1 || triggerADLKP_T4 || triggerADLK_M5) {
+                Future.successful(Ok(view(finalAddress, mode)))
+              } else {
+                submitToChrisAndRedirect(finalAddress)
+              }
+          } yield result
         case None          =>
           Future.successful(
             Redirect(
@@ -93,17 +98,18 @@ class CheckFormattingInterrupterController @Inject() (
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails) { implicit request =>
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(AddressFromLookupPage) match {
-        case Some(address) =>
-          submitToChrisAndRedirect(address)
+        case Some(address) => submitToChrisAndRedirect(address)
         case None          =>
-          Redirect(
-            controllers.agent.routes.ManageYourDetailsController.onPageLoad() // TODO where to go if mongo empty?
-          )
+          // TODO where to go if mongo empty?
+          Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
       }
     }
-  private def submitToChrisAndRedirect(addr: AddressFromLookup) =
+
+  private def submitToChrisAndRedirect(
+    addr: AddressFromLookup
+  )(using request: DataRequest[AnyContent], hc: HeaderCarrier) =
     // TODO  submit to CHris (DTR-10597) and then Redirect to BD-BA-CNF - Change business address confirmation  DTR-10190
     val submission = BusinessAddressSubmission(
       addressLine1 = addr.address1,
