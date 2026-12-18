@@ -88,7 +88,7 @@ viewRegistrationCertificate.typeOfBusiness = Type of business
 viewRegistrationCertificate.tradeClass = Trade class
 viewRegistrationCertificate.h2.upcoming = Upcoming return period end dates
 viewRegistrationCertificate.print = You can print this page for your records using the print function on your browser.
-viewRegistrationCertificate.dashboard.link = Return to your manage your Machine Games Duty
+viewRegistrationCertificate.dashboard.link = Return to manage your Machine Games Duty
 viewRegistrationCertificate.change-registration.link = Change registration details
 
 viewRegistrationCertificate.businessTradeClass.1 = Amusement or gaming machine supplier
