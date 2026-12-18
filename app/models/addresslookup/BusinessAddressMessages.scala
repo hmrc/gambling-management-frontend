@@ -18,6 +18,7 @@ package models.addresslookup
 
 import models.addresslookup.{ConfirmPageLabels, EditPageLabels, International, LookupPageLabels, SelectPageLabels}
 import play.api.i18n.Messages
+import play.api.libs.json.{Format, Json}
 
 object BusinessAddressMessages {
   def selectPageLabels(implicit messages: Messages): SelectPageLabels = SelectPageLabels(
@@ -74,4 +75,14 @@ object BusinessAddressMessages {
       submitLabel = Some("site.continue")
     ).messages
   )
+
+  def countryPickerLabels(implicit messages: Messages): CountryPickerLabels =
+    CountryPickerLabels(
+      title = Some("businessAddressCountryPicker.title"),
+      heading = Some("businessAddressCountryPicker.heading"),
+      countryLabel = Some("businessAddressCountryPicker.countryLabel"),
+      None,
+      submitLabel = Some("site.continue")
+    ).messages
+
 }
