@@ -138,7 +138,7 @@ class GamblingConnectorAgentISpec
   "removeClient" should {
     "complete on 204" in {
       wireMockServer.stubFor(
-        post(urlEqualTo("/gambling/agent/remove-client")).willReturn(aResponse().withStatus(204))
+        delete(urlEqualTo("/gambling/agent/clients/mgd/RN1")).willReturn(aResponse().withStatus(204))
       )
       connector.removeClient(RemoveAgentClientRequest("mgd", "RN1")).map(_ => succeed)
     }
