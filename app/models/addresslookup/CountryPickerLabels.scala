@@ -20,12 +20,12 @@ import play.api.i18n.Messages
 import play.api.libs.json.{Format, Json}
 
 case class CountryPickerLabels(
-                                title: Option[String] = None,
-                                heading: Option[String] = None,
-                                countryLabel: Option[String] = None,
-                                afterHeadingText: Option[String] = None,
-                                submitLabel: Option[String] = None
-                              ) {
+  title: Option[String] = None,
+  heading: Option[String] = None,
+  countryLabel: Option[String] = None,
+  afterHeadingText: Option[String] = None,
+  submitLabel: Option[String] = None
+) {
   def messages(implicit messages: Messages): CountryPickerLabels =
     copy(
       title = title.map(messages(_)),
