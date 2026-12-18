@@ -76,12 +76,14 @@ class CheckFormattingInterrupterViewSpec extends SpecBase {
     val view = app.injector.instanceOf[CheckFormattingInterrupterView]
 
     val address = AddressFromLookup(
+      organisation = None,
       address1 = "36 Marine Parade",
       address2 = Some("Great Yarmouth"),
       address3 = None,
       address4 = None,
       postcode = Some("NR30 2EJ"),
-      country = None
+      country = None,
+      countryName = None
     )
 
     implicit val request: Request[?] = FakeRequest()
