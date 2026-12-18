@@ -31,7 +31,8 @@ object AddressLookupSectionLabels {
         lookupPageLabels = Some(BusinessAddressMessages.lookupPageLabels),
         confirmPageLabels = Some(BusinessAddressMessages.confirmPageLabels),
         editPageLabels = Some(BusinessAddressMessages.editPageLabels),
-        international = Some(BusinessAddressMessages.international)
+        international = Some(BusinessAddressMessages.international),
+        countryPickerLabels = Some(BusinessAddressMessages.countryPickerLabels)
       ),
       cy = AddressLookupLabelContent(
         appLevelLabels = AppLevelLabels(
@@ -41,7 +42,8 @@ object AddressLookupSectionLabels {
         lookupPageLabels = Some(BusinessAddressMessages.lookupPageLabels),
         confirmPageLabels = Some(BusinessAddressMessages.confirmPageLabels),
         editPageLabels = Some(BusinessAddressMessages.editPageLabels),
-        international = Some(BusinessAddressMessages.international)
+        international = Some(BusinessAddressMessages.international),
+        countryPickerLabels = Some(BusinessAddressMessages.countryPickerLabels)
       )
     )
 }

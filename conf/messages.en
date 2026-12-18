@@ -427,3 +427,7 @@ checkAddressFormat.p1 = We have changed some address lines to fit our format res
 checkAddressFormat.startAgain.text = Confirm that you accept the format changes or
 checkAddressFormat.startAgain.link = start again and enter the address manually
 checkAddressFormat.submit = Submit
+
+businessAddressCountryPicker.title = Select the country or territory for the address
+businessAddressCountryPicker.heading = Select the country or territory for the address
+businessAddressCountryPicker.countryLabel = Select country or territory

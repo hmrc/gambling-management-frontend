@@ -32,7 +32,9 @@ class CheckFormattingInterrupterViewSpec extends SpecBase {
     "must render the page with the correct title, heading and body text" in new Setup {
       val doc = Jsoup.parse(view(address, NormalMode).body)
 
-      doc.title must startWith(s"${messages("checkAddressFormat.title")} - ${messages("checkAddressFormat.section")} - ")
+      doc.title     must startWith(
+        s"${messages("checkAddressFormat.title")} - ${messages("checkAddressFormat.section")} - "
+      )
       doc.select("h1").text() mustEqual messages("checkAddressFormat.heading")
       doc.body.text must include(messages("checkAddressFormat.p1"))
     }

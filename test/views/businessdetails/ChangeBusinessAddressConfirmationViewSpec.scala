@@ -38,7 +38,9 @@ class ChangeBusinessAddressConfirmationViewSpec extends SpecBase {
       doc.title                 must include(messages("changeBusinessAddressConfirmation.title"))
       doc.select("h1.govuk-panel__title").text() mustEqual messages("changeBusinessAddressConfirmation.heading")
       doc.select(".govuk-panel__body strong").text() mustEqual "ABC1 23"
-      doc.select("main h2.govuk-heading-m").text() mustEqual messages("changeBusinessAddressConfirmation.whatHappensNext")
+      doc.select("main h2.govuk-heading-m").text() mustEqual messages(
+        "changeBusinessAddressConfirmation.whatHappensNext"
+      )
       doc.select("main").text() must include(messages("changeBusinessAddressConfirmation.reviewing"))
       doc.select("main").text() must include(messages("changeBusinessAddressConfirmation.processingTime"))
       doc.select("main a[href=/return]").text() mustEqual messages("changeBusinessAddressConfirmation.returnLink")
