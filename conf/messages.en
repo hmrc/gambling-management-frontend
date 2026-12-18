@@ -53,6 +53,7 @@ pageNotFound.p3.after = if you need to speak to someone.
 journeyRecovery.continue.title = Sorry, there is a problem with the service
 journeyRecovery.continue.heading = Sorry, there is a problem with the service
 journeyRecovery.continue.guidance = [Add content to explain how to proceed.]
+
 journeyRecovery.startAgain.title = Sorry, there is a problem with the service
 journeyRecovery.startAgain.heading = Sorry, there is a problem with the service
 journeyRecovery.startAgain.guidance = [Add content to explain why the user needs to start again.]
@@ -63,6 +64,7 @@ signedOut.guidance = We did not save your answers.
 
 unauthorised.title = You can’t access this service with this account
 unauthorised.heading = You can’t access this service with this account
+unauthorised.guidance = You do not have access to this service.
 
 accessDenied.title = Sorry, there is a problem with the service
 accessDenied.heading = Sorry, there is a problem with the service
@@ -324,10 +326,10 @@ manageYourMgdLanding.registration.cancel = Cancel registration
 manageYourMgdLanding.clientDetails.heading = Client details
 manageYourMgdLanding.clientDetails.manage = Manage your client details
 
-removeClientReference.title=Are you sure you want to remove {0}?
-removeClientReference.heading=Are you sure you want to remove {0}?
-removeClientReference.caption=Manage your client details
-removeClientReference.error.required= Select yes if you want to remove {0}
+removeClientReference.title = Are you sure you want to remove {0}?
+removeClientReference.heading = Are you sure you want to remove {0}?
+removeClientReference.caption = Manage your client details
+removeClientReference.error.required = Select yes if you want to remove {0}
 
 businessAddressLookupAddress.title = Find the business address
 businessAddressLookupAddress.heading = Find the business address
