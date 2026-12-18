@@ -330,3 +330,11 @@ removeClientReference.title = A ydych yn siŵr eich bod eisiau tynnu {0}?
 removeClientReference.heading = A ydych yn siŵr eich bod eisiau tynnu {0}?
 removeClientReference.caption = Rheoli manylion eich cleient
 removeClientReference.error.required = Dewiswch ‘Iawn’ os hoffech dynnu {0}
+
+checkAddressFormat.title = Check the formatting of the address
+checkAddressFormat.section = Change business details
+checkAddressFormat.heading = Check the formatting of the address
+checkAddressFormat.p1 = We have changed some address lines to fit our format restrictions.
+checkAddressFormat.startAgain.text = Confirm that you accept the format changes or
+checkAddressFormat.startAgain.link = start again and enter the address manually
+checkAddressFormat.submit = Submit

@@ -99,6 +99,8 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
         config.labels.en.confirmPageLabels.value.submitLabel.get mustBe "Confirm address"
         config.labels.en.editPageLabels.value.townLabel.get mustBe "County"
         config.labels.en.editPageLabels.value.line3Label.get mustBe "Town or city"
+        config.labels.en.editPageLabels.value.heading.get mustBe "Enter your business address"
+        config.labels.en.editPageLabels.value.title.get mustBe "Enter your business address"
         config.options.manualAddressEntryConfig.maxLengthErrorMessages.en.addressLine1 mustBe
           "Address line 1 must be 27 characters or less"
         config.options.manualAddressEntryConfig.maxLengthErrorMessages.en.addressLine2 mustBe
