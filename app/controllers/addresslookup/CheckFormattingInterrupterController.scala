@@ -25,7 +25,7 @@ import models.businessdetails.{BusinessAddressSubmission, BusinessContactDetailS
 import models.requests.DataRequest
 import models.{BusinessDetails, Mode}
 import pages.addresslookup.AddressFromLookupPage
-import pages.businessdetails.{BusinessContactDetailConfirmationPage, BusinessNameConfirmationPage, ChangeContactNumbersPage, ChangeEmailAddressPage, ChangeFaxNumberPage}
+import pages.businessdetails.*
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, RequestHeader}
 import repositories.SessionRepository
@@ -58,7 +58,7 @@ class CheckFormattingInterrupterController @Inject() (
     (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(AddressFromLookupPage) match {
         case Some(address) =>
-          logAddress(address, "BEFORE")
+//          logAddress(address, "BEFORE")
           val (finalAddress, triggerADLKP_M1, triggerADLKP_T4, triggerERR_ADLK_S4, triggerADLK_M5) = (for {
             (addressStage1, triggerADLKP_M1) <- Try(removeOrganisation(address))
             (addressStage2, isUk)            <- Try(removeCountryForUK(addressStage1))
@@ -69,26 +69,27 @@ class CheckFormattingInterrupterController @Inject() (
             triggerADLK_M5                   <- if (!isUk) Try(doesNonUkHavePostcode(addressStage6)) else Try(false)
             triggerERR_ADLK_S4               <- Try(!isAddressValid(addressStage6))
           } yield (addressStage6, triggerADLKP_M1, triggerADLKP_T4, triggerERR_ADLK_S4, triggerADLK_M5)).get
-          logAddress(finalAddress, "AFTER")
+//          logAddress(finalAddress, "AFTER")
           println(
             s"JBS triggerADLKP_M1=$triggerADLKP_M1  triggerADLKP_T4=$triggerADLKP_T4  triggerADLK_M5=$triggerADLK_M5  triggerERR_ADLK_S4=$triggerERR_ADLK_S4"
           )
-          for {
-            userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, finalAddress))
-            _                      <- sessionRepository.set(userAnswersWithAddress)
-            result                 <-
-              if (triggerERR_ADLK_S4) {
-                // TODO redirect to Error Page https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1446249580/ERR-ADLK+-+Address+error
-                Future.successful(
-                  Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad())
-                )
-              } else if (triggerADLKP_M1 || triggerADLKP_T4 || triggerADLK_M5) {
-                Future.successful(Ok(view(finalAddress, mode)))
-              } else {
-                submitToChrisAndRedirect(finalAddress)
-              }
-          } yield result
-        case None          =>
+
+          if (triggerERR_ADLK_S4) {
+            // TODO redirect to Error Page https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1446249580/ERR-ADLK+-+Address+error
+            Future.successful(
+              Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad())
+            )
+          } else if (triggerADLKP_M1 || triggerADLKP_T4 || triggerADLK_M5) {
+            for {
+              userAnswersWithAddress <- Future.fromTry(request.userAnswers.set(AddressFromLookupPage, finalAddress))
+              _                      <- sessionRepository.set(userAnswersWithAddress)
+            } yield Ok(view(finalAddress, mode))
+          } else {
+            println(s"JBS CALLING 1 submitToChrisAndRedirect ")
+            submitToChrisAndRedirect(finalAddress)
+          }
+
+        case None =>
           Future.successful(
             Redirect(
               controllers.agent.routes.ManageYourDetailsController.onPageLoad()
@@ -100,7 +101,9 @@ class CheckFormattingInterrupterController @Inject() (
   def onSubmit(mode: Mode): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
       request.userAnswers.get(AddressFromLookupPage) match {
-        case Some(address) => submitToChrisAndRedirect(address)
+        case Some(address) =>
+          println(s"JBS CALLING 2 submitToChrisAndRedirect ")
+          submitToChrisAndRedirect(address)
         case None          =>
           // TODO where to go if mongo empty?
           Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
@@ -122,14 +125,16 @@ class CheckFormattingInterrupterController @Inject() (
     )
 
     for {
+      _ <- Future.successful(println("BEFORE updateBusinessAddress"))
       submissionResponse <- gamblingService.updateBusinessAddress(submission)
-      updatedAnswers     <- Future.fromTry(request.userAnswers.set(BusinessNameConfirmationPage, submissionResponse))
+      _ <- Future.successful(println("AFTER updateBusinessAddress : " + submissionResponse))
+      updatedAnswers     <- Future.fromTry(request.userAnswers.set(BusinessAddressConfirmationPage, submissionResponse))
       // TODO new PAGE BusinessAddressConfirmationPage
       clearedAnswers     <- Future.fromTry(updatedAnswers.remove(AddressFromLookupPage))
       _                  <- sessionRepository.set(clearedAnswers)
-    } yield Redirect(
-      controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad()
-    ) // TODO redirect to BD-BA-CNF
+    } yield {
+      Redirect(controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad())
+    } // TODO redirect to BD-BA-CNF
 
   private def removeOrganisation(address: AddressFromLookup): (AddressFromLookup, Boolean) =
     // ADLK sometimes returns an Organisation Name and we have to remove it and alert the user
