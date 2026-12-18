@@ -17,6 +17,7 @@
 package controllers.agent
 
 import controllers.actions.{AuthorisedAction, ClientListCheckAction, DataRequiredAction, DataRetrievalAction}
+import forms.agent.ClientSearchFormProvider
 import models.{PaginationParams, UserAnswers}
 import pages.AgentClientsPage
 import play.api.Logging
@@ -41,6 +42,7 @@ class ClientListController @Inject() (
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
   manageService: ManageService,
+  formProvider: ClientSearchFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: ClientListView
 )(implicit ec: ExecutionContext)
@@ -48,12 +50,15 @@ class ClientListController @Inject() (
     with I18nSupport
     with Logging {
 
+  private val form = formProvider()
+
   def onPageLoad(): Action[AnyContent] =
     (authorise andThen clientListCheck andThen getData).async { implicit request =>
 
       val userAnswers   = request.userAnswers.getOrElse(UserAnswers(request.sessionId))
       val searchQuery   = request.getQueryString("search").getOrElse("")
       val trimmedSearch = searchQuery.trim
+      val searchForm    = request.getQueryString("search").fold(form)(_ => form.bindFromRequest())
       val requestedPage = request.getQueryString("page").flatMap(_.toIntOption).getOrElse(1)
       val pageSize      = 10
 
@@ -72,13 +77,15 @@ class ClientListController @Inject() (
                 val pagination       = PaginationParams(filteredClients.size, pageSize, currentPage)
                 val paginatedClients = filteredClients.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 
-                if (searchQuery != trimmedSearch) {
+                if (searchForm.hasErrors) {
+                  BadRequest(view(searchForm, paginatedClients, pagination))
+                } else if (searchQuery != trimmedSearch) {
                   Redirect(
                     controllers.agent.routes.ClientListController.onPageLoad().url,
                     request.queryString.updated("search", Seq(trimmedSearch))
                   )
                 } else {
-                  Ok(view(paginatedClients, searchQuery, pagination))
+                  Ok(view(searchForm, paginatedClients, pagination))
                 }
             }
         }
