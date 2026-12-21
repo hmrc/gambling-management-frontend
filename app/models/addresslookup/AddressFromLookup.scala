@@ -19,26 +19,16 @@ package models.addresslookup
 import play.api.libs.json.{Format, Json, OWrites, Reads}
 
 case class AddressFromLookup(
+  organisation: Option[String],
   address1: String,
   address2: Option[String],
   address3: Option[String],
   address4: Option[String],
   postcode: Option[String],
-  country: Option[String]
-) {
-  def fullAddress: String = Seq(
-    Some(address1),
-    address2,
-    address3,
-    address4,
-    postcode,
-    country
-  ).flatten.mkString(" ")
-}
+  country: Option[String],
+  countryName: Option[String]
+)
 
 object AddressFromLookup {
-  val reads: Reads[AddressFromLookup]            = Json.reads[AddressFromLookup]
-  val writes: OWrites[AddressFromLookup]         = Json.writes[AddressFromLookup]
-  implicit val format: Format[AddressFromLookup] =
-    Format(reads, writes)
+  implicit val format: Format[AddressFromLookup] = Json.format[AddressFromLookup]
 }
