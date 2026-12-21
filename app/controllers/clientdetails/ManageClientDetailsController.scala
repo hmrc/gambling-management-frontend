@@ -56,6 +56,12 @@ class ManageClientDetailsController @Inject() (
         .flatMap(regNum => AgentClientsPage.findInClientList(request.userAnswers, regNum)) match {
         case Some(client) =>
           val clientReference = client.agentOwnRef.getOrElse("")
+          val successMessage  =
+            request.flash.get("clientSuccess") match {
+              case Some("referenceChanged") => Some("referenceChanged")
+              case Some("referenceRemoved") => Some("referenceRemoved")
+              case _                        => None
+            }
           for {
             updatedAnswers <- Future.fromTry(request.userAnswers.set(ClientReferencePage, clientReference))
             _              <- sessionRepository.set(updatedAnswers)
@@ -63,7 +69,8 @@ class ManageClientDetailsController @Inject() (
             view(
               regNumber = client.regNumber,
               summaryList =
-                ClientDetailsSummary.rows(client.clientName.getOrElse(""), client.regNumber, clientReference)
+                ClientDetailsSummary.rows(client.clientName.getOrElse(""), client.regNumber, clientReference),
+              successMessage = successMessage
             )
           )
 

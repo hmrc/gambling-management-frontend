@@ -150,6 +150,9 @@ clientList.download.th.clientName = Enw’r cleient
 clientList.download.th.regNumber = Cyfeirnod Toll Peiriannau Hapchwarae
 clientList.download.th.clientReference = Eich cyfeirnod cleient
 clientList.download.filename = MgdAgentClientList.csv
+clientList.clientSuccess.heading = Success
+clientList.clientSuccess.clientRemoved.title = Client removed
+clientList.clientSuccess.clientRemoved.body = It may take up to 30 minutes for this change to appear in your client list.
 
 noResultsFound.title = No results found
 noResultsFound.caption = Manage your details
@@ -170,6 +173,11 @@ agent.manageClientDetails.regNumber = MGD registration number
 agent.manageClientDetails.clientReference = Client reference
 agent.manageClientDetails.notProvided = Not provided
 agent.manageClientDetails.remove.client = Remove client
+clientSuccess.heading = Success
+clientSuccess.referenceChanged.title = Client reference added
+clientSuccess.referenceChanged.body = It may take up to 24 hours for your changes to appear.
+clientSuccess.referenceRemoved.title = Client reference removed
+clientSuccess.referenceRemoved.body = It may take up to 24 hours for your changes to appear.
 
 agent.clientReference.title = Create client reference
 agent.clientReference.heading = Create client reference

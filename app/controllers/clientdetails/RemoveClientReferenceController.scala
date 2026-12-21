@@ -82,7 +82,10 @@ class RemoveClientReferenceController @Inject() (
                   if (value) {
                     manageService
                       .updateClient(regNumber, updatedAnswers, BLANK_CLIENT_REFERENCE)
-                      .map(_ => Redirect(controllers.clientdetails.routes.ManageClientDetailsController.onPageLoad()))
+                      .map(_ =>
+                        Redirect(controllers.clientdetails.routes.ManageClientDetailsController.onPageLoad())
+                          .flashing("clientSuccess" -> "referenceRemoved")
+                      )
                       .recover { case ex =>
                         logger.error(s"Failed to update client reference for regNumber $regNumber", ex)
                         Redirect(controllers.routes.SystemErrorController.onPageLoad())
