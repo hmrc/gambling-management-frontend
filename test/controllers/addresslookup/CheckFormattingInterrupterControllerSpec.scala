@@ -18,7 +18,7 @@ package controllers.addresslookup
 
 import base.SpecBase
 import forms.businessdetails.ChangeFaxNumberFormProvider
-import models.addresslookup.AddressFromLookup
+import models.addresslookup.{AddressFromLookup, NormalisedAddress}
 import models.businessdetails.{BusinessAddressSubmission, ChrisSubmissionResponse}
 import models.{BusinessDetails, NormalMode, UserAnswers}
 import org.jsoup.Jsoup
@@ -28,7 +28,7 @@ import org.mockito.Mockito.{clearInvocations, times, verify, when}
 import org.scalamock.clazz.Mock
 import org.scalatestplus.mockito.MockitoSugar
 import pages.BusinessDetailsPage
-import pages.addresslookup.AddressFromLookupPage
+import pages.addresslookup.{AddressFromLookupPage, NormalisedAddressPage}
 import pages.businessdetails.{BusinessAddressConfirmationPage, ChangeFaxNumberPage}
 import play.api.data.Form
 import play.api.inject.bind
@@ -81,21 +81,27 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
     verify(mockSessionRepository).set(captor.capture())
     val saved  = captor.getValue
     saved.get(BusinessAddressConfirmationPage) mustBe Some(chrisResponse)
+    saved.get(AddressFromLookupPage) mustBe None
+    saved.get(NormalisedAddressPage) mustBe None
   }
 
   private def checkAddressIsStoredInSession(
     mockSessionRepository: SessionRepository,
-    expectedAddress: AddressFromLookup
+    rawAddress: AddressFromLookup,
+    expectedAddress: NormalisedAddress
   ) = {
     val captor = ArgumentCaptor.forClass(classOf[UserAnswers])
     verify(mockSessionRepository).set(captor.capture())
     val saved  = captor.getValue
-    saved.get(AddressFromLookupPage) mustBe Some(expectedAddress)
+    saved.get(NormalisedAddressPage) mustBe Some(expectedAddress)
+    saved.get(AddressFromLookupPage) mustBe Some(rawAddress)
   }
 
   private def checkRedirectedToChangeBusinessAddressConfirmation(result: Future[Result]) =
-    redirectLocation(result).value mustEqual controllers.businessdetails.routes.CheckBusinessDetailsController
-      .onPageLoad() // TODO redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
+    redirectLocation(
+      result
+    ).value mustEqual controllers.businessdetails.routes.ChangeBusinessAddressConfirmationController
+      .onPageLoad()
       .url
 
   private def setup(address: AddressFromLookup) = {
@@ -128,12 +134,11 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       checkChrisCalled(expectedAddress)
       checkChrisConfirmationStoredInSession(mockSessionRepository)
       checkRedirectedToChangeBusinessAddressConfirmation(result)
-      // TODO ADD   CHECK OF AddressFromLookup finalAddress - PROBABLY IN SEPARATE HELPER CLASS UNIT TEST
     }
   }
   private def checkFormattingInterrupterViewIsDisplayedAndAddressStoredInSession(
     address: AddressFromLookup,
-    expectedAddress: AddressFromLookup
+    expectedAddress: NormalisedAddress
   ) = {
     val (application, mockSessionRepository) = setup(address)
     running(application) {
@@ -143,7 +148,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       val doc     = Jsoup.parse(contentAsString(result))
       doc.select("h1").text() mustEqual "Check the formatting of the address"
       doc.select(".govuk-button").text() mustEqual "Submit"
-      checkAddressIsStoredInSession(mockSessionRepository, expectedAddress)
+      checkAddressIsStoredInSession(mockSessionRepository, address, expectedAddress)
     }
   }
 
@@ -194,7 +199,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
           Some("UK"),
           Some("United Kingdom")
         )
-      val expectedAddress =
+      val expectedAddress          =
         AddressFromLookup(
           None,
           "1 Old Street",
@@ -219,7 +224,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress = AddressFromLookup(
+      val expectedAddress             = AddressFromLookup(
         None,
         ",./&'\"\\-1 Old Street",
         Some(",./&'\"\\-Paris1"),
@@ -243,7 +248,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("CC"),
         Some("Cocos (Keeling)")
       )
-      val expectedAddress = AddressFromLookup(
+      val expectedAddress             = AddressFromLookup(
         None,
         "1 Old Street",
         Some("Paris1"),
@@ -268,7 +273,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("UK"),
         Some("United Kingdom")
       )
-      val expectedAddress = AddressFromLookup(
+      val expectedAddress        = AddressFromLookup(
         None,
         ",./&'\"\\-1 ABCDEFGHIJKLMNOPQ",
         Some(",./&'\"\\-LINE2-ABCDEFGHIJKLM"),
@@ -293,7 +298,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("UK"),
         Some("United Kingdom")
       )
-      val expectedAddress = AddressFromLookup(
+      val expectedAddress        = AddressFromLookup(
         None,
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ-",
         Some("ABCDEFGHIJKLMNOPQRSTUVWXYZ-"),
@@ -307,7 +312,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
     }
 
     "Condition:S5 - Must submit to Chris and redirect for a GET when Welsh toggle on and country has accented characters switched" in {
-      val nonUkAddressForSanitisation              = AddressFromLookup(
+      val nonUkAddressForSanitisation = AddressFromLookup(
         None,
         "1 Old Street",
         None,
@@ -317,7 +322,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("UM"),
         Some("Mân-âêîôûŵŷZ pelle")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress             = AddressFromLookup(
         None,
         "1 Old Street",
         Some("Midway Atoll"),
@@ -342,7 +347,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("UK"),
         Some("United Kingdom")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("line4"),
@@ -357,7 +362,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Condition:M2 - Must submit to Chris and redirect for a GET when Address line 2 is missing but line 3 & 4 has data" in {
 
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         None,
@@ -367,7 +372,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("UK"),
         Some("United Kingdom")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("line3"),
@@ -384,7 +389,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Condition:M4 - Must submit to Chris and redirect for a GET when a Non-Uk address with Line 2, 3 and 4 is empty, move region or postal code to Line 2" in {
 
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         None,
@@ -394,7 +399,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("ZZ1 1ZZ"),
@@ -409,7 +414,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Condition:M4 - Must submit to Chris and redirect for a GET when If Line 2 is filled and Line 3 and 4 are empty, move region or postal code to Line 3" in {
 
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         Some("Line2"),
@@ -419,7 +424,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("Line2"),
@@ -434,7 +439,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Condition:M4 - Must submit to Chris and redirect for a GET when If Line 2 and 3 are filled and 4 is empty, move region or postal code to Line 4" in {
 
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         Some("Line2"),
@@ -444,7 +449,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("Line2"),
@@ -484,7 +489,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Condition:M4 - Must submit to Chris and redirect for a GET when If Line 2 and 3 are empty and Line 4 is filled, move Line 4 to Line 2 and move region or postal code to Line 3" in {
 
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         None,
@@ -494,7 +499,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("Line4"),
@@ -509,7 +514,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
     "Condition:M4 - Must submit to Chris and redirect for a GET when If Line 2 is empty and Line 3 and 4 are filled, move Line 3 to Line 2, move Line 4 to Line 3, and move region or postal code to Line 4" in {
 
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         None,
@@ -519,7 +524,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("Line3"),
@@ -533,7 +538,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
     }
 
     "Condition:M4 - Must submit to Chris and redirect for a GET when If Line 2 is filled, Line 3 is empty and Line 4 is filled, move Line 4 to Line 3 and move region or postal code to Line 4" in {
-      val addressToReformat                        = AddressFromLookup(
+      val addressToReformat = AddressFromLookup(
         None,
         "Line1",
         Some("Line2"),
@@ -543,7 +548,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("FR"),
         Some("France")
       )
-      val expectedAddress                          = AddressFromLookup(
+      val expectedAddress   = AddressFromLookup(
         None,
         "Line1",
         Some("Line2"),
@@ -566,19 +571,17 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         Some("LINE2-"),
         Some("LINE3-"),
         Some("LINE4-"),
-        Some("ZZ1 1ZZ"),
+        None,
         Some("GS"),
         Some("South Georgia and South Sandwich Islands")
       )
-      val expectedAddress                  = AddressFromLookup(
-        None,
+      val expectedAddress                  = NormalisedAddress(
         "1  Street",
         Some("LINE2-"),
         Some("LINE3-"),
         Some("LINE4-"),
-        Some("ZZ1 1ZZ"),
-        Some("GS"),
-        Some("South Georgia and ")
+        None,
+        Some("South Georgia and")
       )
       checkFormattingInterrupterViewIsDisplayedAndAddressStoredInSession(
         nonUkAddressForTruncatingCountry,
@@ -587,28 +590,26 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
     }
 
     "Condition:M1 - must return OK and the correct view for a GET when OrganisationName is present and removed" in {
-      val nonUkAddressForReFormatting = AddressFromLookup(
-        Some("org name"),
-        "1  Street ",
-        Some("LINE2-"),
-        Some("LINE3-"),
-        Some("LINE4-"),
-        Some("ZZ1 1ZZ"),
-        Some("GS"),
-        Some("South Georgia and South Sandwich Islands")
-      )
-      val expectedAddress             = AddressFromLookup(
+      val ukAddressWithOrganisation = AddressFromLookup(
+        Some("HARD YARDS SPORTS LTD"),
+        "The Core",
+        Some("Bath Lane"),
+        Some("Newcastle upon Tyne"),
         None,
-        "1  Street",
-        Some("LINE2-"),
-        Some("LINE3-"),
-        Some("LINE4-"),
-        Some("ZZ1 1ZZ"),
-        Some("GS"),
-        Some("South Georgia and ")
+        Some("NE4 5TF"),
+        Some("GB"),
+        Some("United Kingdom")
+      )
+      val expectedAddress           = NormalisedAddress(
+        "The Core",
+        Some("Bath Lane"),
+        Some("Newcastle upon Tyne"),
+        None,
+        Some("NE4 5TF"),
+        None
       )
       checkFormattingInterrupterViewIsDisplayedAndAddressStoredInSession(
-        nonUkAddressForReFormatting,
+        ukAddressWithOrganisation,
         expectedAddress
       )
     }
@@ -626,7 +627,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       )
       checkFormattingInterrupterViewIsDisplayedAndAddressStoredInSession(
         nonUkAddressForReFormatting,
-        nonUkAddressForReFormatting.copy(postcode = None)
+        NormalisedAddress("1  Street", Some("LINE2-"), Some("LINE3-"), Some("LINE4-"), None, Some("France"))
       )
     }
   }
@@ -702,58 +703,48 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
 
   "CheckFormattingInterrupterController onSubmit" - {
     "must redirect when valid data is submitted" in {
-
-      val ukAddress                                = AddressFromLookup(
-        None,
-        "1  Street ",
+      val normalisedAddress = NormalisedAddress(
+        "1  Street",
         Some("LINE2-"),
         Some("LINE3-"),
         Some("LINE4-"),
         Some("ZZ1 1ZZ"),
-        Some("UK"),
-        Some("United Kingdom")
-      )
-      val mockGamblingService2 = mock[GamblingService]
-      when(
-        mockGamblingService2.updateBusinessAddress(any[BusinessAddressSubmission])(using any[HeaderCarrier])
-      ).thenReturn(
-        Future.successful(chrisResponse)
+        None
       )
 
-
-      //      val (application, mockSessionRepository) = setup(ukAddress)
-      val userAnswersWithNonUkAddress: UserAnswers = agentUserAnswersWithBusinessDetails
-        .set(AddressFromLookupPage, ukAddress)
+      val userAnswers = agentUserAnswersWithBusinessDetails
+        .set(NormalisedAddressPage, normalisedAddress)
         .success
         .value
 
-      clearInvocations(mockGamblingService2)
+      clearInvocations(mockGamblingService)
       val mockSessionRepository = mock[SessionRepository]
       when(mockSessionRepository.set(any())) thenReturn Future.successful(true)
-      val application = applicationBuilder(userAnswers = Some(userAnswersWithNonUkAddress))
+      val application           = applicationBuilder(userAnswers = Some(userAnswers))
         .overrides(
           bind[SessionRepository].toInstance(mockSessionRepository),
-          bind[GamblingService].toInstance(mockGamblingService2)
+          bind[GamblingService].toInstance(mockGamblingService)
         )
         .build()
 
       running(application) {
+        val request = FakeRequest(POST, checkFormattingInterrupterRoute)
+        val result  = route(application, request).value
 
-        val request =
-          FakeRequest(POST, checkFormattingInterrupterRoute)
-
-        val result = route(application, request).value
-
-        /* TODO
-        Check Chris was called
-        redirectLocation(result).value mustEqual controllers.agent.routes.BD-BA-CNF.onPageLoad().url
-         */
+        status(result) mustEqual SEE_OTHER
         val captorService = ArgumentCaptor.forClass(classOf[BusinessAddressSubmission])
-        verify(mockGamblingService2).updateBusinessAddress(captorService.capture())(using any[HeaderCarrier])
-        checkChrisCalled(ukAddress)
+        verify(mockGamblingService).updateBusinessAddress(captorService.capture())(using any[HeaderCarrier])
+        captorService.getValue mustBe BusinessAddressSubmission(
+          None,
+          "1  Street",
+          "LINE2-",
+          Some("LINE3-"),
+          Some("LINE4-"),
+          Some("ZZ1 1ZZ"),
+          None
+        )
         checkChrisConfirmationStoredInSession(mockSessionRepository)
         checkRedirectedToChangeBusinessAddressConfirmation(result)
-        status(result) mustEqual SEE_OTHER
       }
     }
 

@@ -30,8 +30,5 @@ case class AddressFromLookup(
 )
 
 object AddressFromLookup {
-  val reads: Reads[AddressFromLookup]            = Json.reads[AddressFromLookup]
-  val writes: OWrites[AddressFromLookup]         = Json.writes[AddressFromLookup]
-  implicit val format: Format[AddressFromLookup] =
-    Format(reads, writes)
+  implicit val format: Format[AddressFromLookup] = Json.format[AddressFromLookup]
 }
