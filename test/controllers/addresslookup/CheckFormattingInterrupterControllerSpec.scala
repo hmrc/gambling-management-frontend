@@ -216,9 +216,9 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         val result = route(application, request).value
 
         /* TODO : T2 & T3
-        lines 1,2,3 are truncated to 27 chars, line 4 is truncated to 18 chars
+        lines 1,2,3 are truncated to 35 chars, line 4 is truncated to 35 chars
 
-        Check lines 1,2,3 are truncated to 27 chars, line 4 is truncated to 18 chars
+        Check lines 1,2,3 are truncated to 35 chars, line 4 is truncated to 35 chars
 
         Check Chris was called
 
