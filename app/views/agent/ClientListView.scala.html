@@ -62,7 +62,8 @@
 @if(successMessage.contains("clientRemoved")) {
 <div class="govuk-notification-banner govuk-notification-banner--success"
      role="alert"
-     aria-labelledby="client-removed-title">
+     aria-labelledby="client-success-title"
+     data-module="govuk-notification-banner">
 
     <div class="govuk-notification-banner__header">
         <h2 class="govuk-notification-banner__title">
@@ -72,7 +73,7 @@
 
     <div class="govuk-notification-banner__content">
         <h3 class="govuk-notification-banner__heading"
-            id="client-removed-title">
+            id="client-success-title">
             @messages("clientSuccess.clientRemoved.title")
         </h3>
 

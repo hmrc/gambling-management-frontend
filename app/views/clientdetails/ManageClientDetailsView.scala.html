@@ -38,7 +38,9 @@
 @successMessage.map { successType =>
 <div class="govuk-notification-banner govuk-notification-banner--success"
      role="alert"
-     aria-labelledby="client-reference-success-title">
+     aria-labelledby="client-reference-success-title"
+     data-module="govuk-notification-banner">
+
     <div class="govuk-notification-banner__header">
         <h2 class="govuk-notification-banner__title">
             @messages("clientSuccess.heading")
