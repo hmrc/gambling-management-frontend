@@ -440,3 +440,9 @@ checkAddressFormat.submit = Submit
 businessAddressCountryPicker.title = Select the country or territory for the address
 businessAddressCountryPicker.heading = Select the country or territory for the address
 businessAddressCountryPicker.countryLabel = Select country or territory
+
+addressError.title = There is a problem with this address
+addressError.section = Change business details
+addressError.heading = There is a problem with this address
+addressError.p1 = You cannot submit this address because the information you entered does not meet our requirements.
+addressError.enterAgain = Enter this address again

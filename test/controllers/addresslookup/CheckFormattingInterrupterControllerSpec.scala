@@ -663,8 +663,8 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         val result  = route(application, request).value
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.businessdetails.routes.RemoveEmailAddressController
-          .onPageLoad() // TODO : S4         redirect to ERR-ADLK
+        redirectLocation(result).value mustEqual controllers.addresslookup.routes.AddressErrorController
+          .onPageLoad()
           .url
       }
     }

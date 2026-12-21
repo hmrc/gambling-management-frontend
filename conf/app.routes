@@ -89,4 +89,5 @@ GET        /address-lookup                              controllers.addresslooku
 GET        /address-lookup/callback                     controllers.addresslookup.AddressLookupController.callback(id: String)
 GET        /change-business-details/change-address/check-address-format  controllers.addresslookup.CheckFormattingInterrupterController.onPageLoad(mode: Mode = NormalMode)
 POST       /change-business-details/change-address/check-address-format  controllers.addresslookup.CheckFormattingInterrupterController.onSubmit(mode: Mode = NormalMode)
+GET        /agent/business-details/change-address/problem-with-address  controllers.addresslookup.AddressErrorController.onPageLoad()
 
