@@ -35,7 +35,7 @@
         govukInput: GovukInput
 )
 
-@(form: Form[_], clients: Seq[ClientListViewModel], paginationParams: PaginationParams)(implicit request: Request[_], messages: Messages)
+@(form: Form[_], clients: Seq[ClientListViewModel], paginationParams: PaginationParams, successMessage: Option[String] = None)(implicit request: Request[_], messages: Messages)
 
 @searchQuery = @{ form("search").value.getOrElse("") }
 
@@ -58,6 +58,31 @@
     @if(form.hasErrors) {
         @govukErrorSummary(ErrorSummaryViewModel(form))
     }
+
+@if(successMessage.contains("clientRemoved")) {
+<div class="govuk-notification-banner govuk-notification-banner--success"
+     role="alert"
+     aria-labelledby="client-success-title"
+     data-module="govuk-notification-banner">
+
+    <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title">
+            @messages("clientList.clientSuccess.heading")
+        </h2>
+    </div>
+
+    <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading"
+            id="client-success-title">
+            @messages("clientList.clientSuccess.clientRemoved.title")
+        </h3>
+
+        <p class="govuk-body">
+            @messages("clientList.clientSuccess.clientRemoved.body")
+        </p>
+    </div>
+</div>
+}
 
     @caption(messages("clientList.caption"))
 

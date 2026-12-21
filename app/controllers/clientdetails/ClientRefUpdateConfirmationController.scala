@@ -91,7 +91,8 @@ class ClientRefUpdateConfirmationController @Inject() (
             case Some(clientReference) =>
               (for {
                 _ <- manageService.updateClient(client.regNumber, request.userAnswers, clientReference.trim)
-              } yield Redirect(routes.ManageClientDetailsController.onPageLoad()))
+              } yield Redirect(routes.ManageClientDetailsController.onPageLoad())
+                .flashing("clientSuccess" -> "referenceChanged"))
                 .recover { case ex =>
                   logger.error(s"Failed to update client reference for regNumber ${client.regNumber}", ex)
                   Redirect(controllers.routes.SystemErrorController.onPageLoad())
