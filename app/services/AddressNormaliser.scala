@@ -102,4 +102,4 @@ object AddressNormaliser:
     NormalisedAddress(a.address1, a.address2, a.address3, a.address4, a.postcode, a.countryName)
 
   private def isValid(a: NormalisedAddress): Boolean =
-    a.address1.nonEmpty || a.address2.exists(_.nonEmpty)
+    a.address1.nonEmpty && a.address2.exists(_.nonEmpty)

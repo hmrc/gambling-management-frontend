@@ -351,7 +351,7 @@ businessNonUKAddress.title = Enter the business address
 businessNonUKAddress.heading = Enter the business address
 businessNonUKAddress.addressLine1 = Address line 1
 businessNonUKAddress.addressLine2 = Address line 2
-businessNonUKAddress.Region = Region or postal code (optional)
+businessNonUKAddress.Region = Region or postal code
 businessNonUKAddress.townOrCity = Town or city
 businessNonUKAddress.Country = Country
 

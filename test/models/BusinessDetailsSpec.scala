@@ -23,7 +23,7 @@ import org.scalatest.wordspec.AnyWordSpec
 class BusinessDetailsSpec extends AnyWordSpec with Matchers {
 
   "fromAgentDetails" should {
-    "map the shared fields, renaming mobilePhoneNumber and email for UK Address" in {
+    "map the shared fields, renaming mobilePhoneNumber and email for United Kingdom Address" in {
       val details = AgentDetails(
         businessName = Some("Agent 1"),
         addressLine1 = Some("1"),
@@ -31,7 +31,7 @@ class BusinessDetailsSpec extends AnyWordSpec with Matchers {
         addressLine3 = Some("3"),
         addressLine4 = Some("4"),
         postcode = Some("AB1 2CD"),
-        country = Some("UK"),
+        country = Some("United Kingdom"),
         abroadSignal = Some("N"),
         phoneNumber = Some("0191 202 2500"),
         mobilePhoneNumber = Some("07890 123 456"),

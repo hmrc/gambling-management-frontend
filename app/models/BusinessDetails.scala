@@ -35,7 +35,7 @@ final case class BusinessDetails(
 
 object BusinessDetails {
   implicit val format: OFormat[BusinessDetails] = Json.format[BusinessDetails]
-  private val ukCodes                           = List("UK", "GB", "IM", "GG", "JE")
+  private val ukCountries                       = List("United Kingdom", "Isle of Man", "Guernsey", "Jersey")
 
   def fromAgentDetails(details: AgentDetails): BusinessDetails =
     BusinessDetails(
@@ -52,7 +52,8 @@ object BusinessDetails {
       emailAddress = details.email
     )
 
-  private def filterCountryCodes(code: Option[String]) = code match
-    case Some(c) if ukCodes.contains(c.trim) => None
-    case _                                   => code
+  private def filterCountryCodes(code: Option[String]) =
+    code match
+      case Some(c) if ukCountries.contains(c.trim) => None
+      case _                                       => code
 }

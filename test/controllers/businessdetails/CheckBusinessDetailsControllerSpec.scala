@@ -64,7 +64,7 @@ class CheckBusinessDetailsControllerSpec extends SpecBase {
               addressLine3 = Some("London"),
               addressLine4 = Some("Greater London"),
               postcode = Some("AB1 2CD"),
-              country = Some("GB"),
+              country = Some("United Kingdom"),
               abroadSignal = Some("N"),
               phoneNumber = Some("0191 202 2500"),
               mobilePhoneNumber = Some("07890 123 456"),

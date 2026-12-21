@@ -201,10 +201,10 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
     ).foreach { (code, name, truncated) =>
       s"country $name is cut to 18 characters" in {
         AddressNormaliser.normalise(
-          AddressFromLookup(None, "1 Main Road", None, None, None, None, Some(code), Some(name))
+          AddressFromLookup(None, "1 Main Road", Some("Town name"), None, None, None, Some(code), Some(name))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", None, None, None, None, Some(truncated)),
+            NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some(truncated)),
             Set(CountryTruncated)
           )
         )
@@ -316,10 +316,10 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
     ).foreach { (code, name, sanitised) =>
       s"country $name is sanitised to $sanitised" in {
         AddressNormaliser.normalise(
-          AddressFromLookup(None, "1 Main Road", None, None, None, None, Some(code), Some(name))
+          AddressFromLookup(None, "1 Main Road", Some("Town name"), None, None, None, Some(code), Some(name))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", None, None, None, None, Some(sanitised)),
+            NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some(sanitised)),
             Set.empty
           )
         )
@@ -342,6 +342,38 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       ) mustBe Left(AddressError.InvalidAddress)
     }
 
+    // S4 (triggers ERR-ADLK)
+    "all special characters leaves line 1 blank, so the address is invalid" in {
+      AddressNormaliser.normalise(
+        AddressFromLookup(
+          None,
+          "@#$%*+=?!~",
+          Some("Town name"),
+          None,
+          Some("@#$%*+=?!~"),
+          Some("@#$%*+=?!~"),
+          Some("FR"),
+          Some("France")
+        )
+      ) mustBe Left(AddressError.InvalidAddress)
+    }
+
+    // S4 (triggers ERR-ADLK)
+    "all special characters in line 2 leaves it blank, so the address is invalid" in {
+      AddressNormaliser.normalise(
+        AddressFromLookup(
+          None,
+          "1 Main Road",
+          Some("@#$%*+=?!~"),
+          None,
+          Some("@#$%*+=?!~"),
+          Some("@#$%*+=?!~"),
+          Some("FR"),
+          Some("France")
+        )
+      ) mustBe Left(AddressError.InvalidAddress)
+    }
+
     // S5
     List(
       ("IS", "Gwlad yr Iâ", "Gwlad yr Ia"),
@@ -351,10 +383,10 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
     ).foreach { (code, welsh, english) =>
       s"Welsh country $welsh is mapped to $english" in {
         AddressNormaliser.normalise(
-          AddressFromLookup(None, "1 Main Road", None, None, None, None, Some(code), Some(welsh))
+          AddressFromLookup(None, "1 Main Road", Some("Town name"), None, None, None, Some(code), Some(welsh))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", None, None, None, None, Some(english)),
+            NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some(english)),
             Set.empty
           )
         )
@@ -584,7 +616,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         AddressFromLookup(
           None,
           "1 Main Road",
-          None,
+          Some("Town name"),
           None,
           None,
           None,
@@ -593,7 +625,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1 Main Road", None, None, None, None, Some("Cocos Keeling Isla")),
+          NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some("Cocos Keeling Isla")),
           Set(CountryTruncated)
         )
       )
@@ -604,7 +636,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         AddressFromLookup(
           None,
           "1 Main Road",
-          None,
+          Some("Town name"),
           None,
           None,
           None,
@@ -613,7 +645,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1 Main Road", None, None, None, None, Some("Man-ynysoedd pelle")),
+          NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some("Man-ynysoedd pelle")),
           Set(CountryTruncated)
         )
       )
