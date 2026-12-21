@@ -162,8 +162,6 @@ noResultsFound.bullet2 = defnyddio llai o eiriau
 noResultsFound.bullet3 = defnyddio geiriau allweddol gwahanol
 noResultsFound.searchAgain = Chwilio eto
 
-error.summary.title = Mae problem
-
 agent.manageClientDetails.title = Rheoli manylion eich cleient
 agent.manageClientDetails.heading = Rheoli manylion eich cleient
 agent.manageClientDetails.clientName = Enw’r cleient
