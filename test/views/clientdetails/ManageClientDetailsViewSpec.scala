@@ -123,7 +123,7 @@ class ManageClientDetailsViewSpec extends SpecBase {
       )
 
       doc.select(".govuk-notification-banner--success").size() mustBe 1
-      doc.text must include(messages("clientSuccess.referenceChanged.title"))
+      doc.text must include(messages("agent.manageClientDetails.clientSuccess.referenceChanged.title"))
     }
 
     "renders reference removed success banner" in {
@@ -138,7 +138,7 @@ class ManageClientDetailsViewSpec extends SpecBase {
       )
 
       doc.select(".govuk-notification-banner--success").size() mustBe 1
-      doc.text must include(messages("clientSuccess.referenceRemoved.title"))
+      doc.text must include(messages("agent.manageClientDetails.clientSuccess.referenceRemoved.title"))
     }
 
     "does not render success banner when no success message exists" in {

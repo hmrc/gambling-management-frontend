@@ -93,7 +93,7 @@ class ManageClientDetailsControllerSpec extends SpecBase {
       val result  = controller(ua).onPageLoad(request)
 
       status(result) mustBe OK
-      contentAsString(result) must include("Client reference changed")
+      contentAsString(result) must include("Client reference added")
     }
 
     "renders reference removed success banner" in {

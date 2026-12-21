@@ -150,6 +150,9 @@ clientList.download.th.clientName = Client name
 clientList.download.th.regNumber = Machine Games Duty Registration Number
 clientList.download.th.clientReference = Your client reference
 clientList.download.filename = MgdAgentClientList.csv
+clientList.clientSuccess.heading = Success
+clientList.clientSuccess.clientRemoved.title = Client removed
+clientList.clientSuccess.clientRemoved.body = It may take up to 30 minutes for this change to appear in your client list.
 
 noResultsFound.title = No results found
 noResultsFound.caption = Manage your details
@@ -170,6 +173,11 @@ agent.manageClientDetails.regNumber = MGD registration number
 agent.manageClientDetails.clientReference = Client reference
 agent.manageClientDetails.notProvided = Not provided
 agent.manageClientDetails.remove.client = Remove client
+agent.manageClientDetails.clientSuccess.heading = Success
+agent.manageClientDetails.clientSuccess.referenceChanged.title = Client reference added
+agent.manageClientDetails.clientSuccess.referenceChanged.body = It may take up to 24 hours for your changes to appear.
+agent.manageClientDetails.clientSuccess.referenceRemoved.title = Client reference removed
+agent.manageClientDetails.clientSuccess.referenceRemoved.body = It may take up to 24 hours for your changes to appear.
 
 agent.clientReference.title = Create client reference
 agent.clientReference.heading = Create client reference
@@ -432,13 +440,3 @@ checkAddressFormat.submit = Submit
 businessAddressCountryPicker.title = Select the country or territory for the address
 businessAddressCountryPicker.heading = Select the country or territory for the address
 businessAddressCountryPicker.countryLabel = Select country or territory
-
-clientSuccess.heading=Success
-clientSuccess.clientRemoved.title=Client removed
-clientSuccess.clientRemoved.body=It may take up to 30 minutes for this change to appear in your client list.
-
-clientSuccess.heading=Success
-clientSuccess.referenceChanged.title=Client reference changed
-clientSuccess.referenceChanged.body=It may take up to 24 hours for your changes to appear.
-clientSuccess.referenceRemoved.title=Client reference removed
-clientSuccess.referenceRemoved.body=It may take up to 24 hours for your changes to appear.
