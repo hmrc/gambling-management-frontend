@@ -323,6 +323,33 @@ class ClientListControllerSpec extends SpecBase {
       doc.select("tbody").text must not include "Test Client 01"
       doc.select("tbody").text must not include "Test Client 15"
     }
+
+    "shows client removed success banner when flash is present" in {
+      val request = FakeRequest()
+        .withFlash("clientSuccess" -> "clientRemoved")
+
+      val result =
+        controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(request)
+
+      status(result) mustBe OK
+
+      val doc = org.jsoup.Jsoup.parse(contentAsString(result))
+
+      doc.select(".govuk-notification-banner--success").size mustBe 1
+      doc.text must include("Client removed")
+    }
+
+    "does not show success banner when flash is absent" in {
+      val result =
+        controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(FakeRequest())
+
+      status(result) mustBe OK
+
+      val doc = org.jsoup.Jsoup.parse(contentAsString(result))
+
+      doc.select(".govuk-notification-banner--success").size mustBe 0
+    }
+
   }
 
   "downloadClientList" - {

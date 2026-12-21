@@ -83,5 +83,30 @@ class ManageClientDetailsControllerSpec extends SpecBase {
       val result = controller(ua).onPageLoad(FakeRequest())
       redirectLocation(result).value mustBe controllers.routes.JourneyRecoveryController.onPageLoad().url
     }
+
+    "renders reference changed success banner" in {
+      val ua      = UserAnswers("internal-id")
+        .set(AgentClientsPage, List(client))
+        .flatMap(_.set(SelectedClientPage, "XMM00000000123"))
+        .get
+      val request = FakeRequest().withFlash("clientSuccess" -> "referenceChanged")
+      val result  = controller(ua).onPageLoad(request)
+
+      status(result) mustBe OK
+      contentAsString(result) must include("Client reference changed")
+    }
+
+    "renders reference removed success banner" in {
+      val ua      = UserAnswers("internal-id")
+        .set(AgentClientsPage, List(client))
+        .flatMap(_.set(SelectedClientPage, "XMM00000000123"))
+        .get
+      val request = FakeRequest().withFlash("clientSuccess" -> "referenceRemoved")
+      val result  = controller(ua).onPageLoad(request)
+
+      status(result) mustBe OK
+      contentAsString(result) must include("Client reference removed")
+    }
+
   }
 }

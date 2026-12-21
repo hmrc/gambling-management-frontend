@@ -132,7 +132,8 @@ class RemoveClientController @Inject() (
                           clearedAnswers   <- clearedSelection.remove(RemoveClientPage)
                         } yield clearedAnswers)
       _              <- sessionRepository.set(updatedAnswers)
-    } yield Redirect(controllers.agent.routes.ClientListController.onPageLoad()))
+    } yield Redirect(controllers.agent.routes.ClientListController.onPageLoad())
+      .flashing("clientSuccess" -> "clientRemoved"))
       .recover { case ex =>
         logger.error(s"Failed to remove client regNumber=$regNumber", ex)
         Redirect(controllers.routes.SystemErrorController.onPageLoad())

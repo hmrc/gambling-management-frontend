@@ -27,7 +27,7 @@
         pagination: components.Pagination
 )
 
-@(clients: Seq[ClientListViewModel], searchQuery: String, paginationParams: PaginationParams)(implicit request: Request[_], messages: Messages)
+@(clients: Seq[ClientListViewModel], searchQuery: String, paginationParams: PaginationParams, successMessage: Option[String] = None)(implicit request: Request[_], messages: Messages)
 
 @pageUrl(page: Int) = @{
     val baseUrl = controllers.agent.routes.ClientListController.onPageLoad().url
@@ -45,6 +45,31 @@
     showSignOut = true,
     backLinkUrl = Some(controllers.agent.routes.ManageYourDetailsController.onPageLoad().url)
 ) {
+
+@if(successMessage.contains("clientRemoved")) {
+<div class="govuk-notification-banner govuk-notification-banner--success"
+     role="alert"
+     aria-labelledby="client-removed-title">
+
+    <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title">
+            @messages("clientSuccess.heading")
+        </h2>
+    </div>
+
+    <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading"
+            id="client-removed-title">
+            @messages("clientSuccess.clientRemoved.title")
+        </h3>
+
+        <p class="govuk-body">
+            @messages("clientSuccess.clientRemoved.body")
+        </p>
+    </div>
+</div>
+}
+
     <span class="govuk-caption-l">@messages("clientList.caption")</span>
 
     @h1("clientList.heading", classes = "govuk-heading-l govuk-!-margin-bottom-3")

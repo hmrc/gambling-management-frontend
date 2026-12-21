@@ -144,6 +144,7 @@ class RemoveClientReferenceControllerSpec extends SpecBase {
 
       status(result) mustBe SEE_OTHER
 
+      flash(result).get("clientSuccess") mustBe Some("referenceRemoved")
       redirectLocation(result).value mustBe
         controllers.clientdetails.routes.ManageClientDetailsController
           .onPageLoad()
@@ -164,6 +165,7 @@ class RemoveClientReferenceControllerSpec extends SpecBase {
 
       status(result) mustBe SEE_OTHER
 
+      flash(result).get("clientSuccess") mustBe None
       redirectLocation(result).value mustBe
         controllers.clientdetails.routes.ManageClientDetailsController
           .onPageLoad()

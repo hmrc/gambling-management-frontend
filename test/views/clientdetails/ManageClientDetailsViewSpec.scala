@@ -110,6 +110,50 @@ class ManageClientDetailsViewSpec extends SpecBase {
       backLink.attr("href") mustBe controllers.routes.ManageMachineGamesDutyController.onPageLoad().url
       backLink.text() mustBe "Back"
     }
+
+    "renders reference changed success banner" in {
+      val view = app.injector.instanceOf[ManageClientDetailsView]
+
+      val doc = Jsoup.parse(
+        view(
+          "XMM00000000123",
+          summaryListWithChangeAndRemove(messages),
+          Some("referenceChanged")
+        ).body
+      )
+
+      doc.select(".govuk-notification-banner--success").size() mustBe 1
+      doc.text must include(messages("clientSuccess.referenceChanged.title"))
+    }
+
+    "renders reference removed success banner" in {
+      val view = app.injector.instanceOf[ManageClientDetailsView]
+
+      val doc = Jsoup.parse(
+        view(
+          "XMM00000000123",
+          summaryListWithChangeAndRemove(messages),
+          Some("referenceRemoved")
+        ).body
+      )
+
+      doc.select(".govuk-notification-banner--success").size() mustBe 1
+      doc.text must include(messages("clientSuccess.referenceRemoved.title"))
+    }
+
+    "does not render success banner when no success message exists" in {
+      val view = app.injector.instanceOf[ManageClientDetailsView]
+
+      val doc = Jsoup.parse(
+        view(
+          "XMM00000000123",
+          summaryListWithChangeAndRemove(messages),
+          None
+        ).body
+      )
+
+      doc.select(".govuk-notification-banner--success").size() mustBe 0
+    }
   }
 }
 

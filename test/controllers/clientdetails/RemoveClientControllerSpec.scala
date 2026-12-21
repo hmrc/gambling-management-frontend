@@ -109,6 +109,7 @@ class RemoveClientControllerSpec extends SpecBase {
 
       redirectLocation(result).value mustBe controllers.agent.routes.ClientListController.onPageLoad().url
 
+      flash(result).get("clientSuccess") mustBe Some("clientRemoved")
       val captor = ArgumentCaptor.forClass(classOf[UserAnswers])
 
       verify(repo, org.mockito.Mockito.times(2)).set(captor.capture())
@@ -124,6 +125,7 @@ class RemoveClientControllerSpec extends SpecBase {
       val request = FakeRequest().withFormUrlEncodedBody("value" -> "false")
       val result  = controller.onSubmit("RN1")(request)
       redirectLocation(result).value mustBe controllers.agent.routes.ClientListController.onPageLoad().url
+      flash(result).get("clientSuccess") mustBe None
     }
 
     "returns BadRequest when nothing is selected" in {

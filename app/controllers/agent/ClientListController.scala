@@ -57,6 +57,12 @@ class ClientListController @Inject() (
       val requestedPage = request.getQueryString("page").flatMap(_.toIntOption).getOrElse(1)
       val pageSize      = 10
 
+      val successMessage =
+        request.flash.get("clientSuccess") match {
+          case Some("clientRemoved") => Some("clientRemoved")
+          case _                     => None
+        }
+
       manageService
         .resolveAndStoreAgentClients(userAnswers)
         .map {
@@ -78,7 +84,7 @@ class ClientListController @Inject() (
                     request.queryString.updated("search", Seq(trimmedSearch))
                   )
                 } else {
-                  Ok(view(paginatedClients, searchQuery, pagination))
+                  Ok(view(paginatedClients, searchQuery, pagination, successMessage))
                 }
             }
         }
