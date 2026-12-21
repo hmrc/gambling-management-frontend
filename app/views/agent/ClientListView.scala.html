@@ -14,6 +14,12 @@
  * limitations under the License.
  *@
 
+@import viewmodels.govuk.errorsummary._
+@import viewmodels.govuk.hint._
+@import viewmodels.govuk.input._
+@import viewmodels.govuk.label._
+@import viewmodels.InputWidth._
+@import viewmodels.LabelSize
 @import views.html.components.*
 @import viewmodels.agent.ClientListViewModel
 @import viewmodels.govuk.PaginationFluency._
@@ -21,13 +27,17 @@
 
 @this(
         layout: templates.Layout,
-        h1: H1,
+        caption: Caption,
         paragraph: Paragraph,
         link: Link,
-        pagination: components.Pagination
+        pagination: components.Pagination,
+        govukErrorSummary: GovukErrorSummary,
+        govukInput: GovukInput
 )
 
-@(clients: Seq[ClientListViewModel], searchQuery: String, paginationParams: PaginationParams, successMessage: Option[String] = None)(implicit request: Request[_], messages: Messages)
+@(form: Form[_], clients: Seq[ClientListViewModel], paginationParams: PaginationParams, successMessage: Option[String] = None)(implicit request: Request[_], messages: Messages)
+
+@searchQuery = @{ form("search").value.getOrElse("") }
 
 @pageUrl(page: Int) = @{
     val baseUrl = controllers.agent.routes.ClientListController.onPageLoad().url
@@ -40,11 +50,14 @@
 }
 
 @layout(
-    pageTitle = titleNoForm(messages("clientList.title")),
+    pageTitle = title(form, messages("clientList.title")),
     showBackLink = true,
     showSignOut = true,
     backLinkUrl = Some(controllers.agent.routes.ManageYourDetailsController.onPageLoad().url)
 ) {
+    @if(form.hasErrors) {
+        @govukErrorSummary(ErrorSummaryViewModel(form))
+    }
 
 @if(successMessage.contains("clientRemoved")) {
 <div class="govuk-notification-banner govuk-notification-banner--success"
@@ -70,17 +83,17 @@
 </div>
 }
 
-    <span class="govuk-caption-l">@messages("clientList.caption")</span>
-
-    @h1("clientList.heading", classes = "govuk-heading-l govuk-!-margin-bottom-3")
+    @caption(messages("clientList.caption"))
 
     <form method="get" action="@controllers.agent.routes.ClientListController.onPageLoad().url" class="govuk-!-margin-bottom-0">
-        <div class="govuk-form-group govuk-!-margin-bottom-6">
-            <div id="search-hint" class="govuk-hint govuk-!-margin-bottom-3"> @messages("clientList.search.label")</div>
-
-            <input class="govuk-input govuk-input--width-30" id="search" name="search" type="text"
-               aria-label="@messages("clientList.heading")" aria-describedby="search-hint" value="@searchQuery">
-        </div>
+        @govukInput(
+            InputViewModel(
+                field = form("search"),
+                label = LabelViewModel(messages("clientList.heading")).asPageHeading(LabelSize.Large)
+            )
+            .withWidth(Fixed30)
+            .withHint(HintViewModel(messages("clientList.search.label")))
+        )
 
         <div class="govuk-button-group govuk-!-margin-bottom-0">
             <button class="govuk-button govuk-!-margin-bottom-0"
