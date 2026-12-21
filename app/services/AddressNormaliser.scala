@@ -31,16 +31,14 @@ object AddressNormaliser:
   private val countryNameLimit = 18
 
   def normalise(raw: AddressFromLookup): Either[AddressError, NormalisationResult] =
-    val isUk = isUkAddress(raw)
-
     val result =
       raw
-        .pipe(a => a.copy(countryName = if isUk then None else a.countryName))
+        .pipe(removeUkCountry)
         .pipe(sanitise)
         .pipe(closeGaps)
-        .pipe(a => if isUk then a else closeGaps(movePostcodeToLine4(a)))
+        .pipe(repositionNonUkPostcode)
         .pipe(a =>
-          val postcodeRemoved = !isUk && a.postcode.isDefined
+          val postcodeRemoved = !isUkAddress(a) && a.postcode.isDefined
           NormalisationResult(
             toNormalised(truncate(if postcodeRemoved then a.copy(postcode = None) else a)),
             Set(
@@ -80,6 +78,12 @@ object AddressNormaliser:
   // non-UK has no postcode field: use line 4 if it's free
   private def movePostcodeToLine4(a: AddressFromLookup): AddressFromLookup =
     if a.address4.isEmpty then a.copy(address4 = a.postcode, postcode = None) else a
+
+  private def removeUkCountry(a: AddressFromLookup): AddressFromLookup =
+    if isUkAddress(a) then a.copy(countryName = None) else a
+
+  private def repositionNonUkPostcode(a: AddressFromLookup): AddressFromLookup =
+    if isUkAddress(a) then a else closeGaps(movePostcodeToLine4(a))
 
   private def truncate(a: AddressFromLookup): AddressFromLookup =
     def cut(s: String, length: Int): String                    = s.trim.take(length).trim
