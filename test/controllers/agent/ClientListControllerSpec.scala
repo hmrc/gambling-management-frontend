@@ -19,6 +19,7 @@ package controllers.agent
 import base.SpecBase
 import controllers.actions.{DataRequiredActionImpl, FakeAgentIdentifierAction, FakeDataRetrievalAction, PassThroughClientListCheckAction}
 import controllers.routes
+import forms.agent.ClientSearchFormProvider
 import models.UserAnswers
 import pages.AgentClientsPage
 import models.agent.*
@@ -60,6 +61,7 @@ class ClientListControllerSpec extends SpecBase {
       new FakeDataRetrievalAction(userAnswers),
       new DataRequiredActionImpl(),
       new StubManageService(clients),
+      new ClientSearchFormProvider(),
       mcc,
       view
     )
@@ -187,6 +189,26 @@ class ClientListControllerSpec extends SpecBase {
         controllers.agent.routes.NoResultsFoundController.onPageLoad("nomatch").url
     }
 
+    "show an error with the full client list when the search is submitted blank" in
+      Seq("", "%20%20").foreach { search =>
+        val result = controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(
+          FakeRequest("GET", s"/agent/client-list?search=$search")
+        )
+
+        status(result) mustBe BAD_REQUEST
+        val doc = org.jsoup.Jsoup.parse(contentAsString(result))
+        doc.select(".govuk-error-summary").size mustBe 1
+        doc.select("tbody").text must include("ABC Ltd")
+        doc.select("tbody").text must include("XYZ Builders")
+      }
+
+    "not show an error on first visit" in {
+      val result = controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(FakeRequest())
+
+      status(result) mustBe OK
+      contentAsString(result) must not include "govuk-error-summary"
+    }
+
     "search clients case insensitively" in {
       val result = controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(
         FakeRequest("GET", "/agent/client-list?search=abc")
@@ -298,6 +320,7 @@ class ClientListControllerSpec extends SpecBase {
         new FakeDataRetrievalAction(Some(emptyUserAnswers)),
         new DataRequiredActionImpl(),
         failingService,
+        new ClientSearchFormProvider(),
         mcc,
         view
       )
@@ -323,6 +346,33 @@ class ClientListControllerSpec extends SpecBase {
       doc.select("tbody").text must not include "Test Client 01"
       doc.select("tbody").text must not include "Test Client 15"
     }
+
+    "shows client removed success banner when flash is present" in {
+      val request = FakeRequest()
+        .withFlash("clientSuccess" -> "clientRemoved")
+
+      val result =
+        controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(request)
+
+      status(result) mustBe OK
+
+      val doc = org.jsoup.Jsoup.parse(contentAsString(result))
+
+      doc.select(".govuk-notification-banner--success").size mustBe 1
+      doc.text must include("Client removed")
+    }
+
+    "does not show success banner when flash is absent" in {
+      val result =
+        controller(clientsList, Some(emptyUserAnswers)).onPageLoad()(FakeRequest())
+
+      status(result) mustBe OK
+
+      val doc = org.jsoup.Jsoup.parse(contentAsString(result))
+
+      doc.select(".govuk-notification-banner--success").size mustBe 0
+    }
+
   }
 
   "downloadClientList" - {

@@ -106,7 +106,8 @@ case class AddressLookupLabelContent(
   lookupPageLabels: Option[LookupPageLabels] = None,
   confirmPageLabels: Option[ConfirmPageLabels] = None,
   editPageLabels: Option[EditPageLabels] = None,
-  international: Option[International] = None
+  international: Option[International] = None,
+  countryPickerLabels: Option[CountryPickerLabels] = None
 )
 
 object AddressLookupLabelContent {

@@ -17,6 +17,7 @@
 package views.agent
 
 import base.SpecBase
+import forms.agent.ClientSearchFormProvider
 import org.jsoup.Jsoup
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.mvc.Request
@@ -70,6 +71,7 @@ class AgentViewsSpec extends SpecBase {
 
   "ClientListView" - {
     val view = app.injector.instanceOf[ClientListView]
+    val form = new ClientSearchFormProvider()()
 
     "renders a row with a select link per client" in {
       val clients    = Seq(
@@ -77,7 +79,7 @@ class AgentViewsSpec extends SpecBase {
         ClientListViewModel("Bingo Ltd", "RN2", "ref2", "remove2")
       )
       val pagination = PaginationParams(clients.size, 10, 1)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.select("tbody tr").size mustBe 2
       doc.text                                 must include("Acme Casinos")
@@ -88,7 +90,7 @@ class AgentViewsSpec extends SpecBase {
 
     "renders the back link to the manage your details page" in {
       val pagination = PaginationParams(0, 10, 1)
-      val doc        = Jsoup.parse(view(Seq.empty, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), Seq.empty, pagination).body)
 
       val backLink = doc.select("a.govuk-back-link")
       backLink.size mustBe 1
@@ -96,9 +98,31 @@ class AgentViewsSpec extends SpecBase {
       backLink.text mustBe "Back"
     }
 
+    "renders the blank search error when the form has errors" in {
+      val pagination = PaginationParams(0, 10, 1)
+      val doc        = Jsoup.parse(view(form.bind(Map("search" -> "")), Seq.empty, pagination).body)
+
+      doc.title                               must startWith(messages("error.title.prefix"))
+      doc.select(".govuk-error-summary a").attr("href") mustBe "#search"
+      doc.select(".govuk-error-summary").text must include(messages("clientList.search.error.required"))
+      doc.select("#search-error").text        must include(messages("clientList.search.error.required"))
+      doc.select(".govuk-form-group--error").size mustBe 1
+      doc.select("#search").hasClass("govuk-input--error") mustBe true
+      doc.select("#search").attr("aria-describedby") mustBe "search-hint search-error"
+    }
+
+    "does not render the error by default" in {
+      val pagination = PaginationParams(0, 10, 1)
+      val doc        = Jsoup.parse(view(form.fill(""), Seq.empty, pagination).body)
+
+      doc.select(".govuk-error-summary").size mustBe 0
+      doc.select("#search-error").size mustBe 0
+      doc.select("#search").attr("aria-describedby") mustBe "search-hint"
+    }
+
     "renders the no-results message when the list is empty" in {
       val pagination = PaginationParams(0, 10, 1)
-      val doc        = Jsoup.parse(view(Seq.empty, "abc", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill("abc"), Seq.empty, pagination).body)
 
       doc.text must include(messages("clientList.noResults"))
     }
@@ -106,7 +130,7 @@ class AgentViewsSpec extends SpecBase {
     "renders pagination when more than 10 clients exist" in {
       val clients    = Seq(ClientListViewModel("Acme Casinos", "RN1", "ref1", "remove1"))
       val pagination = PaginationParams(15, 10, 1)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.select(".govuk-pagination").size mustBe 1
       doc.select(".govuk-pagination__next a").attr("href") mustBe
@@ -119,7 +143,7 @@ class AgentViewsSpec extends SpecBase {
         ClientListViewModel("Bingo Ltd", "RN2", "ref2", "remove2")
       )
       val pagination = PaginationParams(clients.size, 10, 1)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.select("a[href='remove1']").size mustBe 1
       doc.select("a[href='remove2']").size mustBe 1
@@ -128,7 +152,7 @@ class AgentViewsSpec extends SpecBase {
     "renders previous and next links on the middle page" in {
       val clients    = Seq(ClientListViewModel("Acme Casinos", "RN1", "ref1", "remove1"))
       val pagination = PaginationParams(30, 10, 2)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.select(".govuk-pagination__prev a").attr("href") mustBe
         controllers.agent.routes.ClientListController.onPageLoad().url + "?page=1"
@@ -142,7 +166,7 @@ class AgentViewsSpec extends SpecBase {
     "renders previous link but no next link on the last page" in {
       val clients    = Seq(ClientListViewModel("Bingo Ltd", "RN2", "ref2", "remove2"))
       val pagination = PaginationParams(25, 10, 3)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.select(".govuk-pagination__prev").size mustBe 1
       doc.select(".govuk-pagination__next").size mustBe 0
@@ -151,7 +175,7 @@ class AgentViewsSpec extends SpecBase {
     "preserves and encodes search query in pagination links" in {
       val clients     = Seq(ClientListViewModel("Smith Limited", "RN1", "ref1", "remove1"))
       val pagination  = PaginationParams(25, 10, 1)
-      val doc         = Jsoup.parse(view(clients, "Smith Limited", pagination).body)
+      val doc         = Jsoup.parse(view(form.fill("Smith Limited"), clients, pagination).body)
       val nextPageUrl = controllers.agent.routes.ClientListController.onPageLoad().url + "?page=2&search=Smith+Limited"
 
       doc.select(".govuk-pagination__next a").attr("href") mustBe nextPageUrl
@@ -160,7 +184,7 @@ class AgentViewsSpec extends SpecBase {
     "preserves and trims search query" in {
       val clients     = Seq(ClientListViewModel("Smith Limited", "RN1", "ref1", "remove1"))
       val pagination  = PaginationParams(25, 10, 1)
-      val doc         = Jsoup.parse(view(clients, "   AB", pagination).body)
+      val doc         = Jsoup.parse(view(form.fill("   AB"), clients, pagination).body)
       val nextPageUrl = controllers.agent.routes.ClientListController.onPageLoad().url + "?page=2&search=AB"
 
       doc.select(".govuk-pagination__next a").attr("href") mustBe nextPageUrl
@@ -173,7 +197,7 @@ class AgentViewsSpec extends SpecBase {
       )
 
       val pagination = PaginationParams(clients.size, 10, 1)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.text must not include "Displaying 1 to 2 of 2 records"
       doc.select(".govuk-pagination").size mustBe 0
@@ -185,7 +209,7 @@ class AgentViewsSpec extends SpecBase {
       )
 
       val pagination = PaginationParams(clients.size, 10, 1)
-      val doc        = Jsoup.parse(view(clients, "", pagination).body)
+      val doc        = Jsoup.parse(view(form.fill(""), clients, pagination).body)
 
       doc.select("tbody tr td").get(2).text mustBe
         messages("clientList.clientReference.empty")

@@ -18,7 +18,7 @@ package views.addresslookup
 
 import base.SpecBase
 import models.NormalMode
-import models.addresslookup.AddressFromLookup
+import models.addresslookup.NormalisedAddress
 import org.jsoup.Jsoup
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.mvc.Request
@@ -32,7 +32,9 @@ class CheckFormattingInterrupterViewSpec extends SpecBase {
     "must render the page with the correct title, heading and body text" in new Setup {
       val doc = Jsoup.parse(view(address, NormalMode).body)
 
-      doc.title must startWith(s"${messages("checkAddressFormat.title")} - ${messages("checkAddressFormat.section")} - ")
+      doc.title     must startWith(
+        s"${messages("checkAddressFormat.title")} - ${messages("checkAddressFormat.section")} - "
+      )
       doc.select("h1").text() mustEqual messages("checkAddressFormat.heading")
       doc.body.text must include(messages("checkAddressFormat.p1"))
     }
@@ -73,13 +75,13 @@ class CheckFormattingInterrupterViewSpec extends SpecBase {
     val app  = applicationBuilder().build()
     val view = app.injector.instanceOf[CheckFormattingInterrupterView]
 
-    val address = AddressFromLookup(
+    val address = NormalisedAddress(
       address1 = "36 Marine Parade",
       address2 = Some("Great Yarmouth"),
       address3 = None,
       address4 = None,
       postcode = Some("NR30 2EJ"),
-      country = None
+      countryName = None
     )
 
     implicit val request: Request[?] = FakeRequest()

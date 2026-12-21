@@ -36,6 +36,14 @@ class AddressLookupConfigSettingsSpec extends AnyWordSpec with Matchers {
     submitLabel = Some("Continue")
   )
 
+  val countryPickerLabels = CountryPickerLabels(
+    title = Some("Select the country or territory for the address"),
+    heading = Some("Select the country or territory for the address"),
+    countryLabel = Some("Select country or territory"),
+    afterHeadingText = None,
+    submitLabel = Some("Continue")
+  )
+
   val labelContent = AddressLookupLabelContent(
     appLevelLabels = AppLevelLabels(navTitle = "Manage your gambling variation"),
     selectPageLabels = Some(
@@ -71,7 +79,8 @@ class AddressLookupConfigSettingsSpec extends AnyWordSpec with Matchers {
       )
     ),
     editPageLabels = Some(editPageLabels),
-    international = Some(International(editPageLabels = editPageLabels))
+    international = Some(International(editPageLabels = editPageLabels)),
+    countryPickerLabels = Some(countryPickerLabels)
   )
 
   "AddressLookupConfigSettings" should {
@@ -164,6 +173,35 @@ class AddressLookupConfigSettingsSpec extends AnyWordSpec with Matchers {
         "Enter the address manually"
       (json \ "labels" \ "en" \ "confirmPageLabels" \ "submitLabel").as[String]          shouldBe "Confirm address"
     }
+
+    "serialise the country picker page content" in {
+      val json = Json.toJson(settings)
+
+      Seq("en", "cy").foreach { language =>
+        (json \ "labels" \ language \ "countryPickerLabels" \ "heading")
+          .as[String] shouldBe "Select the country or territory for the address"
+
+        (json \ "labels" \ language \ "countryPickerLabels" \ "countryLabel")
+          .as[String] shouldBe "Select country or territory"
+
+        (json \ "labels" \ language \ "countryPickerLabels" \ "submitLabel")
+          .as[String] shouldBe "Continue"
+        (json \ "labels" \ "en" \ "countryPickerLabels" \ "title")
+          .as[String] shouldBe "Select the country or territory for the address"
+
+        (json \ "labels" \ "en" \ "countryPickerLabels" \ "afterHeadingText").toOption shouldBe None
+      }
+    }
+
+    "omit countryPickerLabels when not configured" in {
+      val content = labelContent.copy(countryPickerLabels = None)
+      val json    = Json.toJson(content)
+
+      (json \ "countryPickerLabels").toOption shouldBe None
+
+      json.as[AddressLookupLabelContent] shouldBe content
+    }
+
   }
 
   "SectionConfig format" should {
@@ -183,6 +221,7 @@ class AddressLookupConfigSettingsSpec extends AnyWordSpec with Matchers {
 
       json.as[SectionConfig] shouldBe model
     }
+
   }
 
 }

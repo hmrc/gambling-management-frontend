@@ -28,19 +28,34 @@ class AddressFromLookupSpec extends AnyWordSpec with Matchers {
 
     "serialize and deserialize correctly" in {
 
-      val model = AddressFromLookup("line1", Some("Line2"), Some("Line3"), Some("Line4"), Some("AA1 1AA"), Some("GB"))
+      val model = AddressFromLookup(
+        Some("org name"),
+        "line1",
+        Some("Line2"),
+        Some("Line3"),
+        Some("Line4"),
+        Some("AA1 1AA"),
+        Some("UK"),
+        Some("United Kingdom")
+      )
 
       val json = Json.toJson(model)
 
-      (json \ "postcode").as[String] shouldBe "AA1 1AA"
-      (json \ "country").as[String]  shouldBe "GB"
+      (json \ "organisation").as[String] shouldBe "org name"
+      (json \ "address1").as[String]     shouldBe "line1"
+      (json \ "address2").as[String]     shouldBe "Line2"
+      (json \ "address3").as[String]     shouldBe "Line3"
+      (json \ "address4").as[String]     shouldBe "Line4"
+      (json \ "postcode").as[String]     shouldBe "AA1 1AA"
+      (json \ "country").as[String]      shouldBe "UK"
+      (json \ "countryName").as[String]  shouldBe "United Kingdom"
 
       json.as[AddressFromLookup] shouldBe model
     }
 
     "serialize correctly when optional fields are empty" in {
 
-      val model = AddressFromLookup("line1", None, None, None, None, None)
+      val model = AddressFromLookup(None, "line1", None, None, None, None, None, None)
 
       val json = Json.toJson(model)
 

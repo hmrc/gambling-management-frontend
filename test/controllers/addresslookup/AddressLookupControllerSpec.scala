@@ -65,13 +65,32 @@ class AddressLookupControllerSpec extends SpecBase with MockitoSugar {
       }
     }
 
-    "must retrieve and save the confirmed address when Address Lookup returns" in {
+    "must retrieve and save (and overwrite existing) the confirmed address when Address Lookup returns" in {
 
       val mockAddressLookupService    = mock[AddressLookupService]
       val mockSessionRepository       = mock[SessionRepository]
       val savedAnswersCaptor          = ArgumentCaptor.forClass(classOf[UserAnswers])
-      val address                     = AddressFromLookup("1 Test Street", Some("Testtown"), None, None, Some("JE1 1AA"), Some("GB"))
-      val existingNonUkAddress        = AddressFromLookup("1 Old Street", Some("Paris"), None, None, None, Some("FR"))
+      val address                     = AddressFromLookup(
+        Some("org name"),
+        "1 Test Street",
+        Some("Testtown"),
+        None,
+        None,
+        Some("JE1 1AA"),
+        Some("UK"),
+        Some("United Kingdom")
+      )
+      val existingNonUkAddress        =
+        AddressFromLookup(
+          Some("organisation named"),
+          "1 Old Street",
+          Some("Paris"),
+          None,
+          None,
+          None,
+          Some("FR"),
+          Some("France")
+        )
       val userAnswersWithNonUkAddress = agentUserAnswersWithNoClients
         .set(AddressFromLookupPage, existingNonUkAddress)
         .success

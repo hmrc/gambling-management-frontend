@@ -15,7 +15,7 @@
  *@
 
 @import models.Mode
-@import models.addresslookup.AddressFromLookup
+@import models.addresslookup.NormalisedAddress
 @import views.html.components._
 
 @this(
@@ -28,7 +28,7 @@
 )
 
 @(
-        address: AddressFromLookup,
+        address: NormalisedAddress,
         mode: Mode
 )(implicit request: Request[_], messages: Messages)
 
@@ -39,7 +39,7 @@
     @paragraph("checkAddressFormat.p1")
 
     <p class="govuk-body" id="formatted-address">
-        @Html(Seq(Some(address.address1), address.address2, address.address3, address.address4, address.postcode, address.country).flatten.map(HtmlFormat.escape(_).body).mkString("<br>"))
+        @Html(Seq(Some(address.address1), address.address2, address.address3, address.address4, address.postcode, address.countryName).flatten.map(HtmlFormat.escape(_).body).mkString("<br>"))
     </p>
 
     @paragraphWithLink(

@@ -44,7 +44,6 @@ lazy val root = Project(appName, file("."))
   .settings(testSettings)
   .settings(
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
-    scalacOptions += "-Wconf:src=routes/.*:s",
     scalacOptions += "-Wconf:msg=unused import&src=html/.*:s",
     pipelineStages := Seq(gzip),
     RoutesKeys.routesImport ++= Seq(

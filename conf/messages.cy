@@ -140,6 +140,7 @@ clientList.search.label = Gallwch chwilio am gleient drwy ddefnyddio enw’r cle
 clientList.search.button = Chwilio
 clientList.clearSearch = Clirio’r chwiliad
 clientList.noResults = Nid oes unrhyw gleient yn cyd-fynd â’ch chwiliad.
+clientList.search.error.required = Enter a client name, MGD registration number or client reference
 clientList.th.clientName = Enw’r cleient
 clientList.th.regNumber = Rhif cofrestru MGD
 clientList.th.clientReference = Cyfeirnod y cleient
@@ -151,6 +152,9 @@ clientList.download.th.clientName = Enw’r cleient
 clientList.download.th.regNumber = Rhif Cofrestru’r Doll Peiriannau Hapchwarae
 clientList.download.th.clientReference = Cyfeirnod eich cleient
 clientList.download.filename = MgdAgentClientList.csv
+clientList.clientSuccess.heading = Success
+clientList.clientSuccess.clientRemoved.title = Client removed
+clientList.clientSuccess.clientRemoved.body = It may take up to 30 minutes for this change to appear in your client list.
 
 noResultsFound.title = Heb ddod o hyd i ganlyniad
 noResultsFound.caption = Rheoli’ch manylion
@@ -179,6 +183,12 @@ agent.clientReference.clientReference.label = Beth yw cyfeirnod y cleient?
 agent.clientReference.error.required = Nodwch gyfeirnod eich cleient
 agent.clientReference.error.length = Mae’n rhaid i gyfeirnod y cleient fod yn 20 o gymeriadau neu lai
 agent.clientReference.error.invalid = Nodwch gyfeirnod eich cleient yn y fformat cywir
+
+clientSuccess.heading = Success
+clientSuccess.referenceChanged.title = Client reference added
+clientSuccess.referenceChanged.body = It may take up to 24 hours for your changes to appear.
+clientSuccess.referenceRemoved.title = Client reference removed
+clientSuccess.referenceRemoved.body = It may take up to 24 hours for your changes to appear.
 
 agent.clientRefUpdateConfirmation.title = Cadarnhau cyfeirnod eich cleient
 agent.clientRefUpdateConfirmation.heading = Cadarnhau cyfeirnod eich cleient
@@ -336,3 +346,7 @@ checkAddressFormat.p1 = We have changed some address lines to fit our format res
 checkAddressFormat.startAgain.text = Confirm that you accept the format changes or
 checkAddressFormat.startAgain.link = start again and enter the address manually
 checkAddressFormat.submit = Submit
+
+businessAddressCountryPicker.title = Select the country or territory for the address
+businessAddressCountryPicker.heading = Select the country or territory for the address
+businessAddressCountryPicker.countryLabel = Select country or territory

@@ -25,7 +25,7 @@
         link: Link
 )
 
-@(regNumber: String, summaryList: SummaryList)(implicit request: Request[_], messages: Messages)
+@(regNumber: String, summaryList: SummaryList, successMessage: Option[String] = None)(implicit request: Request[_], messages: Messages)
 
 @layout(
     pageTitle = titleNoForm(messages("agent.manageClientDetails.title")),
@@ -34,6 +34,30 @@
     includeCustomCss = true,
     backLinkUrl = Some(controllers.routes.ManageMachineGamesDutyController.onPageLoad().url)
 ) {
+
+@successMessage.map { successType =>
+<div class="govuk-notification-banner govuk-notification-banner--success"
+     role="alert"
+     aria-labelledby="client-reference-success-title"
+     data-module="govuk-notification-banner">
+
+    <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title">
+            @messages("agent.manageClientDetails.clientSuccess.heading")
+        </h2>
+    </div>
+
+    <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading"
+            id="client-reference-success-title">
+            @messages(s"agent.manageClientDetails.clientSuccess.$successType.title")
+        </h3>
+        <p class="govuk-body">
+            @messages(s"agent.manageClientDetails.clientSuccess.$successType.body")
+        </p>
+    </div>
+</div>
+}
 
     @h1(msg = "agent.manageClientDetails.heading", classes = "govuk-heading-l")
 
