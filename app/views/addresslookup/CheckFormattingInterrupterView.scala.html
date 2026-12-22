@@ -39,7 +39,7 @@
     @paragraph("checkAddressFormat.p1")
 
     <p class="govuk-body" id="formatted-address">
-        @Html(Seq(Some(address.address1), address.address2, address.address3, address.address4, address.postcode, address.countryName).flatten.map(HtmlFormat.escape(_).body).mkString("<br>"))
+        @Html(Seq(Some(address.address1), Some(address.address2), address.address3, address.address4, address.postcode, address.countryName).flatten.map(HtmlFormat.escape(_).body).mkString("<br>"))
     </p>
 
     @paragraphWithLink(
