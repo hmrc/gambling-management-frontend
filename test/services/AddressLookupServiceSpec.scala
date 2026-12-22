@@ -88,8 +88,8 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
           timeoutKeepAliveUrl = "http://localhost:9000/manage-gambling-tax/refresh-session"
         )
 
-        config.labels.en.lookupPageLabels.value.title.get mustBe "Find the business address"
-        config.labels.en.lookupPageLabels.value.heading.get mustBe "Find the business address"
+        config.labels.en.lookupPageLabels.value.title.get mustBe "Find your business address"
+        config.labels.en.lookupPageLabels.value.heading.get mustBe "Find your business address"
         config.labels.en.lookupPageLabels.value.postcodeLabel.get mustBe "Postcode"
         config.labels.en.lookupPageLabels.value.filterLabel.get mustBe "Property name or number (optional)"
         config.labels.en.lookupPageLabels.value.submitLabel.get mustBe "Continue"
