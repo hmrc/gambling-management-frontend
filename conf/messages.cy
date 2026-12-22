@@ -173,6 +173,11 @@ agent.manageClientDetails.regNumber = Rhif cofrestru MGD
 agent.manageClientDetails.clientReference = Cyfeirnod y cleient
 agent.manageClientDetails.notProvided = Heb gael ei ddarparu
 agent.manageClientDetails.remove.client = Tynnu cleient
+agent.manageClientDetails.clientSuccess.heading = Success
+agent.manageClientDetails.clientSuccess.referenceChanged.title = Client reference added
+agent.manageClientDetails.clientSuccess.referenceChanged.body = It may take up to 24 hours for your changes to appear.
+agent.manageClientDetails.clientSuccess.referenceRemoved.title = Client reference removed
+agent.manageClientDetails.clientSuccess.referenceRemoved.body = It may take up to 24 hours for your changes to appear.
 
 agent.clientReference.title = Creu cyfeirnod cleient
 agent.clientReference.heading = Creu cyfeirnod cleient
@@ -183,12 +188,6 @@ agent.clientReference.clientReference.label = Beth yw cyfeirnod y cleient?
 agent.clientReference.error.required = Nodwch gyfeirnod eich cleient
 agent.clientReference.error.length = Mae’n rhaid i gyfeirnod y cleient fod yn 20 o gymeriadau neu lai
 agent.clientReference.error.invalid = Nodwch gyfeirnod eich cleient yn y fformat cywir
-
-clientSuccess.heading = Success
-clientSuccess.referenceChanged.title = Client reference added
-clientSuccess.referenceChanged.body = It may take up to 24 hours for your changes to appear.
-clientSuccess.referenceRemoved.title = Client reference removed
-clientSuccess.referenceRemoved.body = It may take up to 24 hours for your changes to appear.
 
 agent.clientRefUpdateConfirmation.title = Cadarnhau cyfeirnod eich cleient
 agent.clientRefUpdateConfirmation.heading = Cadarnhau cyfeirnod eich cleient
@@ -338,6 +337,53 @@ removeClientReference.title = A ydych yn siŵr eich bod eisiau tynnu {0}?
 removeClientReference.heading = A ydych yn siŵr eich bod eisiau tynnu {0}?
 removeClientReference.caption = Rheoli manylion eich cleient
 removeClientReference.error.required = Dewiswch ‘Iawn’ os hoffech dynnu {0}
+
+businessAddressLookupAddress.title = Find the business address
+businessAddressLookupAddress.heading = Find the business address
+businessAddressLookupAddress.postcode = Postcode
+businessAddressLookupAddress.filter = Property name or number (optional)
+businessAddressLookupAddress.manualAddress = Enter the address manually
+businessAddressLookupAddress.submit = Continue
+
+businessNonUKAddress.title = Enter the business address
+businessNonUKAddress.heading = Enter the business address
+businessNonUKAddress.addressLine1 = Address line 1
+businessNonUKAddress.addressLine2 = Address line 2
+businessNonUKAddress.Region = Region or postal code
+businessNonUKAddress.postcode = Postcode
+businessNonUKAddress.townOrCity = Town or city
+businessNonUKAddress.Country = Country
+
+businessAddressManualAddressUk.title = Enter your business address
+businessUKAddress.heading = Enter your business address
+businessUKAddress.addressLine1 = Address line 1
+businessUKAddress.addressLine2 = Address line 2
+businessUKAddress.townOrCity = Town or city
+businessUKAddress.County = County
+businessUKAddress.Postcode = Postcode
+
+businessUKAddressManual.title = Enter the business address
+businessUKAddressManual.heading = Enter the business address
+businessUKAddressManual.addressLine1 = Address line 1
+businessUKAddressManual.addressLine2 = Address line 2
+businessUKAddressManual.County = County
+businessUKAddressManual.townOrCity = Town or city
+businessUKAddressManual.Postcode = Postcode
+
+businessAddressConfirmAddress.title = Confirm the business address
+businessAddressConfirmAddress.heading = Review and confirm the business address
+businessAddressConfirmAddress.change = Edit address
+businessAddressConfirmAddress.submit = Confirm address
+businessAddressConfirmAddress.searchAgain = Search again
+
+businessAddressSelectAddress.title = Select your business address
+businessAddressSelectAddress.heading = Select your business address
+businessAddressSelectAddress.submit = Continue
+
+addressLookup.manualAddressLine1 = Address line 1 must be 35 characters or less
+addressLookup.manualAddressLine2 = Address line 2 must be 35 characters or less
+addressLookup.manualAddressLine3 = Town or city must be 35 characters or less
+addressLookup.manualAddressLine4 = County must be 35 characters or less
 
 checkAddressFormat.title = Check the formatting of the address
 checkAddressFormat.section = Change business details
