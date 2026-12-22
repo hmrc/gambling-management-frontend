@@ -58,8 +58,7 @@ class CheckFormattingInterrupterController @Inject() (
         .fold(missingDataRedirect)(rawAddress =>
           AddressNormaliser.normalise(rawAddress) match {
             case Left(_)                                      =>
-              // TODO redirect to Error Page https://confluence.tools.tax.service.gov.uk/spaces/RBD/pages/1446249580/ERR-ADLK+-+Address+error
-              Future.successful(Redirect(controllers.businessdetails.routes.RemoveEmailAddressController.onPageLoad()))
+              Future.successful(Redirect(routes.AddressErrorController.onPageLoad()))
             case Right(result) if result.adjustments.nonEmpty =>
               for {
                 updatedAnswers <- Future.fromTry(request.userAnswers.set(NormalisedAddressPage, result.address))
