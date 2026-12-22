@@ -77,7 +77,7 @@ class CheckFormattingInterrupterViewSpec extends SpecBase {
 
     val address = NormalisedAddress(
       address1 = "36 Marine Parade",
-      address2 = Some("Great Yarmouth"),
+      address2 = "Great Yarmouth",
       address3 = None,
       address4 = None,
       postcode = Some("NR30 2EJ"),
