@@ -24,11 +24,11 @@ object BusinessAddressMessages {
   def selectPageLabels(implicit messages: Messages): SelectPageLabels = SelectPageLabels(
     title = Some("businessAddressSelectAddress.title"),
     heading = Some("businessAddressSelectAddress.heading"),
-    headingWithPostcode = Some("businessAddressSelectAddress.headingWithPostcode"),
-    proposalListLabel = Some("businessAddressSelectAddress.proposalListLabel"),
+    headingWithPostcode = None,
+    proposalListLabel = None,
     submitLabel = Some("businessAddressSelectAddress.submit"),
-    searchAgainLinkText = Some("businessAddressSelectAddress.searchAgain"), // TODO: this one NOT being used
-    editAddressLinkText = Some("businessAddressSelectAddress.manualAddress")
+    searchAgainLinkText = None,
+    editAddressLinkText = None
   ).messages
 
   def lookupPageLabels(implicit messages: Messages): LookupPageLabels = LookupPageLabels(
@@ -46,7 +46,7 @@ object BusinessAddressMessages {
     title = Some("businessAddressConfirmAddress.title"),
     heading = Some("businessAddressConfirmAddress.heading"),
     submitLabel = Some("businessAddressConfirmAddress.submit"),
-    searchAgainLinkText = Some("businessAddressConfirmAddress.searchAgain"), // TODO: this one is being used
+    searchAgainLinkText = Some("businessAddressConfirmAddress.searchAgain"),
     changeLinkText = Some("businessAddressConfirmAddress.change")
   ).messages
 
@@ -62,7 +62,7 @@ object BusinessAddressMessages {
     submitLabel = Some("site.continue")
   ).messages
 
-  def international(implicit messages: Messages) = International( // TODO: doesnt seem to be used
+  def international(implicit messages: Messages) = International(
     EditPageLabels(
       title = Some("businessNonUKAddress.title"),
       heading = Some("businessNonUKAddress.heading"),
