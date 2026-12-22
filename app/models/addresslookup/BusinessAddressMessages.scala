@@ -68,9 +68,9 @@ object BusinessAddressMessages {
       heading = Some("businessNonUKAddress.heading"),
       line1Label = Some("businessNonUKAddress.addressLine1"),
       line2Label = Some("businessNonUKAddress.addressLine2"),
-      line3Label = Some("businessNonUKAddress.Region"),
+      line3Label = Some("businessNonUKAddress.addressLine3"),
       townLabel = Some("businessNonUKAddress.townOrCity"),
-      postcodeLabel = None,
+      postcodeLabel = Some("businessNonUKAddress.Region"),
       countryLabel = Some("businessNonUKAddress.Country"),
       submitLabel = Some("site.continue")
     ).messages
