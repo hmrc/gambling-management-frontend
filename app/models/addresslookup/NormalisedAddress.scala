@@ -20,7 +20,7 @@ import play.api.libs.json.{Format, Json}
 
 case class NormalisedAddress(
   address1: String,
-  address2: Option[String],
+  address2: String,
   address3: Option[String],
   address4: Option[String],
   postcode: Option[String],

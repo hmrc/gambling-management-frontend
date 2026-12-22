@@ -82,7 +82,7 @@ class CheckFormattingInterrupterController @Inject() (
   )(using request: DataRequest[AnyContent], hc: HeaderCarrier): Future[Result] =
     val submission = BusinessAddressSubmission(
       addressLine1 = address.address1,
-      addressLine2 = address.address2.getOrElse(""),
+      addressLine2 = address.address2,
       addressLine3 = address.address3,
       addressLine4 = address.address4,
       postcode = address.postcode,

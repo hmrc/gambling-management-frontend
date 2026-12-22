@@ -38,7 +38,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
           AddressFromLookup(None, "1 Old Street", Some("London"), None, None, Some("ZZ1 1ZZ"), Some(code), Some(name))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Old Street", Some("London"), None, None, Some("ZZ1 1ZZ"), None),
+            NormalisedAddress("1 Old Street", "London", None, None, Some("ZZ1 1ZZ"), None),
             Set.empty
           )
         )
@@ -61,7 +61,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
           )
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", Some("Line2"), Some("Line3"), Some(town), Some("ZZ1 1ZZ"), None),
+            NormalisedAddress("1 Main Road", "Line2", Some("Line3"), Some(town), Some("ZZ1 1ZZ"), None),
             Set.empty
           )
         )
@@ -82,7 +82,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1 Main Road", Some("Line2"), Some("New Jersey"), None, None, Some("United States")),
+          NormalisedAddress("1 Main Road", "Line2", Some("New Jersey"), None, None, Some("United States")),
           Set.empty
         )
       )
@@ -107,7 +107,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "THE GEORGE ALE & COFFEE HOU",
-            Some("Unit 32 Departure Level,Ter"),
+            "Unit 32 Departure Level,Ter",
             Some("London Heathrow Airport"),
             Some("Hounslow"),
             Some("TW6 2GA"),
@@ -135,7 +135,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "Unit 1",
-            Some("10 Mill Road"),
+            "10 Mill Road",
             Some("Wiggenhall St. Mary Magdale"),
             Some("King's Lynn"),
             Some("PE34 3BZ"),
@@ -163,7 +163,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "Flat 1",
-            Some("Menai House"),
+            "Menai House",
             Some("Ffordd Caergybi"),
             Some("Llanfairpwllgwyngy"),
             Some("LL61 5YJ"),
@@ -174,7 +174,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       )
     }
 
-    "postcode is cut to 18 characters" in {
+    "postcode longer than a UK postcode is invalid" in {
       AddressNormaliser.normalise(
         AddressFromLookup(
           None,
@@ -186,25 +186,20 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
           Some("GB"),
           Some("United Kingdom")
         )
-      ) mustBe Right(
-        NormalisationResult(
-          NormalisedAddress("1 Old Street", Some("London"), None, None, Some("ABCDEFGHIJKLMNOPQR"), None),
-          Set.empty
-        )
-      )
+      ) mustBe Left(AddressError.InvalidAddress)
     }
 
     // T4
     List(
       ("GS", "South Georgia and South Sandwich Islands", "South Georgia and"),
-      ("BQ", "Bonaire, Sint Eustatius and Saba", "Bonaire, Sint Eust")
+      ("BQ", "Bonaire, Sint Eustatius and Saba", "Bonaire Sint Eusta")
     ).foreach { (code, name, truncated) =>
       s"country $name is cut to 18 characters" in {
         AddressNormaliser.normalise(
-          AddressFromLookup(None, "1 Main Road", Some("Town name"), None, None, None, Some(code), Some(name))
+          AddressFromLookup(None, "1 Main Road", Some("Line2"), None, None, None, Some(code), Some(name))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some(truncated)),
+            NormalisedAddress("1 Main Road", "Line2", None, None, None, Some(truncated)),
             Set(CountryTruncated)
           )
         )
@@ -214,7 +209,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
 
   "Sanitisation" - {
     // S2
-    """lines 1-4 keep letters, digits, space and , . / & ' " \ -""" in {
+    """lines 1-4 keep letters, digits, space and , . / & ' " -""" in {
       AddressNormaliser.normalise(
         AddressFromLookup(
           None,
@@ -229,8 +224,8 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       ) mustBe Right(
         NormalisationResult(
           NormalisedAddress(
-            """1/2, St. John's "A"\B-C&D""",
-            Some("Line2"),
+            """1/2, St. John's "A"B-C&D""",
+            "Line2",
             Some("Line3"),
             Some("Line4"),
             Some("ZZ1 1ZZ"),
@@ -258,7 +253,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "1 Old  Street",
-            Some("Line2"),
+            "Line2",
             Some("Line3"),
             Some("Line4"),
             Some("ZZ1 1ZZ"),
@@ -275,7 +270,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         AddressFromLookup(None, "1 Main Road", None, None, None, Some("ZZ1@ 1ZZ"), Some("FR"), Some("France"))
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1 Main Road", Some("ZZ1 1ZZ"), None, None, None, Some("France")),
+          NormalisedAddress("1 Main Road", "ZZ1 1ZZ", None, None, None, Some("France")),
           Set.empty
         )
       )
@@ -298,7 +293,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "Ty Mawr",
-            Some("Ffordd Caergybi"),
+            "Ffordd Caergybi",
             Some("Llanfairpwll"),
             Some("Ynys Mon"),
             Some("LL61 5YJ"),
@@ -316,10 +311,10 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
     ).foreach { (code, name, sanitised) =>
       s"country $name is sanitised to $sanitised" in {
         AddressNormaliser.normalise(
-          AddressFromLookup(None, "1 Main Road", Some("Town name"), None, None, None, Some(code), Some(name))
+          AddressFromLookup(None, "1 Main Road", Some("Line2"), None, None, None, Some(code), Some(name))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some(sanitised)),
+            NormalisedAddress("1 Main Road", "Line2", None, None, None, Some(sanitised)),
             Set.empty
           )
         )
@@ -342,34 +337,38 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       ) mustBe Left(AddressError.InvalidAddress)
     }
 
-    // S4 (triggers ERR-ADLK)
-    "all special characters leaves line 1 blank, so the address is invalid" in {
+    // S2 then line 1 refilled: line 1 sanitised to nothing, so the remaining lines move up
+    "line 1 of only special characters is replaced by the next line" in {
       AddressNormaliser.normalise(
         AddressFromLookup(
           None,
           "@#$%*+=?!~",
-          Some("Town name"),
+          Some("Line2"),
+          Some("Line3"),
           None,
-          Some("@#$%*+=?!~"),
-          Some("@#$%*+=?!~"),
-          Some("FR"),
-          Some("France")
+          Some("ZZ1 1ZZ"),
+          Some("GB"),
+          Some("United Kingdom")
         )
-      ) mustBe Left(AddressError.InvalidAddress)
+      ) mustBe Right(
+        NormalisationResult(
+          NormalisedAddress("Line2", "Line3", None, None, Some("ZZ1 1ZZ"), None),
+          Set.empty
+        )
+      )
     }
 
-    // S4 (triggers ERR-ADLK)
-    "all special characters in line 2 leaves it blank, so the address is invalid" in {
+    "only one line left after normalising is invalid" in {
       AddressNormaliser.normalise(
         AddressFromLookup(
           None,
-          "1 Main Road",
-          Some("@#$%*+=?!~"),
+          "@#$%*+=?!~",
+          Some("Line2"),
           None,
-          Some("@#$%*+=?!~"),
-          Some("@#$%*+=?!~"),
-          Some("FR"),
-          Some("France")
+          None,
+          Some("ZZ1 1ZZ"),
+          Some("GB"),
+          Some("United Kingdom")
         )
       ) mustBe Left(AddressError.InvalidAddress)
     }
@@ -383,10 +382,10 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
     ).foreach { (code, welsh, english) =>
       s"Welsh country $welsh is mapped to $english" in {
         AddressNormaliser.normalise(
-          AddressFromLookup(None, "1 Main Road", Some("Town name"), None, None, None, Some(code), Some(welsh))
+          AddressFromLookup(None, "1 Main Road", Some("Line2"), None, None, None, Some(code), Some(welsh))
         ) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some(english)),
+            NormalisedAddress("1 Main Road", "Line2", None, None, None, Some(english)),
             Set.empty
           )
         )
@@ -410,7 +409,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("The Core", Some("Bath Lane"), Some("Newcastle upon Tyne"), None, Some("NE4 5TF"), None),
+          NormalisedAddress("The Core", "Bath Lane", Some("Newcastle upon Tyne"), None, Some("NE4 5TF"), None),
           Set(OrganisationRemoved)
         )
       )
@@ -421,7 +420,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       AddressNormaliser.normalise(
         AddressFromLookup(None, "Line1", None, None, Some("line4"), Some("ZZ1 1ZZ"), Some("GB"), Some("United Kingdom"))
       ) mustBe Right(
-        NormalisationResult(NormalisedAddress("Line1", Some("line4"), None, None, Some("ZZ1 1ZZ"), None), Set.empty)
+        NormalisationResult(NormalisedAddress("Line1", "line4", None, None, Some("ZZ1 1ZZ"), None), Set.empty)
       )
     }
 
@@ -440,7 +439,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("Line1", Some("line3"), Some("line4"), None, Some("ZZ1 1ZZ"), None),
+          NormalisedAddress("Line1", "line3", Some("line4"), None, Some("ZZ1 1ZZ"), None),
           Set.empty
         )
       )
@@ -455,14 +454,14 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
 
       "lines 2, 3, 4 empty -> postcode to line 2" in {
         AddressNormaliser.normalise(france(None, None, None)) mustBe Right(
-          NormalisationResult(NormalisedAddress("Line1", Some("ZZ1 1ZZ"), None, None, None, Some("France")), Set.empty)
+          NormalisationResult(NormalisedAddress("Line1", "ZZ1 1ZZ", None, None, None, Some("France")), Set.empty)
         )
       }
 
       "line 2 filled -> postcode to line 3" in {
         AddressNormaliser.normalise(france(Some("Line2"), None, None)) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("Line1", Some("Line2"), Some("ZZ1 1ZZ"), None, None, Some("France")),
+            NormalisedAddress("Line1", "Line2", Some("ZZ1 1ZZ"), None, None, Some("France")),
             Set.empty
           )
         )
@@ -471,7 +470,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       "lines 2 and 3 filled -> postcode to line 4" in {
         AddressNormaliser.normalise(france(Some("Line2"), Some("Line3"), None)) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("Line1", Some("Line2"), Some("Line3"), Some("ZZ1 1ZZ"), None, Some("France")),
+            NormalisedAddress("Line1", "Line2", Some("Line3"), Some("ZZ1 1ZZ"), None, Some("France")),
             Set.empty
           )
         )
@@ -480,7 +479,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       "only line 3 filled -> line 3 to line 2, postcode to line 3" in {
         AddressNormaliser.normalise(france(None, Some("Line3"), None)) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("Line1", Some("Line3"), Some("ZZ1 1ZZ"), None, None, Some("France")),
+            NormalisedAddress("Line1", "Line3", Some("ZZ1 1ZZ"), None, None, Some("France")),
             Set.empty
           )
         )
@@ -489,7 +488,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       "only line 4 filled -> line 4 to line 2, postcode to line 3" in {
         AddressNormaliser.normalise(france(None, None, Some("Line4"))) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("Line1", Some("Line4"), Some("ZZ1 1ZZ"), None, None, Some("France")),
+            NormalisedAddress("Line1", "Line4", Some("ZZ1 1ZZ"), None, None, Some("France")),
             Set.empty
           )
         )
@@ -498,7 +497,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       "lines 3 and 4 filled -> both move up, postcode to line 4" in {
         AddressNormaliser.normalise(france(None, Some("Line3"), Some("Line4"))) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("Line1", Some("Line3"), Some("Line4"), Some("ZZ1 1ZZ"), None, Some("France")),
+            NormalisedAddress("Line1", "Line3", Some("Line4"), Some("ZZ1 1ZZ"), None, Some("France")),
             Set.empty
           )
         )
@@ -507,7 +506,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
       "lines 2 and 4 filled -> line 4 to line 3, postcode to line 4" in {
         AddressNormaliser.normalise(france(Some("Line2"), None, Some("Line4"))) mustBe Right(
           NormalisationResult(
-            NormalisedAddress("Line1", Some("Line2"), Some("Line4"), Some("ZZ1 1ZZ"), None, Some("France")),
+            NormalisedAddress("Line1", "Line2", Some("Line4"), Some("ZZ1 1ZZ"), None, Some("France")),
             Set.empty
           )
         )
@@ -529,7 +528,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1  Street", Some("LINE2-"), Some("LINE3-"), Some("LINE4-"), None, Some("France")),
+          NormalisedAddress("1  Street", "LINE2-", Some("LINE3-"), Some("LINE4-"), None, Some("France")),
           Set(NonUkPostcodeRemoved)
         )
       )
@@ -553,7 +552,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "THE GEORGE ALE & COFFEE HOU",
-            Some("London Heathrow Airport"),
+            "London Heathrow Airport",
             None,
             None,
             Some("TW6 2GA"),
@@ -578,7 +577,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("10 Mill Road", Some("Wiggenhall St. Mary Magdale"), None, None, Some("PE34 3BZ"), None),
+          NormalisedAddress("10 Mill Road", "Wiggenhall St. Mary Magdale", None, None, Some("PE34 3BZ"), None),
           Set.empty
         )
       )
@@ -600,7 +599,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "1 Main Road",
-            Some("LINE4-ABCDEFGHIJKLMNOPQRSTU"),
+            "LINE4-ABCDEFGHIJKLMNOPQRSTU",
             Some("ZZ1 1ZZ"),
             None,
             None,
@@ -616,7 +615,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         AddressFromLookup(
           None,
           "1 Main Road",
-          Some("Town name"),
+          Some("Line2"),
           None,
           None,
           None,
@@ -625,7 +624,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some("Cocos Keeling Isla")),
+          NormalisedAddress("1 Main Road", "Line2", None, None, None, Some("Cocos Keeling Isla")),
           Set(CountryTruncated)
         )
       )
@@ -636,7 +635,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         AddressFromLookup(
           None,
           "1 Main Road",
-          Some("Town name"),
+          Some("Line2"),
           None,
           None,
           None,
@@ -645,7 +644,7 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         )
       ) mustBe Right(
         NormalisationResult(
-          NormalisedAddress("1 Main Road", Some("Town name"), None, None, None, Some("Man-ynysoedd pelle")),
+          NormalisedAddress("1 Main Road", "Line2", None, None, None, Some("Manynysoedd pellen")),
           Set(CountryTruncated)
         )
       )
@@ -667,13 +666,52 @@ class AddressNormaliserSpec extends AnyFreeSpec with Matchers {
         NormalisationResult(
           NormalisedAddress(
             "1 Main Road",
-            Some("LINE2-"),
+            "LINE2-",
             Some("LINE3-"),
             Some("LINE4-"),
             None,
             Some("South Georgia and")
           ),
           Set(OrganisationRemoved, CountryTruncated, NonUkPostcodeRemoved)
+        )
+      )
+    }
+  }
+
+  "Postcode and country format" - {
+    def uk(postcode: String) =
+      AddressFromLookup(
+        None,
+        "1 Old Street",
+        Some("London"),
+        None,
+        None,
+        Some(postcode),
+        Some("GB"),
+        Some("United Kingdom")
+      )
+
+    List("sw1a1aa" -> "SW1A 1AA", "M1  1AA" -> "M1 1AA", " ec1a 1bb " -> "EC1A 1BB").foreach { (raw, formatted) =>
+      s"UK postcode '$raw' is formatted as $formatted" in {
+        AddressNormaliser.normalise(uk(raw)) mustBe Right(
+          NormalisationResult(NormalisedAddress("1 Old Street", "London", None, None, Some(formatted), None), Set.empty)
+        )
+      }
+    }
+
+    List("M1.1AA", "12345", "1AA 1AA").foreach { raw =>
+      s"UK postcode '$raw' that isn't a UK format is invalid" in {
+        AddressNormaliser.normalise(uk(raw)) mustBe Left(AddressError.InvalidAddress)
+      }
+    }
+
+    "country keeps only letters, digits and spaces" in {
+      AddressNormaliser.normalise(
+        AddressFromLookup(None, "1 Main Road", Some("Line2"), None, None, None, Some("GW"), Some("Guinea-Bissau"))
+      ) mustBe Right(
+        NormalisationResult(
+          NormalisedAddress("1 Main Road", "Line2", None, None, None, Some("GuineaBissau")),
+          Set.empty
         )
       )
     }

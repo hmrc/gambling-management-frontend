@@ -195,7 +195,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
           Some("Castletown"),
           None,
           Some("Isle of Man"),
-          Some("9 1ZZ"),
+          Some("IM9 1ZZ"),
           Some("UK"),
           Some("United Kingdom")
         )
@@ -206,7 +206,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
           Some("Castletown"),
           Some("Isle of Man"),
           None,
-          Some("9 1ZZ"),
+          Some("IM9 1ZZ"),
           None,
           None
         )
@@ -226,10 +226,10 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       )
       val expectedAddress             = AddressFromLookup(
         None,
-        ",./&'\"\\-1 Old Street",
-        Some(",./&'\"\\-Paris1"),
-        Some(",./&'\"\\-Paris2"),
-        Some(",./&'\"\\-Paris3"),
+        ",./&'\"-1 Old Street",
+        Some(",./&'\"-Paris1"),
+        Some(",./&'\"-Paris2"),
+        Some(",./&'\"-Paris3"),
         None,
         Some("FR"),
         Some("France")
@@ -275,10 +275,10 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       )
       val expectedAddress        = AddressFromLookup(
         None,
-        ",./&'\"\\-1 ABCDEFGHIJKLMNOPQ",
-        Some(",./&'\"\\-LINE2-ABCDEFGHIJKLM"),
-        Some(",./&'\"\\-LINE3-ABCDEFGHIJKLM"),
-        Some("L,./&'\"\\-INE4-ABCD"),
+        ",./&'\"-1 ABCDEFGHIJKLMNOPQR",
+        Some(",./&'\"-LINE2-ABCDEFGHIJKLMN"),
+        Some(",./&'\"-LINE3-ABCDEFGHIJKLMN"),
+        Some("L,./&'\"-INE4-ABCDE"),
         Some("ZZ1 1ZZ"),
         None,
         None
@@ -330,7 +330,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
         None,
         None,
         Some("UM"),
-        Some("Man-aeiouwyZ pelle")
+        Some("ManaeiouwyZ pelle")
       )
       checkSubmitChrisAndRedirectToConfirmationScreen(nonUkAddressForSanitisation, expectedAddress)
     }
@@ -577,7 +577,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       )
       val expectedAddress                  = NormalisedAddress(
         "1  Street",
-        Some("LINE2-"),
+        "LINE2-",
         Some("LINE3-"),
         Some("LINE4-"),
         None,
@@ -602,7 +602,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       )
       val expectedAddress           = NormalisedAddress(
         "The Core",
-        Some("Bath Lane"),
+        "Bath Lane",
         Some("Newcastle upon Tyne"),
         None,
         Some("NE4 5TF"),
@@ -627,7 +627,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       )
       checkFormattingInterrupterViewIsDisplayedAndAddressStoredInSession(
         nonUkAddressForReFormatting,
-        NormalisedAddress("1  Street", Some("LINE2-"), Some("LINE3-"), Some("LINE4-"), None, Some("France"))
+        NormalisedAddress("1  Street", "LINE2-", Some("LINE3-"), Some("LINE4-"), None, Some("France"))
       )
     }
   }
@@ -705,7 +705,7 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
     "must redirect when valid data is submitted" in {
       val normalisedAddress = NormalisedAddress(
         "1  Street",
-        Some("LINE2-"),
+        "LINE2-",
         Some("LINE3-"),
         Some("LINE4-"),
         Some("ZZ1 1ZZ"),
