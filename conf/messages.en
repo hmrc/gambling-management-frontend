@@ -338,8 +338,8 @@ removeClientReference.heading = Are you sure you want to remove {0}?
 removeClientReference.caption = Manage your client details
 removeClientReference.error.required = Select yes if you want to remove {0}
 
-businessAddressLookupAddress.title = Find the business address
-businessAddressLookupAddress.heading = Find the business address
+businessAddressLookupAddress.title = Find your business address
+businessAddressLookupAddress.heading = Find your business address
 businessAddressLookupAddress.postcode = Postcode
 businessAddressLookupAddress.filter = Property name or number (optional)
 businessAddressLookupAddress.manualAddress = Enter the address manually
