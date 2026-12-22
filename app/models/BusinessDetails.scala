@@ -45,14 +45,14 @@ object BusinessDetails {
       addressLine3 = details.addressLine3,
       addressLine4 = details.addressLine4,
       postcode = details.postcode,
-      country = filterCountryCodes(details.country),
+      country = filterCountry(details.country),
       phoneNumber = details.phoneNumber,
       mobileNumber = details.mobilePhoneNumber,
       faxNumber = details.faxNumber,
       emailAddress = details.email
     )
 
-  private def filterCountryCodes(code: Option[String]) =
+  private def filterCountry(code: Option[String]) =
     code match
       case Some(c) if ukCountries.contains(c.trim) => None
       case _                                       => code
