@@ -41,6 +41,7 @@ class AddressLookupService @Inject() (
       options = AddressLookupConfigOptions(
         continueUrl = sectionConfig.callback,
         homeNavHref = appConfig.addressLookupHomeNavHref,
+        serviceHref = appConfig.addressLookupHomeNavHref,
         signOutHref = appConfig.signOutUrl,
         useNewGovUkServiceNavigation = true,
         accessibilityFooterUrl = appConfig.accessibilityFooterUrl,

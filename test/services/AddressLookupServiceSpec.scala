@@ -76,7 +76,8 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
         config.version mustBe 2
         config.options.continueUrl mustBe
           "http://localhost:9000/manage-gambling-tax/address-lookup/callback"
-        config.options.homeNavHref mustBe "http://manage-gambling-tax/manage-your-machine-games-duty/home"
+        config.options.homeNavHref mustBe "http://manage-gambling-tax/"
+        config.options.serviceHref mustBe "http://manage-gambling-tax/"
         config.options.accessibilityFooterUrl mustBe
           "http://localhost:12346/accessibility-statement/gambling-variations-frontend"
         config.options.deskProServiceName mustBe "gambling-management-frontend"
@@ -84,7 +85,7 @@ class AddressLookupServiceSpec extends SpecBase with MockitoSugar {
         config.options.selectPageConfig.showSearchAgainLink mustBe true
         config.options.timeoutConfig mustBe models.addresslookup.TimeoutConfig(
           timeoutAmount = 900,
-          timeoutUrl = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem",
+          timeoutUrl = "http://localhost:9000/manage-gambling-tax/there-is-a-problem",
           timeoutKeepAliveUrl = "http://localhost:9000/manage-gambling-tax/refresh-session"
         )
 

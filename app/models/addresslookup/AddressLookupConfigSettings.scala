@@ -32,6 +32,7 @@ object AddressLookupConfigSettings {
 case class AddressLookupConfigOptions(
   continueUrl: String,
   homeNavHref: String,
+  serviceHref: String,
   signOutHref: String,
   useNewGovUkServiceNavigation: Boolean = true,
   accessibilityFooterUrl: String,
