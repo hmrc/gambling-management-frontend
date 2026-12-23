@@ -52,12 +52,12 @@ sbt run
 
 The service's landing page can be reached at 
 
-http://localhost:10400/gambling-management-frontend
+http://localhost:10400/manage-gambling-tax
 
 The application context is defined in `prod.routes`
 
 ```
-GET         /gambling-management-frontend/
+->         /manage-gambling-tax             app.Routes
 ```
 
 The application routes are defined in `app.routes`

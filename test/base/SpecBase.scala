@@ -142,10 +142,10 @@ trait SpecBase
           |}
           |
           |address-lookup {
-          |  home-nav-href = "http://manage-gambling-tax/manage-your-machine-games-duty/home"
+          |  home-nav-href = "http://manage-gambling-tax/"
           |  deskpro-service-name = "gambling-management-frontend"
           |  timeout-amount = 900
-          |  timeout-url = "http://localhost:9000/manage-gambling-tax/manage-your-machine-games-duty/there-is-a-problem"
+          |  timeout-url = "http://localhost:9000/manage-gambling-tax/there-is-a-problem"
           |  timeout-keep-alive-url = "http://localhost:9000/manage-gambling-tax/refresh-session"
           |}
           |

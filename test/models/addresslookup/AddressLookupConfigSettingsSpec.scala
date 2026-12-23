@@ -119,6 +119,7 @@ class AddressLookupConfigSettingsSpec extends AnyWordSpec with Matchers {
     val options = AddressLookupConfigOptions(
       continueUrl = "/continue",
       homeNavHref = "/",
+      serviceHref = "/",
       signOutHref = "/sign-out",
       accessibilityFooterUrl = "/accessibility-statement/gambling-variations",
       deskProServiceName = "gambling-variations-frontend",
