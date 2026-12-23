@@ -75,6 +75,7 @@ trait SpecBase
       .overrides(
         bind[DataRequiredAction].to[DataRequiredActionImpl],
         bind[BusinessDetailsRequiredAction].to[BusinessDetailsRequiredActionImpl],
+        bind[AddressChangeCompleteAction].to[AddressChangeCompleteActionImpl],
         bind[AuthorisedAction].toInstance(
           if (isAgent)
             new FakeAgentIdentifierAction(stubControllerComponents().parsers)
@@ -99,6 +100,7 @@ trait SpecBase
       .overrides(
         bind[DataRequiredAction].to[DataRequiredActionImpl],
         bind[BusinessDetailsRequiredAction].to[BusinessDetailsRequiredActionImpl],
+        bind[AddressChangeCompleteAction].to[AddressChangeCompleteActionImpl],
         bind[AuthorisedAction].to[FakeIdentifierAction],
         bind[AgentOnlyAction].to[DefaultAgentOnlyAction],
         bind[DataRetrievalAction].toInstance(new FakeDataRetrievalAction(userAnswers)),
