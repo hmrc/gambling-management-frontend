@@ -20,6 +20,7 @@ import config.AppConfig
 import controllers.actions.*
 import models.addresslookup.{AddressFromLookup, AddressLookupSectionLabels, ConfigBooleanValues, SectionConfig}
 import pages.addresslookup.AddressFromLookupPage
+import pages.businessdetails.BusinessAddressConfirmationPage
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -44,18 +45,20 @@ class AddressLookupController @Inject() (
 
   def initialise(): Action[AnyContent] =
     (agentOnly andThen getData andThen requireData).async { implicit request =>
-      addressLookupService
-        .initJourney(
-          SectionConfig(
-            callback = appConfig.host + controllers.addresslookup.routes.AddressLookupController
-              .callback("")
-              .url
-              .stripSuffix("?id="),
-            labels = AddressLookupSectionLabels.businessAddress,
-            booleans = ConfigBooleanValues(ukMode = false, showOrganisation = false, showSearchAgain = true)
-          )
-        )
-        .map(Redirect(_))
+      for {
+        removedConfirmation <- Future.fromTry(request.userAnswers.remove(BusinessAddressConfirmationPage))
+        _                   <- sessionRepository.set(removedConfirmation)
+        url                 <- addressLookupService.initJourney(
+                                 SectionConfig(
+                                   callback = appConfig.host + controllers.addresslookup.routes.AddressLookupController
+                                     .callback("")
+                                     .url
+                                     .stripSuffix("?id="),
+                                   labels = AddressLookupSectionLabels.businessAddress,
+                                   booleans = ConfigBooleanValues(ukMode = false, showOrganisation = false, showSearchAgain = true)
+                                 )
+                               )
+      } yield Redirect(url)
     }
 
   def callback(id: String): Action[AnyContent] =

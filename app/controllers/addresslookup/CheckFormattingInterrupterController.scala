@@ -41,6 +41,7 @@ class CheckFormattingInterrupterController @Inject() (
   getData: DataRetrievalAction,
   requireData: DataRequiredAction,
   requireBusinessDetails: BusinessDetailsRequiredAction,
+  addressChangeComplete: AddressChangeCompleteAction,
   gamblingService: GamblingService,
   val controllerComponents: MessagesControllerComponents,
   view: CheckFormattingInterrupterView
@@ -49,31 +50,33 @@ class CheckFormattingInterrupterController @Inject() (
     with I18nSupport {
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
-      val missingDataRedirect =
-        Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails andThen addressChangeComplete).async {
+      implicit request =>
+        val missingDataRedirect =
+          Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
 
-      request.userAnswers
-        .get(AddressFromLookupPage)
-        .fold(missingDataRedirect)(rawAddress =>
-          AddressNormaliser.normalise(rawAddress) match {
-            case Left(_)                                      =>
-              Future.successful(Redirect(routes.AddressErrorController.onPageLoad()))
-            case Right(result) if result.adjustments.nonEmpty =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(NormalisedAddressPage, result.address))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Ok(view(result.address, mode))
-            case Right(result)                                => submitToChrisAndRedirect(result.address)
-          }
-        )
+        request.userAnswers
+          .get(AddressFromLookupPage)
+          .fold(missingDataRedirect)(rawAddress =>
+            AddressNormaliser.normalise(rawAddress) match {
+              case Left(_)                                      =>
+                Future.successful(Redirect(routes.AddressErrorController.onPageLoad()))
+              case Right(result) if result.adjustments.nonEmpty =>
+                for {
+                  updatedAnswers <- Future.fromTry(request.userAnswers.set(NormalisedAddressPage, result.address))
+                  _              <- sessionRepository.set(updatedAnswers)
+                } yield Ok(view(result.address, mode))
+              case Right(result)                                => submitToChrisAndRedirect(result.address)
+            }
+          )
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails).async { implicit request =>
-      val missingDataRedirect =
-        Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
-      request.userAnswers.get(NormalisedAddressPage).fold(missingDataRedirect)(submitToChrisAndRedirect)
+    (agentOnly andThen getData andThen requireData andThen requireBusinessDetails andThen addressChangeComplete).async {
+      implicit request =>
+        val missingDataRedirect =
+          Future.successful(Redirect(controllers.agent.routes.ManageYourDetailsController.onPageLoad()))
+        request.userAnswers.get(NormalisedAddressPage).fold(missingDataRedirect)(submitToChrisAndRedirect)
     }
 
   private def submitToChrisAndRedirect(

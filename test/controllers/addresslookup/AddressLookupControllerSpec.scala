@@ -26,7 +26,9 @@ import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{verify, when}
 import org.scalatestplus.mockito.MockitoSugar
+import models.businessdetails.ChrisSubmissionResponse
 import pages.addresslookup.AddressFromLookupPage
+import pages.businessdetails.BusinessAddressConfirmationPage
 import play.api.i18n.Messages
 import play.api.inject.bind
 import play.api.libs.json.Json
@@ -44,17 +46,28 @@ class AddressLookupControllerSpec extends SpecBase with MockitoSugar {
 
   private val mockAddressLookupService = mock[AddressLookupService]
 
-  private val application =
-    applicationBuilder(userAnswers = Some(agentUserAnswersWithNoClients))
-      .overrides(bind[AddressLookupService].toInstance(mockAddressLookupService))
-      .build()
-
   "AddressLookup Controller" - {
 
-    "must redirect to the Address Lookup on-ramp URL when initialising a journey" in {
+    "must clear any previous confirmation and redirect to the Address Lookup on-ramp URL when initialising a journey" in {
+
+      val mockSessionRepository = mock[SessionRepository]
+      val savedAnswersCaptor    = ArgumentCaptor.forClass(classOf[UserAnswers])
+      val previouslyCompleted   = agentUserAnswersWithNoClients
+        .set(BusinessAddressConfirmationPage, ChrisSubmissionResponse("ABC123", "2026-10-12T12:00:00"))
+        .success
+        .value
 
       when(mockAddressLookupService.initJourney(any[SectionConfig])(any[HeaderCarrier], any[Messages]))
         .thenReturn(Future.successful(addressLookupUrl))
+      when(mockSessionRepository.set(any())) thenReturn Future.successful(true)
+
+      val application =
+        applicationBuilder(userAnswers = Some(previouslyCompleted))
+          .overrides(
+            bind[AddressLookupService].toInstance(mockAddressLookupService),
+            bind[SessionRepository].toInstance(mockSessionRepository)
+          )
+          .build()
 
       running(application) {
         val request = FakeRequest(GET, controllers.addresslookup.routes.AddressLookupController.initialise().url)
@@ -62,6 +75,9 @@ class AddressLookupControllerSpec extends SpecBase with MockitoSugar {
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual addressLookupUrl
+
+        verify(mockSessionRepository).set(savedAnswersCaptor.capture())
+        savedAnswersCaptor.getValue.get(BusinessAddressConfirmationPage) mustBe None
       }
     }
 

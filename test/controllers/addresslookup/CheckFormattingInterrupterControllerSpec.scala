@@ -669,6 +669,50 @@ class CheckFormattingInterrupterControllerSpec extends SpecBase with MockitoSuga
       }
     }
   }
+  "CheckFormattingInterrupterController - journey already complete (browser back from confirmation)" - {
+
+    val completedAnswers = agentUserAnswersWithBusinessDetails
+      .set(BusinessAddressConfirmationPage, chrisResponse)
+      .success
+      .value
+      .set(
+        AddressFromLookupPage,
+        AddressFromLookup(
+          None,
+          "1 Old Street",
+          Some("London"),
+          None,
+          None,
+          Some("ZZ1 1ZZ"),
+          Some("UK"),
+          Some("United Kingdom")
+        )
+      )
+      .success
+      .value
+      .set(NormalisedAddressPage, NormalisedAddress("1 Old Street", "London", None, None, Some("ZZ1 1ZZ"), None))
+      .success
+      .value
+
+    List(GET, POST).foreach { method =>
+      s"must redirect to Check your business details without resubmitting for a $method" in {
+        clearInvocations(mockGamblingService)
+        val application = applicationBuilder(userAnswers = Some(completedAnswers))
+          .overrides(bind[GamblingService].toInstance(mockGamblingService))
+          .build()
+
+        running(application) {
+          val result = route(application, FakeRequest(method, checkFormattingInterrupterRoute)).value
+
+          status(result) mustEqual SEE_OTHER
+          redirectLocation(result).value mustEqual
+            controllers.businessdetails.routes.CheckBusinessDetailsController.onPageLoad().url
+          verify(mockGamblingService, times(0)).updateBusinessAddress(any())(using any[HeaderCarrier])
+        }
+      }
+    }
+  }
+
   "CheckFormattingInterrupterController onPageLoad - errors" - {
 
     "must redirect to the agent landing page for a GET if no existing data is found" in {

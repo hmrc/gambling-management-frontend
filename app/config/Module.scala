@@ -26,6 +26,7 @@ class Module extends AbstractModule {
     bind(classOf[DataRetrievalAction]).to(classOf[DataRetrievalActionImpl]).asEagerSingleton()
     bind(classOf[DataRequiredAction]).to(classOf[DataRequiredActionImpl]).asEagerSingleton()
     bind(classOf[BusinessDetailsRequiredAction]).to(classOf[BusinessDetailsRequiredActionImpl]).asEagerSingleton()
+    bind(classOf[AddressChangeCompleteAction]).to(classOf[AddressChangeCompleteActionImpl]).asEagerSingleton()
     bind(classOf[AuthorisedAction]).to(classOf[DefaultAuthorisedAction]).asEagerSingleton()
     bind(classOf[Clock]).toInstance(Clock.systemDefaultZone.withZone(ZoneOffset.UTC))
   }
