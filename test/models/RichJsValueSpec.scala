@@ -194,6 +194,15 @@ class RichJsValueSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyC
       value.set(JsPath, Json.obj()) mustEqual JsError("path cannot be empty")
     }
 
+    "must return an error for a recursive search path" in {
+      Json.obj("key" -> "value").remove(__ \\ "key") mustEqual JsError("recursive search not supported")
+    }
+
+    "must return an error for an index path on a non-array" in {
+      val value = Json.obj("key" -> "value")
+      value.remove(__(0)) mustEqual JsError(s"cannot remove an index on $value")
+    }
+
     "must return an error if the path does not contain a value" in {
 
       val gen = for {
