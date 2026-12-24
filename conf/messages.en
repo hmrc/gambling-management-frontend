@@ -345,14 +345,14 @@ businessAddressLookupAddress.filter = Property name or number (optional)
 businessAddressLookupAddress.manualAddress = Enter the address manually
 businessAddressLookupAddress.submit = Continue
 
-businessNonUKAddress.title = Enter the business address
-businessNonUKAddress.heading = Enter the business address
+businessNonUKAddress.title = Enter your business address
+businessNonUKAddress.heading = Enter your business address
 businessNonUKAddress.addressLine1 = Address line 1
 businessNonUKAddress.addressLine2 = Address line 2
-businessNonUKAddress.Region = Region or postal code
-businessNonUKAddress.postcode = Postcode
+businessNonUKAddress.addressLine3 = Address line 3
 businessNonUKAddress.townOrCity = Town or city
-businessNonUKAddress.Country = Country
+businessNonUKAddress.Region = Region or postal code
+businessNonUKAddress.Country = Country or territory
 
 businessAddressManualAddressUk.title = Enter your business address
 businessUKAddress.heading = Enter your business address
