@@ -54,7 +54,7 @@ class GamblingConnector @Inject() (
     HttpReads.Implicits.readFromJson[HasClientResponse]
 
   private given HttpReads[Either[UpstreamErrorResponse, AgentDetails]] =
-    HttpReads.Implicits.readEitherOf[AgentDetails]
+    HttpReads.Implicits.readEitherOf(using HttpReads.Implicits.readFromJson[AgentDetails])
 
   private given HttpReads[HttpResponse] = HttpReads.Implicits.readRaw
 
