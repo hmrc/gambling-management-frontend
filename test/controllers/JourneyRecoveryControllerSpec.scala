@@ -39,6 +39,7 @@ class JourneyRecoveryControllerSpec extends SpecBase {
           val result = route(application, request).value
 
           status(result) mustEqual OK
+          contentAsString(result) must include("HMRC Online Services Helpdesk (opens in new tab)")
         }
       }
     }
@@ -56,6 +57,7 @@ class JourneyRecoveryControllerSpec extends SpecBase {
           val result = route(application, request).value
 
           status(result) mustEqual OK
+          contentAsString(result) must include("HMRC Online Services Helpdesk (opens in new tab)")
 
         }
       }
@@ -73,6 +75,7 @@ class JourneyRecoveryControllerSpec extends SpecBase {
           val result = route(application, request).value
 
           status(result) mustEqual OK
+          contentAsString(result) must include("HMRC Online Services Helpdesk (opens in new tab)")
         }
       }
     }
