@@ -16,6 +16,7 @@
 
 package controllers
 
+import config.AppConfig
 import controllers.actions.AuthorisedAction
 import play.api.Logging
 import play.api.i18n.I18nSupport
@@ -30,6 +31,7 @@ import javax.inject.Inject
 class JourneyRecoveryController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   authorise: AuthorisedAction,
+  appConfig: AppConfig,
   continueView: JourneyRecoveryContinueView,
   startAgainView: JourneyRecoveryStartAgainView
 ) extends FrontendBaseController
@@ -49,7 +51,7 @@ class JourneyRecoveryController @Inject() (
     }
 
     safeUrl
-      .map(url => Ok(continueView(url)))
-      .getOrElse(Ok(startAgainView()))
+      .map(url => Ok(continueView(url, appConfig.hmrcOnlineServiceDesk)))
+      .getOrElse(Ok(startAgainView(appConfig.hmrcOnlineServiceDesk)))
   }
 }

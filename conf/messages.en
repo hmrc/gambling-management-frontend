@@ -52,11 +52,13 @@ pageNotFound.p3.after = if you need to speak to someone.
 
 journeyRecovery.continue.title = Sorry, there is a problem with the service
 journeyRecovery.continue.heading = Sorry, there is a problem with the service
-journeyRecovery.continue.guidance = [Add content to explain how to proceed.]
+journeyRecovery.continue.guidance = Try again later or contact the
+journeyRecovery.continue.guidance.link = HMRC Online Services Helpdesk (opens in new tab)
 
 journeyRecovery.startAgain.title = Sorry, there is a problem with the service
 journeyRecovery.startAgain.heading = Sorry, there is a problem with the service
-journeyRecovery.startAgain.guidance = [Add content to explain why the user needs to start again.]
+journeyRecovery.startAgain.guidance = Try again later or contact the
+journeyRecovery.startAgain.guidance.link = HMRC Online Services Helpdesk (opens in new tab)
 
 signedOut.title = For your security, we signed you out
 signedOut.heading = For your security, we signed you out

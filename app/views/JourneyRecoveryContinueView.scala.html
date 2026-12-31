@@ -14,18 +14,29 @@
  * limitations under the License.
  *@
 
+@import views.html.components.*
+
 @this(
     layout: templates.Layout,
+    paragraphWithLink: ParagraphMessageWithLink,
     govukButton: GovukButton
 )
 
-@(continueUrl: String)(implicit request: Request[_], messages: Messages)
+@(continueUrl: String, hmrcOnlineServiceDesk: String)(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = titleNoForm(messages("journeyRecovery.continue.title"))) {
 
     <h1 class="govuk-heading-xl">@messages("journeyRecovery.continue.heading")</h1>
 
-    <p class="govuk-body">@messages("journeyRecovery.continue.guidance")</p>
+    @paragraphWithLink(
+        message1 = Some(messages("journeyRecovery.continue.guidance")),
+        linkMessage = messages("journeyRecovery.continue.guidance.link"),
+        linkUrl = hmrcOnlineServiceDesk,
+        linkFullStop = false,
+        linkRel = "noreferrer noopener",
+        target = "_blank",
+        linkId = Some("service-desk-link")
+    )
 
     <p class="govuk-body">
         @govukButton(
